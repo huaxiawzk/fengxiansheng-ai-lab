@@ -40,6 +40,7 @@
   matchMedia('(max-width:740px)').addEventListener('change', () => toggleMenu(false));
 
   const model = $('model');
+  const gallery = model.parentElement;
   const scenes = $('scenes');
   let selected = 0;
   function showScene(index) {
@@ -52,6 +53,8 @@
       image.classList.toggle('active', active);
       image.setAttribute('aria-hidden', !active);
     });
+    gallery.dataset.scene = selected;
+    gallery.dispatchEvent(new CustomEvent('scenechange',{detail:selected}));
   }
   function renderScenes(items) {
     const icons = ['building-skyscraper','building-bridge','building-tunnel'];
@@ -66,7 +69,9 @@
       img.src = image;
       return img;
     });
+    const canvas = model.querySelector("canvas");
     model.replaceChildren(...photos);
+    if (canvas) model.append(canvas);
     showScene(selected);
   }
   scenes.onkeydown = e => {
@@ -75,18 +80,9 @@
     showScene(selected + (e.key === 'ArrowRight' ? 1 : -1));
     scenes.children[selected].focus();
   };
-  const hover = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
-  model.onpointermove = e => {
-    if (!hover.matches || e.pointerType !== 'mouse') return;
-    const rect = model.getBoundingClientRect();
-    const offset = (value, size) => Math.round((value / size - .5) * 14);
-    model.style.translate = offset(e.clientX - rect.left,rect.width) + 'px ' +
-      offset(e.clientY - rect.top,rect.height) + 'px';
-  };
-  model.onpointerleave = () => { model.style.translate = ''; };
   let down;
   model.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
+    if (gallery.classList.contains('live') || !e.isPrimary || e.button !== 0) return;
     down = e.clientX;
     model.setPointerCapture(e.pointerId);
   };

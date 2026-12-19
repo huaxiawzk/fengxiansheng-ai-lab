@@ -55,10 +55,10 @@ em{color:var(--blue);font-style:normal}
 #metrics div+div{border-left:1px solid #cddcef;padding-left:32px}
 #metrics b{font:bold 34px/1.1 Arial;color:var(--ink);letter-spacing:-.045em}
 #metrics sup{font-size:.68em;color:var(--blue);vertical-align:top;margin-left:2px}
-.gallery{position:relative;mix-blend-mode:multiply}
-#model{width:97%;margin:auto;aspect-ratio:5/4;position:relative;touch-action:pan-y pinch-zoom;cursor:grab;transition:translate .35s ease-out}
+.gallery{position:relative;min-width:0}
+#model{width:97%;margin:auto;aspect-ratio:5/4;position:relative;touch-action:pan-y pinch-zoom;cursor:grab}
 #model:active{cursor:grabbing}
-#model img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;opacity:0;transition:opacity .32s,transform .5s cubic-bezier(.2,.7,.2,1);transform:translateX(20px) scale(.97);filter:brightness(1.14) contrast(1.04);mask-image:linear-gradient(to right,transparent,#000 2.3%,#000 98%,transparent),linear-gradient(transparent,#000 1.5%,#000 99%,transparent);mask-composite:intersect}
+#model img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;opacity:0;transition:opacity .32s,transform .5s cubic-bezier(.2,.7,.2,1);transform:translateX(20px) scale(.97)}
 #model img:first-child:last-child,#model img.active{opacity:1;transform:none}
 #scenes{margin:20px auto 0;justify-content:center;gap:8px;position:relative}
 #scenes button{padding:0 16px;min-height:44px;font-size:15px;gap:7px;border-radius:12px;color:#445775}
@@ -102,8 +102,8 @@ dialog[open]{animation:enter .26s ease-out}
 dialog::backdrop{background:#081b3e85;backdrop-filter:blur(7px)}
 dialog h2{font-size:24px}
 dialog img{margin:22px auto;width:min(100%,258px,45dvh);height:auto}
-dialog button,.menu{width:44px;height:44px;place-items:center}
-dialog button{display:grid;position:absolute;right:8px;top:8px}
+dialog:not(#viewer) button,.menu{width:44px;height:44px;place-items:center}
+dialog:not(#viewer) button{display:grid;position:absolute;right:8px;top:8px}
 #save{display:inline-block;padding:10px;color:var(--blue)}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(hover:hover){
@@ -188,4 +188,31 @@ dialog button{display:grid;position:absolute;right:8px;top:8px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* Three.js viewport and controls */
+#model canvas,#tools{display:none}
+.live #model img{visibility:hidden}
+.live #model canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-4px}
+.live #model{touch-action:pan-y}
+.live #model.zoomed canvas,#viewer .live #model canvas{touch-action:none}
+.live #model::before{content:'';position:absolute;inset:57% 2% 0;background:radial-gradient(ellipse,#183f812b,transparent 68%);pointer-events:none}
+.live #tools:not([hidden]){display:flex;position:absolute;top:0;right:0;flex-direction:column;gap:2px;border:1px solid #dce7f7;background:rgba(255,255,255,.93);padding:3px;border-radius:14px;box-shadow:0 6px 24px #16468a12}
+#tools button{display:grid;place-items:center;width:38px;height:38px;color:#304c71;border-radius:10px;font-size:15px}
+#tools button:hover,#tools button:focus-visible{background:#e9f2ff;color:var(--blue)}
+#tools button:disabled{opacity:.36}
+#tools button:active{transform:scale(.91)}
+#tools #spin{color:var(--blue)}
+#tools #expand{margin-top:3px}
+#viewer{max-width:none;max-height:none;margin:0;width:100%;height:100%;height:100dvh;padding:0;border-radius:0;background:radial-gradient(ellipse,#fff,#e1edff)}
+#viewer[open]{display:grid;align-items:center;overflow:hidden}
+#viewer .gallery{width:100%;height:100%;display:grid;grid-template-rows:1fr auto;min-height:0;padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom))}
+#viewer #model{width:100%;height:100%;aspect-ratio:auto;min-height:0}
+#viewer #tools{top:max(16px,env(safe-area-inset-top));right:16px}
+#viewer #scenes{margin:6px auto}
+@media(max-width:980px) {
+  .live #tools:not([hidden]){flex-direction:row;position:relative;width:max-content;margin:8px auto 0}
+  #tools #expand{margin:0 0 0 3px}
+  #viewer .gallery{grid-template-rows:1fr auto auto}
+  #viewer #tools{top:auto;right:auto}
+  #scenes{margin-top:6px}
 }

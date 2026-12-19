@@ -83,6 +83,38 @@
   <path d="M7 10l6 0" />
   <path d="M10 7l0 6" />
   <path d="M21 21l-6 -6" /></symbol>
+<symbol id="player-pause" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+  <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /></symbol>
+<symbol id="player-play" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 4v16l13 -8z" /></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 12l14 0" /></symbol>
+<symbol id="rotate-2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5" />
+  <path d="M18.37 7.16l0 .01" />
+  <path d="M13 19.94l0 .01" />
+  <path d="M16.84 18.37l0 .01" />
+  <path d="M19.37 15.1l0 .01" />
+  <path d="M19.94 11l0 .01" /></symbol>
+<symbol id="arrows-maximize" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M16 4l4 0l0 4" />
+  <path d="M14 10l6 -6" />
+  <path d="M8 20l-4 0l0 -4" />
+  <path d="M4 20l6 -6" />
+  <path d="M16 20l4 0l0 -4" />
+  <path d="M14 14l6 6" />
+  <path d="M8 4l-4 0l0 4" />
+  <path d="M4 4l6 6" /></symbol>
+<symbol id="arrows-minimize" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 9l4 0l0 -4" />
+  <path d="M3 3l6 6" />
+  <path d="M5 15l4 0l0 4" />
+  <path d="M3 21l6 -6" />
+  <path d="M19 9l-4 0l0 -4" />
+  <path d="M15 9l6 -6" />
+  <path d="M19 15l-4 0l0 4" />
+  <path d="M15 15l6 6" /></symbol>
   </svg>
   <a class="skip" href="#main">跳到主要内容</a>
   <header>
@@ -112,6 +144,13 @@
         <div class="gallery" role="group" aria-label="我参与过的工程类型示意图">
           <div id="model" aria-live="polite">
             <img src="assets/site-model.webp" width="1240" height="992" fetchpriority="high" alt="房建工程示意图">
+          </div>
+          <div id="tools" role="group" aria-label="模型控制" hidden>
+            <button type="button" id="spin" aria-label="暂停旋转" title="暂停旋转"><svg aria-hidden="true"><use href="#player-pause"/></svg></button>
+            <button type="button" id="closer" aria-label="放大" title="放大"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+            <button type="button" id="farther" aria-label="缩小" title="缩小"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+            <button type="button" id="resetView" aria-label="复位" title="复位"><svg aria-hidden="true"><use href="#rotate-2"/></svg></button>
+            <button type="button" id="expand" aria-label="放大查看" title="放大查看"><svg aria-hidden="true"><use href="#arrows-maximize"/></svg></button>
           </div>
           <div id="scenes"></div>
         </div>
@@ -156,5 +195,9 @@
     <p id="hint">打开微信扫一扫，进入小程序</p>
     <a download="冯先生的小助手小程序码.png" id="save">保存小程序码</a>
   </dialog>
+<dialog id="viewer" aria-label="三维模型大图"></dialog>
+  <script defer src="js/three.min.js"></script>
+  <script defer src="js/models.js"></script>
+  <script defer src="js/viewer.js"></script>
 </body>
 </html>
