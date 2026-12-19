@@ -2,192 +2,159 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="冯先生 AI工程实验室：聚焦工程技术管理、项目协同与工程量全过程管理，探索人工智能在施工企业项目一线的实际应用。">
-  <meta name="keywords" content="冯先生,AI工程管理,施工企业数字化,工程量审核,项目管理小程序,工程技术管理">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>冯先生 AI工程实验室 | 冯先生的小助手</title>
+  <meta name="description" content="我是冯先生，一名来自施工一线的工程管理数字化实践者。这里介绍我的工程经历和微信小程序「冯先生的小助手」。">
+  <meta name="keywords" content="冯先生,AI工程实验室,冯先生的小助手,施工管理,工程项目协同,微信小程序">
   <meta name="author" content="冯先生">
-  <meta name="theme-color" content="#0b1324">
-  <meta property="og:title" content="冯先生 AI工程实验室">
-  <meta property="og:description" content="来源于施工一线，服务于工程实践。">
+  <meta name="theme-color" content="#f6faff">
+  <meta property="og:title" content="冯先生 AI工程实验室 | 冯先生的小助手">
+  <meta property="og:description" content="我是冯先生，一名来自施工一线的工程管理数字化实践者。这里介绍我的工程经历和微信小程序「冯先生的小助手」。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fengyulu.cn/">
-  <meta property="og:image" content="https://fengyulu.cn/assets/og-cover.svg">
-  <title>冯先生 AI工程实验室</title>
+  <meta property="og:image" content="https://fengyulu.cn/assets/site-model.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="content/site.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="返回首页">
-        <img src="assets/logo.svg" alt="" width="38" height="38">
-        <span>
-          <strong id="brandName">冯先生</strong>
-          <small id="brandSub">AI工程实验室</small>
-        </span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="主导航"></nav>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <!-- Tabler Icons 3.34.1, MIT. See assets/tabler-license.txt -->
+<symbol id="mail" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+  <path d="M3 7l9 6l9 -6" /></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" /></symbol>
+<symbol id="menu-2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 6l16 0" />
+  <path d="M4 12l16 0" />
+  <path d="M4 18l16 0" /></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 5l0 14" />
+  <path d="M5 12l14 0" /></symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 5l0 14" />
+  <path d="M18 11l-6 -6" />
+  <path d="M6 11l6 -6" /></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol>
+<symbol id="world" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M3.6 9h16.8" />
+  <path d="M3.6 15h16.8" />
+  <path d="M11.5 3a17 17 0 0 0 0 18" />
+  <path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+<symbol id="building-skyscraper" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 21l18 0" />
+  <path d="M5 21v-14l8 -4v18" />
+  <path d="M19 21v-10l-6 -4" />
+  <path d="M9 9l0 .01" />
+  <path d="M9 12l0 .01" />
+  <path d="M9 15l0 .01" />
+  <path d="M9 18l0 .01" /></symbol>
+<symbol id="building-bridge" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 5l0 14" />
+  <path d="M18 5l0 14" />
+  <path d="M2 15l20 0" />
+  <path d="M3 8a7.5 7.5 0 0 0 3 -2a6.5 6.5 0 0 0 12 0a7.5 7.5 0 0 0 3 2" />
+  <path d="M12 10l0 5" /></symbol>
+<symbol id="building-tunnel" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 21h14a2 2 0 0 0 2 -2v-7a9 9 0 0 0 -18 0v7a2 2 0 0 0 2 2z" />
+  <path d="M8 21v-9a4 4 0 1 1 8 0v9" />
+  <path d="M3 17h4" />
+  <path d="M17 17h4" />
+  <path d="M21 12h-4" />
+  <path d="M7 12h-4" />
+  <path d="M12 3v5" />
+  <path d="M6 6l3 3" />
+  <path d="M15 9l3 -3l-3 3z" /></symbol>
+<symbol id="arrow-down" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 5l0 14" />
+  <path d="M18 13l-6 6" />
+  <path d="M6 13l6 6" /></symbol>
+<symbol id="user-circle" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" /></symbol>
+<symbol id="zoom-in" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M7 10l6 0" />
+  <path d="M10 7l0 6" />
+  <path d="M21 21l-6 -6" /></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="40" height="40"><span id="brand">冯先生 AI工程实验室</span></a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home">首页</a><a href="#products">我的小程序</a><a href="#about">关于我</a>
+      </nav>
+      <a class="button contact" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span id="contactLabel">联系我</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-label="打开导航" aria-controls="nav"><svg aria-hidden="true"><use href="#menu-2"/></svg></button>
     </div>
   </header>
-
   <main id="main">
-    <!-- 首屏 -->
-    <section class="hero section" id="home">
-      <div class="hero-glow hero-glow-a"></div>
-      <div class="hero-glow hero-glow-b"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow" id="heroEyebrow">AI FOR CONSTRUCTION ENGINEERING</div>
-          <h1 id="heroTitle"></h1>
-          <div class="featured-chip" id="featuredChip"></div>
-          <p class="hero-lead" id="heroLead"></p>
-          <div class="hero-actions" id="heroActions"></div>
-          <div class="hero-metrics" id="heroMetrics" aria-label="个人实践数据"></div>
-        </div>
-
-        <div class="hero-visual reveal" id="heroVisual" aria-label="三个小程序产品示意"></div>
-      </div>
-      <div class="container trusted-line reveal" id="trustedLine"></div>
-    </section>
-
-    <!-- 为什么开发 -->
-    <section class="story section" id="story">
-      <div class="container story-grid">
-        <div class="section-heading reveal">
-          <div class="eyebrow" id="storyEyebrow"></div>
-          <h2 id="storyTitle"></h2>
-          <p id="storyDesc"></p>
-        </div>
-        <div class="pain-grid" id="painGrid"></div>
-      </div>
-    </section>
-
-    <!-- 产品矩阵 -->
-    <section class="products section section-dark" id="products">
-      <div class="container">
-        <div class="section-heading center reveal">
-          <div class="eyebrow" id="prodEyebrow"></div>
-          <h2 id="prodTitle"></h2>
-          <p id="prodDesc"></p>
-        </div>
-        <div class="product-grid" id="productGrid"></div>
-      </div>
-    </section>
-
-    <!-- 应用能力 -->
-    <section class="capabilities section" id="capabilities">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow" id="capEyebrow"></div>
-          <h2 id="capTitle"></h2>
-          <p id="capDesc"></p>
-        </div>
-        <div class="capability-grid" id="capGrid"></div>
-      </div>
-    </section>
-
-    <!-- 数字化实践 -->
-    <section class="practice section section-soft" id="practice">
-      <div class="container practice-grid">
-        <div class="section-heading reveal">
-          <div class="eyebrow" id="pracEyebrow"></div>
-          <h2 id="pracTitle"></h2>
-          <p id="pracDesc"></p>
-          <div class="principles" id="principles"></div>
-        </div>
-        <div class="timeline reveal">
-          <div class="timeline-line"></div>
-          <div id="timelineItems"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 关于我 -->
-    <section class="about section" id="about">
-      <div class="container about-grid">
-        <div class="about-card reveal">
-          <div class="portrait">
-            <img id="portraitImg" src="assets/avatar-placeholder.svg" alt="冯先生个人形象占位图">
-            <div class="portrait-note" id="portraitNote">可替换为个人职业照</div>
+    <section id="home">
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="eyebrow" id="eyebrow">AI FOR CONSTRUCTION</div>
+          <h1><span id="title">你好，我是</span><em id="highlight">冯先生</em></h1>
+          <p id="lead">一名来自施工一线的工程管理数字化实践者。</p>
+          <p id="intro"></p>
+          <div class="actions">
+            <a class="button primary" href="#products"><span id="primary">了解小助手</span><svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+            <a class="button secondary" href="#about"><svg aria-hidden="true"><use href="#user-circle"/></svg><span id="secondary">关于我</span></a>
           </div>
-          <div class="about-stats" id="aboutStats"></div>
+          <div id="metrics"></div>
         </div>
-        <div class="about-copy reveal">
-          <div class="eyebrow" id="aboutEyebrow"></div>
-          <h2 id="aboutTitle"></h2>
-          <div id="aboutParas"></div>
-          <blockquote id="aboutQuote"></blockquote>
+        <div class="gallery" role="group" aria-label="我参与过的工程类型示意图">
+          <div id="model" aria-live="polite">
+            <img src="assets/site-model.webp" width="1240" height="992" fetchpriority="high" alt="房建工程示意图">
+          </div>
+          <div id="scenes"></div>
         </div>
       </div>
     </section>
-
-    <!-- 联系 -->
-    <section class="contact section section-dark" id="contact">
-      <div class="container">
-        <div class="contact-head reveal">
-          <div>
-            <div class="eyebrow" id="contactEyebrow"></div>
-            <h2 id="contactTitle"></h2>
-            <p id="contactDesc"></p>
-          </div>
-          <a class="button button-light" id="mailBtn" href="mailto:908090170@qq.com">发送邮件</a>
+    <section id="products" class="wrap">
+      <div class="product-copy">
+        <div class="product-name">
+          <img src="assets/product-little-helper.svg" width="68" height="68" alt="">
+          <div><span id="position">微信小程序</span><h2 id="productTitle">冯先生的小助手</h2></div>
         </div>
-
-        <div class="qr-grid" id="qrGrid"></div>
-        <div class="contact-info reveal" id="contactInfo"></div>
+        <p id="desc"></p>
+        <div id="features"></div>
       </div>
+      <div class="qr-box" id="qr">
+        <a id="enlarge" href="assets/uploads/mwfxte18-小程序码.png" aria-label="放大小程序码">
+          <img id="thumb" src="assets/uploads/mwfxte18-小程序码.png" width="186" height="186" alt="冯先生的小助手微信小程序码">
+          <span><svg aria-hidden="true"><use href="#zoom-in"/></svg>点击放大</span>
+        </a>
+        <p id="tip">微信扫一扫，打开小程序</p>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap about">
+        <div class="profile">
+          <img width="116" height="116" id="portrait" src="assets/uploads/mwfxxiwc-冯先生AI工程实验室头像.png" loading="lazy" alt="冯先生 AI工程实验室">
+          <h2 id="aboutTitle">关于我</h2>
+        </div>
+        <div class="bio"><p id="bio"></p><p id="storyText"></p><blockquote id="quote"></blockquote></div>
+      </div>
+    </section>
+    <section id="contact" class="wrap">
+      <h2 id="contactTitle">联系我</h2>
+      <div id="links"></div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <div>
-        <a class="brand footer-brand" href="#top">
-          <img src="assets/logo.svg" alt="" width="34" height="34">
-          <span><strong id="footName"></strong><small id="footTagline"></small></span>
-        </a>
-      </div>
-      <div class="footer-right">
-        <nav aria-label="页脚导航" id="footNav"></nav>
-        <p id="footCopyright"></p>
-        <p class="disclaimer" id="footDisclaimer"></p>
-      </div>
-    </div>
-  </footer>
-
-  <dialog class="product-modal" id="product-modal" aria-labelledby="modal-title">
-    <div class="modal-inner">
-      <button class="modal-close" type="button" aria-label="关闭">×</button>
-      <div class="modal-icon"><img id="modal-icon" src="" alt=""></div>
-      <div class="eyebrow" id="modal-eyebrow"></div>
-      <h2 id="modal-title"></h2>
-      <p class="modal-summary" id="modal-summary"></p>
-      <div class="modal-columns">
-        <div><h3>主要功能</h3><ul id="modal-features"></ul></div>
-        <div><h3>开发初衷</h3><p id="modal-purpose"></p></div>
-      </div>
-    </div>
+<footer class="wrap"><span id="copyright"></span><span id="disclaimer"></span><a href="#home">返回顶部<svg aria-hidden="true"><use href="#arrow-up"/></svg></a></footer>
+  <dialog aria-labelledby="qrTitle">
+    <form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <h2 id="qrTitle">冯先生的小助手</h2>
+    <img id="code" width="258" height="258" alt="冯先生的小助手微信小程序码">
+    <p id="hint">打开微信扫一扫，进入小程序</p>
+    <a download="冯先生的小助手小程序码.png" id="save">保存小程序码</a>
   </dialog>
-
-  <dialog class="qr-modal" id="qr-modal" aria-labelledby="qr-modal-title">
-    <div class="modal-inner qr-modal-inner">
-      <button class="modal-close" type="button" aria-label="关闭">×</button>
-      <div class="qr-modal-img"><img id="qr-modal-img" src="" alt="小程序码"></div>
-      <h2 id="qr-modal-title"></h2>
-      <p class="modal-summary" id="qr-modal-sub"></p>
-      <p class="qr-modal-tip">打开微信 → 扫一扫 → 进入小程序</p>
-    </div>
-  </dialog>
-
-  <button class="back-top" type="button" aria-label="返回顶部">↑</button>
-  <script src="content/site.js"></script>
-  <script src="js/main.js" defer></script>
 </body>
 </html>

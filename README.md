@@ -12,7 +12,7 @@ js/main.js          渲染层
 content/site.json   ★ 全站文案（后台改这个）
 content/site.js     同一份内容的 JS 版本（file:// 直开兜底 + 首屏秒渲染）
 admin/index.html    可视化内容后台
-assets/             logo、图标、3 张小程序码（当前为占位图）
+assets/             原站图标、头像、小程序码、工程示意图和 Tabler 图标许可
 404.html robots.txt sitemap.xml
 ```
 
@@ -28,17 +28,14 @@ python -m http.server 8123
 
 走 **Cloudflare Pages**：GitHub 仓库 → Pages Connect to Git（Framework None、Build command 留空、输出目录 `/`）→ 域名 NS 交给 Cloudflare 或加 CNAME。全程免备案、自动 HTTPS。
 
-## 上线后必换的素材
+## 内容维护
 
-- [ ] `assets/qr-little-helper.svg`（主推：冯先生的小助手）、`assets/qr-assistant.svg`、`assets/qr-quantity.svg` → 真实小程序码
-- [ ] `assets/avatar-placeholder.svg` → 个人职业照
-
-换图后记得同步 `content/site.json` 里 `contact.qrCards[].img` 与 `about.portrait` 的路径（后台可直接改）。
+首页介绍冯先生的工程经历。房建、桥梁和隧道配图是生成的场景示意图，并非项目实拍。小程序介绍使用原有图标和小程序码。页面没有接入小程序的数据接口。
 
 ## 发布前检查
 
 - 手机 / 电脑端首屏与产品区是否正常
-- 三张小程序码能否扫码进入
+- 微信能否识别小程序码
 - 邮箱、电话、网址是否正确
 - 域名 HTTPS 是否生效
 - 首页标题、描述、分享封面是否符合公开展示需求
