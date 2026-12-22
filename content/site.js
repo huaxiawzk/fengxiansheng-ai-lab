@@ -67,37 +67,127 @@ window.SITE_CONTENT = {
     "icon": "assets/product-little-helper.svg",
     "title": "冯先生的小助手",
     "position": "微信小程序 · 7.0 全功能版",
-    "desc": "从晨会派单到收工核量，按工作面跟踪进度、用料和交接。",
+    "desc": "按工作面管进度、核工程量、跟进整改。",
     "features": [
       {
         "icon": "assets/icon-plan.svg",
-        "title": "进度预警与纠偏",
-        "text": "导入施工计划，按工作面查看滞后工序。试算增人、调机、保供或调序后的完工日期和新增费用。"
+        "title": "施工计划与预警",
+        "text": "导入施工计划，按工作面查看进度和滞后节点。"
       },
       {
         "icon": "assets/icon-collab.svg",
-        "title": "晨会派单与交接",
-        "text": "晨会查缺料和设备占用冲突，点名派单，次日复查进展。工序交接前，核对联验记录和双方交接单。"
-      },
-      {
-        "icon": "assets/icon-quantity.svg",
-        "title": "工程量与材料",
-        "text": "班组报量，技术员独立核实。分别记录验收量、对上计量和对下计量。对照材料需求和库存查缺口，按已完工程量核算材料节超。"
-      },
-      {
-        "icon": "assets/icon-document.svg",
-        "title": "安全质量与检测",
-        "text": "扫码巡检、随手拍照，跟踪问题整改与复查。办理班前交底、危险作业审批和验收签认，记录实测实量与试块检测结果。"
-      },
-      {
-        "icon": "assets/icon-knowledge.svg",
-        "title": "工程资料与 AI",
-        "text": "检索已审资料，比对规范与施工方案，预览 BIM 模型。支持水准测量和放样计算。AI 问答限已授权项目的指定账号使用。"
+        "title": "晨会派单",
+        "text": "汇总缺料、设备冲突等事项，派给具体负责人。"
       },
       {
         "icon": "assets/icon-data.svg",
-        "title": "施工日志与报表",
-        "text": "汇总人员进场、材料和施工进度等记录，生成施工日志。日报分列内部核实量和对外报送量，调整报送量须由他人复核。"
+        "title": "工期纠偏试算",
+        "text": "比较增人、调机、保供、调序的工期和费用。"
+      },
+      {
+        "icon": "assets/icon-collab.svg",
+        "title": "工序交接",
+        "text": "核对前道工序、联验记录和双方交接单。"
+      },
+      {
+        "icon": "assets/icon-quantity.svg",
+        "title": "工程量核实",
+        "text": "班组填报当班完成量，技术员独立核实。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "验收与计量",
+        "text": "分别核对验收量、对上计量和对下计量。"
+      },
+      {
+        "icon": "assets/icon-collab.svg",
+        "title": "人员与劳务",
+        "text": "登记人员进场，查看劳务队伍和班组表现。"
+      },
+      {
+        "icon": "assets/icon-data.svg",
+        "title": "机械设备台账",
+        "text": "记录设备进场，排查多个班组用机冲突。"
+      },
+      {
+        "icon": "assets/icon-plan.svg",
+        "title": "材料计划与进场",
+        "text": "登记需求和到货量，查看缺口与最晚提单日。"
+      },
+      {
+        "icon": "assets/icon-quantity.svg",
+        "title": "材料节超分析",
+        "text": "对比实际消耗和设计用量，核对允许损耗。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "物资一物一码",
+        "text": "为物资建档赋码，扫码登记出入库和盘点。"
+      },
+      {
+        "icon": "assets/icon-collab.svg",
+        "title": "巡检与整改",
+        "text": "扫码巡检、拍照上报，跟踪整改和复查。"
+      },
+      {
+        "icon": "assets/icon-knowledge.svg",
+        "title": "班前安全交底",
+        "text": "按作业内容整理交底提纲，记录班前交底。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "危险作业审批",
+        "text": "提交危险作业申请，跟踪审批进度。"
+      },
+      {
+        "icon": "assets/icon-quantity.svg",
+        "title": "实测实量",
+        "text": "录入设计值和实测值，自动计算偏差。"
+      },
+      {
+        "icon": "assets/icon-data.svg",
+        "title": "试验检测台账",
+        "text": "管理混凝土试块，登记材料检测结果。"
+      },
+      {
+        "icon": "assets/icon-quantity.svg",
+        "title": "测量与放样",
+        "text": "记录水准测量数据，计算放样角度和距离。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "BIM 模型预览",
+        "text": "在手机上预览三维模型，按项目归档。"
+      },
+      {
+        "icon": "assets/icon-knowledge.svg",
+        "title": "AI 工程问答",
+        "text": "围绕项目进度、风险和现场记录提问或追问。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "施工方案比对",
+        "text": "逐条比对规范要求与施工方案，定位相近原文。"
+      },
+      {
+        "icon": "assets/icon-knowledge.svg",
+        "title": "项目资料检索",
+        "text": "上传、审核和归档技术资料，检索原文与出处。"
+      },
+      {
+        "icon": "assets/icon-collab.svg",
+        "title": "会议纪要",
+        "text": "从会议记录中整理决议、待办事项和期限。"
+      },
+      {
+        "icon": "assets/icon-document.svg",
+        "title": "施工日志与日报",
+        "text": "汇总现场记录生成日志，核对日报报送量。"
+      },
+      {
+        "icon": "assets/icon-data.svg",
+        "title": "逾期跟踪与复盘",
+        "text": "查看逾期事项，复查承诺完成量与实际进展。"
       }
     ]
   },
