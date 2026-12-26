@@ -181,6 +181,17 @@
     building(1.28,-1.65,4.5,4.1,9,3);
     building(-1,1.94,3.82,2.72,4,0);
     crane();
+    for(let n=0;n<9;n++){
+      const h=(n+1)*.72+.06;
+      for(const sign of [-1,1]){
+        box(0x47edff,1.28,h,-1.65+2.055*sign,4.51,.023,.026);
+        box(0x47edff,1.28+2.26*sign,h,-1.65,.026,.023,4.12);
+        if(n<4)box(0x47edff,-1,h,1.94+1.36*sign,3.8,.022,.025);
+        for(let j=0;j<5;j++)if((n+j)%3===0)box(0xff9242,1.28+j*.77-1.55,h-.36,-1.65+sign*1.8,.45,.12,.12);
+      }
+    }
+    box(0xff9242,-3.82,9.48,.46,.12,.13,.12);
+    box(0x47edff,-.33,8.51,.46,10.82,.027,.035);
     box(stone,4.32,.01,.35,1.47,.025,8.2);
     truck(4.3,.02,1.15,.96);
     excavator(-3.65,3.89,.74);
@@ -199,56 +210,78 @@
       box(blue,s*5.88,.45,0,.11,.045,9.74);
     }
   }
+  // Continuous cable-stayed crossing. Sub-mesh colours mark emissive rails,
+  // beacons, and the two moving traffic lanes for the night shader.
   function bridge() {
-    box(0x5db8f7,0,.075,0,11.95,.15,9.95);
-    for(let i=0;i<108;i++) {
-      const x=Math.sin(i*83.77)*4.17, z=Math.cos(i*62.22)*4.8;
-      box(i%3===0 ? 0xa5e3ff : 0x46b1f4,x,.157,z,.15+(i%4)*.12,.012,.025);
-    }
-    for(const s of [-1,1]) {
-      for(let j=0;j<4;j++) box(j%2?pearl:white,s*(5.17+.12*j),.32+.19*j,0,1.64-.24*j,.21,9.94);
-      for(let j=0;j<12;j++) if(j<4 || j>7) tree(s*(5.4+.24*(j%2)),1,-4.45+j*.81,1.12+(j%4)*.24);
-      box(pearl,5.53*s,1.65,0,.91,1.19,2.66);
-      for(const a of [-1,1]) {
-        box(white,4.47*s,1.3,a*.83,.35,1.96,.42);
-        box(stone,4.47*s,.39,a*.83,.5,.28,.62);
+    const light=0x47edff, ice=0xebfdff, amber=0xff9242, steelBlue=0x3e73a3;
+    const length=94;
+    box(steel,0,1.93,0,length,.36,2.29);
+    box(ink,0,2.14,0,length,.09,2.7);
+    box(stone,0,2.2,0,length,.04,2.78);
+    box(ink,0,2.23,0,length,.035,2.59);
+    box(blue,0,2.275,0,length,.07,.08);
+    for(const s of [-1,1]){
+      box(steelBlue,0,2.02,s*1.28,length,.2,.13);
+      box(light,0,2.14,s*1.377,length,.025,.025);
+      box(blue,0,1.925,s*1.32,length,.035,.047);
+      box(light,0,1.77,s*1.145,length,.018,.021);
+      box(white,0,2.32,s*1.35,length,.038,.05);
+      box(ice,0,2.413,s*1.35,length,.023,.023);
+      for(let i=-160;i<161;i++)box(pearl,i*.24,2.32,s*1.344,.015,.18,.022);
+      for(let i=-90;i<91;i++)box(stone,i*.44,2.249,s*.605,.23,.008,.016);
+      for(let i=0;i<3;i++) {
+        // Markers interpreted in the fragment shader as direction and speed.
+        box(s===1?0xff00ff:0x00ff00,0,2.285+i*.028,s*(.27+.33*i),length,.036,.067);
+      }
+      for(let i=-24;i<=24;i++){
+        const x=i*1.48+.24;
+        if(Math.abs(Math.abs(x)-4.6)<.48)continue;
+        beam(steel,[x,2.35,s*1.29],[x,2.97,s*1.29],.023);
+        beam(stone,[x,2.96,s*1.29],[x,3.01,s*1.11],.026);
+        box(amber,x,3.009,s*1.08,.09,.046,.12);
+      }
+      for(let i=0;i<9;i++){
+        const x=s*(10.4+i*4.52);
+        box(steel,x,.83,0,.39,1.81,1.55);
+        box(pearl,x,1.605,0,.49,.31,2.2);
+        box(light,x,.9,.77,.076,1.62,.024);
       }
     }
-    box(pearl,0,2.15,0,12,.25,2.55);
-    box(steel,0,2.31,0,12,.08,2.34);
-    box(white,0,2.37,0,12,.035,.055);
-    for(const s of [-1,1]) {
-      box(blue,0,2.32,s*1.24,12,.12,.09);
-      box(white,0,2.52,s*1.24,12,.05,.052);
-      for(let j=0;j<47;j++) box(white,-5.95+j*.259,2.42,s*1.24,.035,.23,.035);
-      for(let j=0;j<24;j++) box(white,-5.85+.5*j,2.358,s*.57,.25,.018,.038);
-      const x=s*2.87;
-      box(white,x,.36,0,1.02,.4,3.85);
-      box(stone,x,.58,0,.86,.13,3.64);
-      box(white,x,1.94,0,.68,.28,3.56);
-      box(pearl,x,5.09,0,.49,.24,2.16);
-      for(const k of [-1,1]) {
-        beam(white,[x,.49,k*1.13],[x,2.3,k*1.55],.52);
-        beam(white,[x,2.15,k*1.55],[x,6.81,k*.62],.46);
-        beam(blue,[x+.24,2.15,k*1.55],[x+.24,6.81,k*.62],.038);
-        beam(blue,[x-.24,2.15,k*1.55],[x-.24,6.81,k*.62],.038);
-        box(blue,x,6.83,k*.62,.47,.15,.47);
-        for(const dir of [-1,1]) for(let j=0;j<9;j++) {
-          const y=5.1+j*.187;
-          beam(j%3 ? blue:cobalt,[x,y,k*(1.55-(y-2.15)*.2)],
-            [x+dir*(.55+j*.275),2.35,k*1.22],.035,true);
+    // Sloping paired shafts with a recessed illuminated spine.
+    for(const x of [-4.6,4.6]){
+      const axis=y=>1.67-(y-2.22)*.172;
+      box(stone,x,.165,0,1.12,.33,4.4);
+      box(light,x,.34,0,1.13,.018,4.42);
+      box(white,x,.43,0,.97,.178,4.2);
+      box(pearl,x,1.65,0,.57,.36,3.52);
+      box(white,x,6.04,0,.36,.23,2.15);
+      box(light,x,5.917,0,.34,.023,2.15);
+      box(pearl,x,8.09,0,.34,.2,1.35);
+      for(const s of [-1,1]){
+        const at=(y,o=0,dx=0)=>[x+dx,y,s*(axis(y)+o)];
+        beam(pearl,[x,.51,s*1.31],at(2.21),.53);
+        beam(light,[x,.51,s*1.58],at(2.21,.273),.025);
+        beam(white,at(2.12),at(8.44),.427);
+        beam(steelBlue,at(2.16,.218),at(8.42,.218),.148);
+        for(const dx of [-.215,.215]){
+          beam(light,at(2.15,.212,dx),at(8.435,.212,dx),.024);
+          beam(blue,at(2.15,-.202,dx),at(8.435,-.202,dx),.035);
+          beam(steel,at(2.38,0,dx),at(8.4,0,dx),.042);
+        }
+        beam(ice,at(2.16,.301),at(8.42,.301),.023);
+        box(steelBlue,x,8.46,s*axis(8.44),.454,.1,.478);
+        box(amber,x,8.54,s*axis(8.44),.12,.095,.12);
+        for(let j=0;j<12;j++){
+          const y=6.16+.183*j;
+          for(const direction of [-1,1]){
+            const dx=direction*(.79+.296*j);
+            const end=[x+dx,2.35,s*1.39];
+            beam(j%4===3?ice:0x82deff,at(y,0,.19*direction),end,.024,true);
+            box(stone,...end,.082,.15,.082);
+            box(amber,x+dx,2.44,s*1.39,.046,.047,.046);
+          }
         }
       }
-    }
-    // Scale vehicles driving along the deck.
-    for(const [x,z] of [[-.8,.62],[1.62,-.62],[-4.2,-.62]]){
-      const k=z>0?1:-1;
-      box(ink,x,2.44,z,.91,.15,.4);
-      box(blue,x-.17*k,2.61,z,.63,.36,.42);
-      box(white,x+.31*k,2.59,z,.29,.32,.41);
-      box(ink,x+.34*k,2.65,z,.26,.1,.42);
-      for(const side of [-1,1]) for(const a of [-1,1])
-        beam(ink,[x+a*.3,2.45,z],[x+a*.3,2.45,z+side*.225],.19,true);
     }
   }
 
@@ -266,6 +299,13 @@
     return path;
   }
   function tunnel() {
+    for(const x of [-1.97,1.97]){
+      for(let j=0;j<36;j++){
+        const a=Math.PI*j/36,b=Math.PI*(j+1)/36;
+        beam(0x47edff,[x+Math.cos(a)*1.52,1.21+Math.sin(a)*1.52,1.72],[x+Math.cos(b)*1.52,1.21+Math.sin(b)*1.52,1.72],.044);
+      }
+      for(let j=0;j<8;j++)for(const k of [-1,1])box(0xff9242,x+k*1.29,1.42,1.6-j*.71,.068,.061,.23);
+    }
     const section = new T.Shape();
     section.moveTo(-5.93,0);
     for(const [x,y] of [[-5.93,1.82],[-4.46,3.18],[4.73,3.18],[5.93,1.98],[5.93,0]]) section.lineTo(x,y);
@@ -341,8 +381,29 @@
   }
   function build(index) {
     positions=[];normals=[];colors=[];indices=[];
-    base();
-    [construction,bridge,tunnel][index]();
+    if(index!==1)base();
+    [construction,bridge,tunnel,tunnel][index]();
+    if(index===3){
+      // Extend the alignment past both portals for the drive-through shot.
+      for(const x of [-1.97,1.97]){
+        for(const s of [-1,1]){
+          box(steel,x,.052,17*s,2.57,.1,24.04);
+          for(const k of [-1,1]){
+            box(white,x+k*1.12,.116,17*s,.043,.012,24);
+            box(steel,x+k*1.25,.22,17*s,.18,.23,24);
+            box(0x47edff,x+k*1.25,.342,17*s,.05,.028,24);
+          }
+          for(let i=0;i<39;i++)box(white,x,.116,s*(5.22+.61*i),.04,.012,.29);
+        }
+        for(let i=0;i<11;i++){
+          const z=1.49-i*.47;
+          for(let j=0;j<24;j++){
+            const a=Math.PI*j/24,b=Math.PI*(j+1)/24;
+            beam(i%3===0?0x47edff:steel,[x+1.395*Math.cos(a),1.21+1.395*Math.sin(a),z],[x+1.395*Math.cos(b),1.21+1.395*Math.sin(b),z],.023);
+          }
+        }
+      }
+    }
     const geometry = new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
     geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3));

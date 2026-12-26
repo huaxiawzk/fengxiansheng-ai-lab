@@ -9,7 +9,7 @@
   <meta property="og:description" content="动手推演 8 号楼的工期，看看今天最值得协调哪件事。">
   <meta property="og:image" content="https://fengyulu.cn/assets/site-model.webp">
   <meta property="og:url" content="https://fengyulu.cn/">
-  <meta name="theme-color" content="#f6faff">
+  <meta name="theme-color" content="#030c1c">
   <link rel="canonical" href="https://fengyulu.cn/">
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -17,6 +17,8 @@
   <script defer src="js/main.js"></script>
   <script defer src="js/three.min.js"></script>
   <script defer src="js/models.js"></script>
+  <script defer src="js/night.js"></script>
+  <script defer src="js/render.js"></script>
   <script defer src="js/viewer.js"></script>
 </head>
 <body>
@@ -62,7 +64,7 @@
 <header>
   <div class="wrap bar">
     <a href="#home" class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span>冯先生<small>AI ENGINEERING LAB</small></span></a>
-    <nav id="nav" aria-label="主导航"><a href="#home">首页</a><a href="#simulation">决策推演</a><a href="#products">功能全览</a><a href="#about">关于我</a><a href="manual.html">使用说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="#home">工程现场</a><a href="#products">小助手 8.1</a><a href="#about">关于我</a><a href="manual.html">使用说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></nav>
     <button class="primary scan" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验</button>
     <button class="square" id="menu" aria-expanded="false" aria-label="导航菜单" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu-2"/></svg></button>
   </div>
@@ -70,29 +72,25 @@
 </header>
 <main>
   <section id="home">
-    <div class="terrain"></div>
-    <div class="wrap hero">
-      <div class="pitch">
-        <div class="kicker"><img src="assets/product-little-helper.svg" width="26" height="26" alt=""><b>冯先生的小助手</b><span>8.1 工程决策版演示</span></div>
-        <h1>现场千头万绪，<br><em>今天先抓哪件？</em></h1>
-        <p class="lead">把进度、材料和工序交接放在一起看。晨会前，先找出最需要协调的三件事。</p>
-        <div class="actions"><button class="primary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验小程序</button><a class="secondary" href="#simulation"><svg aria-hidden="true"><use href="#i-player-play"/></svg> 试试工期推演</a></div>
-        <div class="byline"><span></span> 来自施工一线的微信小程序 <a href="#about">认识冯先生 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
-      </div>
-      <div class="stage">
-        <div class="gallery" data-scene="0">
-          <div id="model">
-            <svg class="leader" aria-hidden="true"><path/><g><circle r="10" fill="#1b6fff" opacity=".28"/><circle r="5" fill="#1458f6" stroke="white" stroke-width="2"/></g></svg>
-            <img class="active" src="assets/site-model.webp" alt="房建工程模型">
-            <img src="assets/bridge.webp" alt="斜拉桥工程模型" loading="lazy">
-            <img src="assets/tunnel.webp" alt="隧道工程模型" loading="lazy">
-          </div>
-          <a class="callout" href="#simulation"><span id="point">8 号楼 · 外墙抹灰<small>进度核实 <b>27%</b></small></span><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <div class="stage">
+      <div class="gallery" data-scene="1">
+        <div id="sky"><canvas id="panorama" aria-hidden="true"></canvas></div>
+        <div id="model">
+          <img src="assets/night-wide-0.webp" srcset="assets/night-small-0.webp 800w, assets/night-wide-0.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="城市建造模型">
+          <img class="active" src="assets/night-wide-1.webp" srcset="assets/night-small-1.webp 800w, assets/night-wide-1.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="跨江斜拉桥模型">
+          <img src="assets/night-wide-2.webp" srcset="assets/night-small-2.webp 800w, assets/night-wide-2.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="山岭隧道模型" loading="lazy">
+        </div>
+        <div id="tourBar" hidden><button id="tourPause" aria-label="暂停漫游"><svg aria-hidden="true"><use href="#i-player-pause"/></svg></button><span id="tourName">跨江大桥</span><div class="timeTrack"><i></i></div><button id="tourEnd">退出漫游 <svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div id="lights" aria-hidden="true"></div>
           <div class="rail">
-            <div class="switch" aria-label="工程模型">
-              <button aria-pressed="true"><svg aria-hidden="true"><use href="#i-building-skyscraper"/></svg>房建</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-building-bridge"/></svg>桥梁</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-road"/></svg>隧道</button>
+            <div class="switch" aria-label="选择三维场景">
+              <button data-scene="1" aria-pressed="true"><small>01</small>跨江大桥</button>
+              <button data-scene="0" aria-pressed="false"><small>02</small>城市建造</button>
+              <button data-scene="2" aria-pressed="false"><small>03</small>山岭隧道</button>
             </div>
+            <div class="hint"><svg aria-hidden="true"><use href="#i-hand-move"/></svg> 拖动旋转 · 双指缩放</div>
             <div id="tools" hidden>
+              <button id="blueprint" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>结构透视</button>
               <button id="spin" aria-label="暂停旋转"><svg aria-hidden="true"><use href="#i-player-pause"/></svg></button>
               <button id="farther" title="缩小" aria-label="缩小"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
               <button id="closer" title="放大" aria-label="放大"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -100,14 +98,53 @@
               <button id="expand" aria-label="放大查看" title="放大查看"><svg aria-hidden="true"><use href="#i-arrows-maximize"/></svg></button>
             </div>
           </div>
-          <div class="hint"><svg aria-hidden="true"><use href="#i-hand-move"/></svg> 拖动旋转 · 双指缩放 <span>/</span> 场景示意</div>
-        </div>
+
+      </div>
+    </div>
+    <div class="wrap hero">
+      <div class="pitch">
+        <div class="signature">AI <span>×</span> ENGINEERING</div>
+        <h1>你好，我是<br><em>冯先生</em></h1>
+        <p class="lead">我把施工一线的经验，做成了<br>微信小程序「冯先生的小助手」。</p>
+        <div class="actions"><button id="tour" class="primary" hidden><svg aria-hidden="true"><use href="#i-player-play"/></svg> 漫游现场</button><a class="secondary" href="#products">探索小助手 <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a></div>
       </div>
     </div>
   </section>
+  <section id="products">
+    <div class="wrap show">
+      <div class="stories">
+        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span>8.1 工程决策版演示</span></div>
+        <h2>冯先生的小助手</h2>
+        <div id="storyTabs">
+          <button aria-pressed="true"><span>01</span><b>今天先抓哪件事？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>把进度、材料和工序交接放在一起看。晨会前，先找出最需要协调的三件事。</small></button>
+          <button aria-pressed="false"><span>02</span><b>再等一天，还来得及吗？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>对照承诺量与核实量，试一个交接日期，看看哪道后续工序可能受影响。</small></button>
+          <button aria-pressed="false"><span>03</span><b>周例会，拿什么说话？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>筛选生产、技术或物资事项，落实责任人。周例会前，再把近七天的核量记录汇成草稿。</small></button>
+        </div>
+        <div class="actions"><button class="primary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button><button class="secondary" data-demo><svg aria-hidden="true"><use href="#i-player-play"/></svg>试试工期推演</button><button class="secondary" data-catalog>全部功能 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></div>
+        <a class="textLink" id="storyLink" href="manual.html#today">阅读对应说明 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="deviceStage">
+        <button class="device" aria-label="放大示例界面"><img src="assets/preview-1.jpg" width="289" height="625" loading="lazy" alt="8.1 管理首页"></button>
+        <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>8.1 模拟项目 · <b id="step">01</b> / 03</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+  <section id="about"><div class="wrap bio">
+    <div>
+      <div class="label">关于我</div>
+      <div class="person"><img id="portrait" src="assets/uploads/mwfxxiwc-冯先生AI工程实验室头像.png" loading="lazy" alt="冯先生头像"><div><h2>你好，我是冯先生。</h2><p>工程管理数字化实践者 · 铁道工程专业</p></div></div>
+      <p id="bio">2012 年从现场技术工作做起，我先后参与了道路、桥梁、隧道、房建和市政等十多个工程项目。</p>
+      <p id="intro">现场记录散在群聊里，整改进展得反复追问。我开始研究 AI 和小程序开发，想让项目团队少花点时间找资料、对进度。</p>
+      <div id="contact"><button id="wechat"><svg aria-hidden="true"><use href="#i-brand-wechat"/></svg> 联系我</button><a href="mailto:908090170@qq.com"><svg aria-hidden="true"><use href="#i-mail"/></svg> 908090170@qq.com</a><a href="tel:+8615656655663"><svg aria-hidden="true"><use href="#i-phone"/></svg> 156 5666 5663</a></div>
+    </div>
+    <div class="try"><button data-scan aria-label="放大小程序码"><img id="qr" src="assets/uploads/mwfxte18-小程序码.png" width="180" height="180" alt="冯先生的小助手小程序码" loading="lazy"></button><div><h3>微信扫码体验</h3><p>冯先生的小助手</p><button class="textLink" data-scan>放大小程序码 <svg aria-hidden="true"><use href="#i-zoom-in"/></svg></button></div></div>
+  </div></section>
+</main>
+<footer class="wrap"><span>© 2026 冯先生 AI 工程实验室 · fengyulu.cn</span><a href="#home">回到顶部 <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a></footer>
+<dialog class="sheet" id="demo" aria-label="工期与交接推演"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <section class="wrap block" id="simulation">
     <div class="sectionHead">
-      <div><div class="label">01 / 决策推演</div><h2 id="question">再等一天，还来得及吗？</h2></div>
+      <div><div class="label">决策推演</div><h2 id="question">再等一天，还来得及吗？</h2></div>
       <a class="textLink" id="insHelp" href="manual.html#capacity">查看推演说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
     <div class="experiments" aria-label="选择推演">
@@ -156,42 +193,15 @@
     </div>
     <div class="afterSim"><span>按连续工作日估算，等待期间维持原日产量。实际安排还需确认人机到场和作业条件。</span><button class="textLink" data-scan>用小程序看工作面 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
   </section>
-  <section id="walkthrough">
-    <div class="wrap show">
-      <div class="stories">
-        <div class="label">02 / 小程序实景</div>
-        <h2>带着答案去开晨会。</h2>
-        <div id="storyTabs">
-          <button aria-pressed="true"><span>01</span><b>先看今天最需要协调的事</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>首页合并同一工作面的线索。先看前三项，再查逾期和方案提示。</small></button>
-          <button aria-pressed="false"><span>02</span><b>点进工作面，查明影响</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>对照承诺量与核实量，试一个交接日期，看看哪道后续工序可能受影响。</small></button>
-          <button aria-pressed="false"><span>03</span><b>分专业跟进，按工作面汇报</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>筛选生产、技术或物资事项，落实责任人。周例会前，再把近七天的核量记录汇成草稿。</small></button>
-        </div>
-        <a class="textLink" id="storyLink" href="manual.html#today">查看这一步的操作 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </div>
-      <div class="deviceStage">
-        <button class="device" aria-label="放大示例界面"><img src="assets/preview-1.jpg" width="289" height="625" loading="lazy" alt="8.1 管理首页"></button>
-        <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>8.1 模拟项目 · <b id="step">01</b> / 03</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
-      </div>
-    </div>
-  </section>
-  <section id="products" class="wrap block">
-    <div class="sectionHead"><div><div class="label">03 / 功能全览</div><h2>冯先生的小助手 <em>8.1</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+</dialog>
+<dialog class="sheet" id="catalogBox" aria-label="功能全览"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <section id="catalog" class="wrap block">
+    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em>8.1</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     <div class="filters" aria-label="选择功能分类"></div>
     <div id="features"></div>
     <p class="usage">点击功能查看操作步骤，实际入口随项目和岗位而变化。</p>
   </section>
-  <section id="about"><div class="wrap bio">
-    <div>
-      <div class="label">04 / 关于我</div>
-      <div class="person"><img id="portrait" src="assets/uploads/mwfxxiwc-冯先生AI工程实验室头像.png" loading="lazy" alt="冯先生头像"><div><h2>你好，我是冯先生。</h2><p>工程管理数字化实践者 · 铁道工程专业</p></div></div>
-      <p id="bio">2012 年从现场技术工作做起，我先后参与了道路、桥梁、隧道、房建和市政等十多个工程项目。</p>
-      <p id="intro">现场记录散在群聊里，整改进展得反复追问。我开始研究 AI 和小程序开发，想让项目团队少花点时间找资料、对进度。</p>
-      <div id="contact"><button id="wechat"><svg aria-hidden="true"><use href="#i-brand-wechat"/></svg> 联系我</button><a href="mailto:908090170@qq.com"><svg aria-hidden="true"><use href="#i-mail"/></svg> 908090170@qq.com</a><a href="tel:+8615656655663"><svg aria-hidden="true"><use href="#i-phone"/></svg> 156 5666 5663</a></div>
-    </div>
-    <div class="try"><button data-scan aria-label="放大小程序码"><img id="qr" src="assets/uploads/mwfxte18-小程序码.png" width="180" height="180" alt="冯先生的小助手小程序码" loading="lazy"></button><div><h3>微信扫码体验</h3><p>冯先生的小助手</p><button class="textLink" data-scan>放大小程序码 <svg aria-hidden="true"><use href="#i-zoom-in"/></svg></button></div></div>
-  </div></section>
-</main>
-<footer class="wrap"><span>© 2026 冯先生 AI 工程实验室 · fengyulu.cn</span><a href="#home">回到顶部 <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a></footer>
+</dialog>
 <dialog id="viewer" aria-label="工程模型大图"></dialog>
 <dialog id="lightbox" aria-labelledby="caption">
   <div class="floater"><h3 id="caption">冯先生的小助手</h3><button class="square" id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>

@@ -17,6 +17,7 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){openMenu(false);menu.focus()}});
   const links=all('nav a[href^="#"]');
   function progress(){
+    document.querySelector('header').classList.toggle('solid',scrollY>40);
     const frac=window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
     $('.scrollLine').style.transform='scaleX('+Math.max(0,Math.min(1,frac))+')';
     let current=links[0];
@@ -32,7 +33,7 @@
   $('#portrait').src=data.about.portrait;
   $('#bio').textContent=data.about.bio;
   $('#intro').textContent=data.about.intro;
-  $('.lead').textContent=data.hero.lead;
+  $('.lead').replaceChildren(...data.hero.lead.split('\n').flatMap((part,i)=>i?[document.createElement('br'),part]:[part]));
   const title=$('h1'),accent=document.createElement('em');
   accent.textContent=data.hero.titleHighlight;
   title.replaceChildren(data.hero.title,document.createElement('br'),accent);
@@ -48,7 +49,7 @@
     link.lastChild.textContent=' '+entry.value;
   }
   all('#model img').forEach((el,i)=>{if(data.scenes[i]?.image)el.src=data.scenes[i].image});
-  $('.kicker b').textContent=data.product.title;
+
   function show(src,title,note,download=false){
     $('#preview').src=src;
     $('#preview').alt=$('#caption').textContent=title;
@@ -65,17 +66,11 @@
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
   }};
   const sceneButtons=all('.switch button'),gallery=$('.gallery');
-  const cases=[
-    ['8 号楼 · 外墙抹灰','进度核实','27%','#simulation'],
-    ['桥梁 · 墩柱测量','查看步骤','测量放样','manual.html#layout'],
-    ['隧道 · 掌子面','查看步骤','班前交底','manual.html#brief']
-  ];
-  sceneButtons.forEach((b,i)=>b.onclick=()=>{
-    choose(sceneButtons,i);
+  sceneButtons.forEach((b,slot)=>b.onclick=()=>{
+    const i=Number(b.dataset.scene);
+    if(gallery.dataset.scene===String(i))return;
+    choose(sceneButtons,slot);
     all('#model img').forEach((im,n)=>im.classList.toggle('active',i===n));
-    const [title,subtitle,key,href]=cases[i];
-    $('#point').innerHTML=title+'<small>'+subtitle+' <b>'+key+'</b></small>';
-    $('.callout').href=href;
     gallery.dataset.scene=i;
     gallery.dispatchEvent(new CustomEvent('scenechange',{detail:i}));
     animate($('#model'));
@@ -188,5 +183,25 @@
   });
   selectGroup(product.groups[history.state?.group]?history.state.group:0);
   if(location.hash==='#products')requestAnimationFrame(()=>$('#products').scrollIntoView({behavior:'instant'}));
+  function openSheet(id){
+    const sheet=$(id);
+    sheet.showModal();sheet.scrollTop=0;
+  }
+  $('[data-demo]').onclick=()=>openSheet('#demo');
+  $('[data-catalog]').onclick=()=>openSheet('#catalogBox');
+  for(const sheet of all('dialog.sheet')){
+    sheet.querySelector('[data-dismiss]').onclick=()=>sheet.close();
+    sheet.addEventListener('click',e=>{
+      if(e.target!==sheet)return;
+      const r=sheet.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
+    });
+  }
+  function oldLinks(){
+    if(location.hash==='#simulation')openSheet('#demo');
+    if(location.hash==='#features'||location.hash==='#catalog')openSheet('#catalogBox');
+  }
+  oldLinks();
+  addEventListener('hashchange',oldLinks);
   addEventListener('load',progress);
 })();

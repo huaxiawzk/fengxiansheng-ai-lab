@@ -1,4 +1,3 @@
-/* 与 content/site.json 保持同步，供静态页面和离线浏览使用 */
 window.SITE_CONTENT = {
   "seo": {
     "title": "冯先生的小助手 8.1 · 工程决策版 | 冯先生 AI 工程实验室",
@@ -9,7 +8,7 @@ window.SITE_CONTENT = {
     "ogTitle": "冯先生的小助手 8.1 · 工程决策版",
     "ogDesc": "冯先生的小助手 8.1 工程决策版。试算工期、核对交接、跟踪履约，看看今天最需要协调的工作面。",
     "ogImage": "assets/site-model.webp",
-    "themeColor": "#f6faff"
+    "themeColor": "#030c1c"
   },
   "brand": {
     "name": "冯先生",
@@ -18,15 +17,11 @@ window.SITE_CONTENT = {
   },
   "nav": [
     {
-      "label": "首页",
+      "label": "工程现场",
       "href": "#home"
     },
     {
-      "label": "决策推演",
-      "href": "#simulation"
-    },
-    {
-      "label": "功能全览",
+      "label": "小助手 8.1",
       "href": "#products"
     },
     {
@@ -40,12 +35,12 @@ window.SITE_CONTENT = {
   ],
   "hero": {
     "eyebrow": "8.1 工程决策版",
-    "title": "现场千头万绪，",
-    "titleHighlight": "今天先抓哪件？",
-    "lead": "把进度、材料和工序交接放在一起看。晨会前，先找出最需要协调的三件事。",
+    "title": "你好，我是",
+    "titleHighlight": "冯先生",
+    "lead": "我把施工一线的经验，做成了\n微信小程序「冯先生的小助手」。",
     "intro": "我是冯先生，一名来自施工一线的工程管理数字化实践者。",
-    "primary": "扫码体验小程序",
-    "secondary": "试试工期推演",
+    "primary": "漫游现场",
+    "secondary": "探索小助手",
     "metrics": [
       {
         "num": "14+",
@@ -60,15 +55,15 @@ window.SITE_CONTENT = {
   "scenes": [
     {
       "label": "房建",
-      "image": "assets/site-model.webp"
+      "image": "assets/night-wide-0.webp"
     },
     {
       "label": "桥梁",
-      "image": "assets/bridge.webp"
+      "image": "assets/night-wide-1.webp"
     },
     {
       "label": "隧道",
-      "image": "assets/tunnel.webp"
+      "image": "assets/night-wide-2.webp"
     }
   ],
   "product": {
