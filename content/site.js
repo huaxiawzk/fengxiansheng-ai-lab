@@ -7,7 +7,7 @@ window.SITE_CONTENT = {
     "url": "https://fengyulu.cn/",
     "ogTitle": "冯先生的小助手 8.1 · 工程决策版",
     "ogDesc": "冯先生的小助手 8.1 工程决策版。试算工期、核对交接、跟踪履约，看看今天最需要协调的工作面。",
-    "ogImage": "assets/site-model.webp",
+    "ogImage": "assets/dawn-bridge.webp",
     "themeColor": "#030c1c"
   },
   "brand": {
@@ -17,7 +17,7 @@ window.SITE_CONTENT = {
   },
   "nav": [
     {
-      "label": "工程现场",
+      "label": "首页",
       "href": "#home"
     },
     {
@@ -34,13 +34,13 @@ window.SITE_CONTENT = {
     }
   ],
   "hero": {
-    "eyebrow": "8.1 工程决策版",
-    "title": "你好，我是",
-    "titleHighlight": "冯先生",
+    "eyebrow": "一线工程师 · 冯先生",
+    "title": "从图纸",
+    "titleHighlight": "到现场",
     "lead": "我把施工一线的经验，做成了\n微信小程序「冯先生的小助手」。",
     "intro": "我是冯先生，一名来自施工一线的工程管理数字化实践者。",
-    "primary": "漫游现场",
-    "secondary": "探索小助手",
+    "primary": "试试小助手",
+    "secondary": "夜景漫游",
     "metrics": [
       {
         "num": "14+",

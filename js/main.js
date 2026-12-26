@@ -81,9 +81,11 @@
   const x=d=>38+50*d, y=n=>154-n*.136;
   $('#grid').innerHTML=[0,500,1000].map(n=>'<path d="M38 '+y(n)+'h500"/><text x="31" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>').join('')+
     [1,3,5,7,10].map(d=>'<text text-anchor="middle" x="'+x(d)+'" y="177">'+d+' 天</text>').join('');
+  // The short question and the detailed chart use the same seven remaining days.
+  const remainingOutput=(wait,speed)=>90*wait+(7-wait)*speed;
   function simulate(){
     const speed=Number(rate.value),days=7-delay;
-    const capacity=270+90*delay+days*speed;
+    const capacity=270+remainingOutput(delay,speed);
     const gap=1000-capacity,need=(730-delay*90)/days;
     $('#speed').textContent=speed;
     rate.setAttribute('aria-valuetext',speed+' 平方米每天');
@@ -197,6 +199,35 @@
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
     });
   }
+  const quick=$('#quick'), answers=[...quick.querySelectorAll('.picks button')];
+  let choice=-1;
+  function compare(n){
+    choice=n;
+    answers.forEach((button,i)=>button.setAttribute('aria-pressed',i===choice));
+    const waited=n<0?7:n, total=remainingOutput(waited,105);
+    const surplus=total-730;
+    $('#quickResult').textContent=n<0?'按现在的进度':surplus<0?'明天提产，赶不上':'今天提产，能按期完成';
+    $('#quickGap').textContent=(surplus<0?'差 ':'余 ')+Math.abs(surplus)+' ㎡';
+    $('.prediction').classList.toggle('ok',surplus>=0);
+    $('#measure i').style.width=total/750*100+'%';
+    $('#formula').textContent=['90 ㎡ × 7 天','105 ㎡ × 7 天','90 ㎡ + 105 ㎡ × 6 天'][n+1]+' = '+total+' ㎡';
+  }
+  $('#playcase').onclick=()=>{compare(-1);quick.showModal()};
+  answers.forEach((b,i)=>b.onclick=()=>compare(i));
+  $('#closeQuick').onclick=()=>quick.close();
+  quick.onclick=e=>{
+    if(e.target!==quick)return;
+    const r=quick.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)quick.close();
+  };
+  $('#adjust').onclick=()=>{
+    quick.close();
+    experiments[0].click();
+    rate.value=choice===-1?90:105;
+    setWait(Math.max(0,choice));
+    openSheet('#demo');
+  };
+
   function oldLinks(){
     if(location.hash==='#simulation')openSheet('#demo');
     if(location.hash==='#features'||location.hash==='#catalog')openSheet('#catalogBox');
