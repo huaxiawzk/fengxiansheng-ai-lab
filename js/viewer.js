@@ -46,7 +46,7 @@
   function buttonState(button,label,name) {
     button.title = label;
     button.setAttribute('aria-label',label);
-    button.querySelector('use').setAttribute('href','#'+name);
+    button.querySelector('use').setAttribute('href','#i-'+name);
   }
   function setRunning(state) {
     running = state;
@@ -92,6 +92,20 @@
     draw();
   }
   // Only the camera moves. Cache the light's depth map until the model changes.
+  // Project one real landmark per model. The label stays legible while its leader follows the site.
+  const landmarks = [[3.5,4.7,.4],[2.87,4.5,1.1],[1.97,2.84,1.74]].map(p=>new T.Vector3(...p));
+  const pin=new T.Vector3(), leader=document.querySelector('.leader');
+  function drawPin(){
+    if (dialog.open) return;
+    pin.copy(landmarks[index]).project(camera);
+    const px=(pin.x+1)*canvas.clientWidth/2, py=(1-pin.y)*canvas.clientHeight/2;
+    const label=root.querySelector('.callout');
+    const x=label.offsetLeft+8, y=label.offsetTop+label.offsetHeight*.64-model.offsetTop;
+    const valid=Math.abs(pin.x)<.965 && Math.abs(pin.y)<.965;
+    leader.style.visibility=valid?'visible':'hidden';
+    leader.firstElementChild.setAttribute('d','M'+px+' '+py+' L'+(x-22)+' '+y+' H'+x);
+    leader.lastElementChild.setAttribute('transform','translate('+px+' '+py+')');
+  }
   function draw() {
     if (!aspect || lost || !views[index]) return;
     const height = views[index].height * Math.min(1, Math.cos(pitch) * 1.25);
@@ -103,6 +117,7 @@
                         30*Math.cos(yaw)*Math.cos(pitch));
     camera.lookAt(0,height,0);
     renderer.render(scene,camera);
+    drawPin();
     dirty = false;
   }
   function animate(time) {
@@ -148,6 +163,7 @@
   }
   canvas.onpointerdown = e => {
     if (e.button!==0) return;
+    if (e.pointerType==='mouse') canvas.focus({preventScroll:true});
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
     dragging=true;
@@ -167,7 +183,7 @@
     interact();
   };
   canvas.addEventListener('wheel',e => {
-    if (e.ctrlKey || !e.deltaY) return;
+    if (e.ctrlKey || !e.deltaY || (!dialog.open && document.activeElement!==canvas)) return;
     if (!dialog.open && ((zoom<=.7 && e.deltaY>0) || (zoom>=3.25 && e.deltaY<0))) return;
     e.preventDefault();
     scale(Math.exp(-clamp(e.deltaY*(e.deltaMode?20:1),-110,110)*.0019));

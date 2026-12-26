@@ -1,215 +1,192 @@
-(() => {
+(()=>{
   'use strict';
-  const $ = id => document.getElementById(id);
-  const el = (tag, text) => {
-    const node = document.createElement(tag);
-    if (text != null) node.textContent = text;
-    return node;
-  };
-  function icon(name) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    const use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', '#' + name);
-    svg.setAttribute('aria-hidden','true');
-    svg.append(use);
-    return svg;
+  const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+  const data=window.SITE_CONTENT;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const svg=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+  const choose=(buttons,n)=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',n===i));
+  const animate=el=>{if(!reduced.matches)el.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'})};
+  const menu=$('#menu'),nav=$('nav');
+  function openMenu(open){
+    nav.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',open);
+    menu.innerHTML=svg(open?'x':'menu-2');
   }
-
-  const menu = document.querySelector('.menu');
-  const nav = $('nav');
-  function toggleMenu(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
-    menu.querySelector('use').setAttribute('href', open ? '#x' : '#menu-2');
-    nav.classList.toggle('open', open);
+  menu.onclick=()=>openMenu(!nav.classList.contains('open'));
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.composedPath().includes(menu))openMenu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){openMenu(false);menu.focus()}});
+  const links=all('nav a[href^="#"]');
+  function progress(){
+    const frac=window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    $('.scrollLine').style.transform='scaleX('+Math.max(0,Math.min(1,frac))+')';
+    let current=links[0];
+    for(const a of links)if($(a.hash).getBoundingClientRect().top<innerHeight*.34)current=a;
+    if(frac>.985)current=links.at(-1);
+    links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
   }
-  menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) toggleMenu(false);
+  addEventListener('scroll',progress,{passive:true});
+  addEventListener('resize',progress);
+  // The same local WeChat code is used by every entry point.
+  const box=$('#lightbox'),qr=$('#qr'),save=$('#save');
+  qr.src=data.contact.qrCards[0].img;
+  $('#portrait').src=data.about.portrait;
+  $('#bio').textContent=data.about.bio;
+  $('#intro').textContent=data.about.intro;
+  $('.lead').textContent=data.hero.lead;
+  const title=$('h1'),accent=document.createElement('em');
+  accent.textContent=data.hero.titleHighlight;
+  title.replaceChildren(data.hero.title,document.createElement('br'),accent);
+  $('.brand img').src=data.brand.logo;
+  $('.kicker img').src=data.product.icon;
+  document.title=data.seo.title;
+  const address=data.contact.contactInfo;
+  for(const [i,link] of all('#contact a').entries()){
+    const protocol=i===0?'mailto:':'tel:';
+    const entry=address.find(a=>a.href?.startsWith(protocol));
+    if(!entry){link.hidden=true;continue}
+    link.href=entry.href;
+    link.lastChild.textContent=' '+entry.value;
+  }
+  all('#model img').forEach((el,i)=>{if(data.scenes[i]?.image)el.src=data.scenes[i].image});
+  $('.kicker b').textContent=data.product.title;
+  function show(src,title,note,download=false){
+    $('#preview').src=src;
+    $('#preview').alt=$('#caption').textContent=title;
+    $('#note').textContent=note;
+    save.hidden=!download;
+    if(download)save.href=src;
+    box.showModal();
+  }
+  for(const b of all('[data-scan]'))b.onclick=()=>show(qr.src,data.product.title,'微信扫一扫，或长按保存后在微信中识别。官网演示为 8.1 版，体验内容以微信内当前版本为准。',true);
+  $('#wechat').onclick=()=>show('assets/contact-wechat.png','联系冯先生','微信扫一扫，添加好友交流现场问题。');
+  $('#close').onclick=()=>box.close();
+  box.onclick=e=>{if(e.target===box&&e.target.closest('dialog')){
+    const r=box.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
+  }};
+  const sceneButtons=all('.switch button'),gallery=$('.gallery');
+  const cases=[
+    ['8 号楼 · 外墙抹灰','进度核实','27%','#simulation'],
+    ['桥梁 · 墩柱测量','查看步骤','测量放样','manual.html#layout'],
+    ['隧道 · 掌子面','查看步骤','班前交底','manual.html#brief']
+  ];
+  sceneButtons.forEach((b,i)=>b.onclick=()=>{
+    choose(sceneButtons,i);
+    all('#model img').forEach((im,n)=>im.classList.toggle('active',i===n));
+    const [title,subtitle,key,href]=cases[i];
+    $('#point').innerHTML=title+'<small>'+subtitle+' <b>'+key+'</b></small>';
+    $('.callout').href=href;
+    gallery.dataset.scene=i;
+    gallery.dispatchEvent(new CustomEvent('scenechange',{detail:i}));
+    animate($('#model'));
   });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
-      toggleMenu(false);
-      menu.focus();
-    }
+  // Day three is the last verified day. Only future productivity changes.
+  let delay=0;
+  const waiting=all('.wait button'), rate=$('#rate');
+  const x=d=>38+50*d, y=n=>154-n*.136;
+  $('#grid').innerHTML=[0,500,1000].map(n=>'<path d="M38 '+y(n)+'h500"/><text x="31" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>').join('')+
+    [1,3,5,7,10].map(d=>'<text text-anchor="middle" x="'+x(d)+'" y="177">'+d+' 天</text>').join('');
+  function simulate(){
+    const speed=Number(rate.value),days=7-delay;
+    const capacity=270+90*delay+days*speed;
+    const gap=1000-capacity,need=(730-delay*90)/days;
+    $('#speed').textContent=speed;
+    rate.setAttribute('aria-valuetext',speed+' 平方米每天');
+    $('#output').textContent=Math.min(capacity,1000).toLocaleString('en-US');
+    $('#result').textContent=gap>0?'还差 '+gap+' ㎡':'可按期完成';
+    $('#result').classList.toggle('late',gap>0);
+    const pts=Array.from({length:11},(_,day)=>{
+      const initial=Math.min(day,3+delay);
+      return [x(day),y(Math.min(1000,initial*90+(day-initial)*speed))];
+    });
+    const path='M'+pts.map(p=>p.join(' ')).join(' L');
+    $('#line').setAttribute('d',path);
+    $('#fill').setAttribute('d',path+' V154 H38 Z');
+    $('#dots').innerHTML=pts.map(([px,py],i)=>'<circle cx="'+px+'" cy="'+py+'" r="'+(i===10||i===3+delay?5:3)+'"/>').join('');
+    const tip=gap>0?'到期还差 '+gap+' ㎡，剩下 '+days+' 天的日均产量至少要达到 '+(Math.ceil(need*10)/10)+' ㎡。':
+      '到期可完成全部计划'+(gap<0?'，理论产能还有 '+(-gap)+' ㎡ 余量。':'，刚好达标。');
+    $('#insight').textContent=(delay?'按原速度再做 '+delay+' 天，':'下一班起提到每天 '+speed+' ㎡，')+tip;
+  }
+  function setWait(n){delay=n;choose(waiting,n);simulate();animate($('#chart'))}
+  waiting.forEach((b,i)=>b.onclick=()=>setWait(i));
+  rate.oninput=simulate;
+  $('#resetCalc').onclick=()=>{rate.value=105;setWait(0)};
+  simulate();
+
+
+  const experiments=all('.experiments button'),dates=all('.date button');
+  const notes=[
+    ['无日期冲突','东、西两个立面都计划在交接日之后开工。先确认交接范围，再核对人机进场。'],
+    ['1 处同日','东立面计划在交接当天开工，需核对班次、联验时间和可交接范围。'],
+    ['1 处更早 · 1 处同日','东立面计划早一天进场，先协调分段交接或调序。西立面同日开工，需核对班次。']
+  ];
+  function trial(n){
+    choose(dates,n);
+    $('#impact').textContent=notes[n][0];
+    $('#impact').classList.toggle('late',n!==0);
+    $('#advice').textContent=notes[n][1];
+    $('.schedule').style.setProperty('--day',n);
+    all('.track').forEach((row,i)=>row.classList.toggle('conflict',i>0&&i<=n));
+  }
+  dates.forEach((b,n)=>b.onclick=()=>trial(n));
+  trial(1);
+  const hint=$('.afterSim span').textContent;
+  experiments.forEach((b,n)=>b.onclick=()=>{
+    choose(experiments,n);
+    $('#handoff').hidden=n===0;$('#production').hidden=n===1;
+    $('#question').textContent=n?'交面晚一天，谁要改计划？':'再等一天，还来得及吗？';
+    $('#insHelp').href='manual.html#'+(n?'trial':'capacity');
+    $('.afterSim span').textContent=n?'示例只比较日期。实际项目还可沿登记的工序关系查看间接后续。':hint;
+    animate(n?$('#handoff'):$('#production'));
   });
-  document.addEventListener('focusin', e => {
-    if (!menu.contains(e.target) && !nav.contains(e.target)) toggleMenu(false);
+  const stories=all('#storyTabs button'), device=$('.device img');
+  const shots=[['管理首页','today'],['工作面核对','trial'],['工程部长履职简报','queue']];
+  let current=0;
+  function slide(i){
+    current=(i+shots.length)%shots.length;
+    choose(stories,current);
+    device.src='assets/preview-'+(current+1)+'.jpg';
+    device.alt='8.1 '+shots[current][0];
+    $('#step').textContent='0'+(current+1);
+    $('#storyLink').href='manual.html#'+shots[current][1];
+    animate(device);
+  }
+  stories.forEach((b,i)=>b.onclick=()=>slide(i));
+  $('#next').onclick=()=>slide(current+1);
+  $('#prev').onclick=()=>slide(current-1);
+  let start;
+  device.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});
+  device.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-start;
+    if(Math.abs(dx)>50)slide(current+(dx<0?1:-1));
   });
-  matchMedia('(max-width:740px)').addEventListener('change', () => toggleMenu(false));
-
-  const model = $('model');
-  const gallery = model.parentElement;
-  const scenes = $('scenes');
-  let selected = 0;
-  function showScene(index) {
-    if (!scenes.childElementCount) return;
-    selected = (index + scenes.childElementCount) % scenes.childElementCount;
-    Array.from(scenes.children).forEach((button, i) => {
-      const active = selected === i;
-      button.setAttribute('aria-pressed', active);
-      const image = model.children[i];
-      image.classList.toggle('active', active);
-      image.setAttribute('aria-hidden', !active);
-    });
-    gallery.dataset.scene = selected;
-    gallery.dispatchEvent(new CustomEvent('scenechange',{detail:selected}));
-  }
-  function renderScenes(items) {
-    const icons = ['building-skyscraper','building-bridge','building-tunnel'];
-    scenes.replaceChildren();
-    const photos = items.map(({label,image}, i) => {
-      const button = el('button');
-      button.append(icon(icons[i] || 'world'), label);
-      button.onclick = () => showScene(i);
-      scenes.append(button);
-      const img = i === 0 ? model.firstElementChild : new Image();
-      img.alt = label + '工程示意图';
-      img.src = image;
-      return img;
-    });
-    const canvas = model.querySelector("canvas");
-    model.replaceChildren(...photos);
-    if (canvas) model.append(canvas);
-    showScene(selected);
-  }
-  scenes.onkeydown = e => {
-    if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
-    e.preventDefault();
-    showScene(selected + (e.key === 'ArrowRight' ? 1 : -1));
-    scenes.children[selected].focus();
-  };
-  let down;
-  model.onpointerdown = e => {
-    if (gallery.classList.contains('live') || !e.isPrimary || e.button !== 0) return;
-    down = e.clientX;
-    model.setPointerCapture(e.pointerId);
-  };
-  model.onpointercancel = () => { down = null; };
-  model.onpointerup = e => {
-    if (!e.isPrimary || down == null) return;
-    const distance = down - e.clientX;
-    if (Math.abs(distance) > 35) showScene(selected + Math.sign(distance));
-    down = null;
-  };
-
-  const dialog = document.querySelector('dialog');
-  $('enlarge').onclick = e => {
-    if (!dialog.showModal) return;
-    e.preventDefault();
-    dialog.showModal();
-  };
-  dialog.onclick = e => {
-    if (e.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right ||
-        e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
-  };
-  if (matchMedia('(pointer:coarse)').matches) {
-    $('tip').textContent = '微信内长按识别，或点击放大';
-    $('hint').textContent = '微信内长按识别，或保存后用微信扫一扫从相册选取';
-  }
-
-  const sections = ['home','products','about'].map($);
-  function highlight() {
-    const end = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
-    const active = end ? $('about') :
-      sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .36).pop() || $('home');
-    for (const link of nav.children) {
-      if (active && link.hash === '#' + active.id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  let observer;
-  function trackSections() {
-    observer?.disconnect();
-    const top = Math.round(innerHeight * .36);
-    observer = new IntersectionObserver(highlight, {
-      rootMargin: '-' + top + 'px 0px -' + (innerHeight - top - 1) + 'px 0px'
-    });
-    sections.forEach(section => observer.observe(section));
-    highlight();
-  }
-  trackSections();
-  const endObserver = new IntersectionObserver(highlight,{threshold:[0,1]});
-  endObserver.observe(document.querySelector('footer'));
-  window.addEventListener('resize', trackSections);
-
-  function render(c) {
-    const {seo,brand,hero,product,about,contact,footer} = c;
-    document.title = seo.title;
-    for (const key of ['description','keywords','author','theme-color']) {
-      document.querySelector('meta[name="'+key+'"]').content = key === 'theme-color' ? seo.themeColor : seo[key];
-    }
-    const og = {title:seo.ogTitle,description:seo.ogDesc,url:seo.url,image:new URL(seo.ogImage,seo.url).href};
-    for (const [key,value] of Object.entries(og)) {
-      document.querySelector('meta[property="og:'+key+'"]').content = value;
-    }
-    document.querySelector('.brand img').src = brand.logo;
-    $('brand').textContent = brand.name + ' ' + brand.sub;
-    nav.replaceChildren(...c.nav.map(({label,href}) => {
-      const a = el('a',label);
-      a.href = href;
+  $('.device').onclick=()=>show(device.src,device.alt,'界面使用模拟项目数据，实际内容随项目与岗位而变化。');
+  const features=$('#features'),filters=$('.filters'),product=data.product;
+  function selectGroup(index){
+    choose(all('.filters button'),index);
+    const rows=product.features.filter(f=>f.group===index);
+    features.replaceChildren(...rows.map((f,i)=>{
+      const a=document.createElement('a');
+      a.href='manual.html#'+encodeURIComponent(f.topic);
+      a.style.animationDelay=i*32+'ms';
+      a.innerHTML='<img alt=""><div><b></b><p></p></div>'+svg('arrow-up-right');
+      a.firstChild.src=f.icon;
+      a.querySelector('b').textContent=f.title;
+      a.querySelector('p').textContent=f.text;
       return a;
     }));
-    for (const id of ['eyebrow','title','lead','intro','primary','secondary']) $(id).textContent = hero[id];
-    $('highlight').textContent = hero.titleHighlight;
-    $('metrics').replaceChildren(...hero.metrics.map(({num,label}) => {
-      const item = el('div');
-      const amount = el('b',String(num).replace(/\+$/,''));
-      if (String(num).endsWith('+')) amount.append(el('sup','+'));
-      item.append(amount,label);
-      return item;
-    }));
-    renderScenes(c.scenes);
-    document.querySelector('.product-name img').src = product.icon;
-    $('productTitle').textContent = product.title;
-    $('position').textContent = product.position;
-    $('desc').textContent = product.desc;
-    $('features').replaceChildren(...product.features.map((feature,i) => {
-      const details = el('details');
-      const summary = el('summary');
-      const image = new Image(36,36);
-      image.src = feature.icon;
-      image.alt = '';
-      summary.append(image,feature.title,icon('plus'));
-      details.append(summary,el('p',feature.text));
-      details.open = i === 0;
-      return details;
-    }));
-    const qr = contact.qrCards[0];
-    $('code').src = $('thumb').src = $('save').href = $('enlarge').href = qr.img;
-    $('qrTitle').textContent = qr.title;
-    $('portrait').src = about.portrait;
-    $('aboutTitle').textContent = about.title;
-    $('bio').textContent = about.bio;
-    $('storyText').textContent = about.intro;
-    $('quote').textContent = about.quote;
-    $('contactLabel').textContent = $('contactTitle').textContent = contact.title;
-    $('links').replaceChildren(...contact.contactInfo.map(({label,value,href}) => {
-      const link = el('a');
-      link.href = href;
-      link.setAttribute('aria-label',label+' '+value);
-      link.append(icon(href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'mail' : 'world'),value);
-      return link;
-    }));
-    $('copyright').textContent = footer.copyright;
-    $('disclaimer').textContent = footer.disclaimer;
-    highlight();
+    progress();
   }
-
-  // site.js supports direct file previews. HTTP also picks up edits made only in JSON.
-  const initial = window.SITE_CONTENT;
-  if (initial?.product) render(initial);
-  if (location.protocol.startsWith('http')) {
-    fetch('content/site.json',{cache:'no-cache'})
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data?.product && JSON.stringify(data) !== JSON.stringify(initial)) render(data);
-      }).catch(() => { /* Keep the bundled content when offline. */ });
-  }
-  const aliases = {story:'about',practice:'about',capabilities:'products'};
-  const target = aliases[location.hash.slice(1)];
-  if (target) $(target).scrollIntoView({behavior:'instant'});
+  product.groups.forEach((name,index)=>{
+    const b=document.createElement('button');
+    b.textContent=name;
+    const count=document.createElement('small');
+    count.textContent=product.features.filter(f=>f.group===index).length;
+    b.append(count);
+    b.onclick=()=>{selectGroup(index);history.replaceState({group:index},'')};
+    filters.append(b);
+  });
+  selectGroup(product.groups[history.state?.group]?history.state.group:0);
+  if(location.hash==='#products')requestAnimationFrame(()=>$('#products').scrollIntoView({behavior:'instant'}));
+  addEventListener('load',progress);
 })();

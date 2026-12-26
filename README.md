@@ -1,51 +1,38 @@
-# 冯先生 AI工程实验室 · 静态网站
+# 冯先生的小助手 8.1 · 工程决策版展示网站
 
-纯静态站点，不需要数据库、Node.js、PHP 或任何后端环境；文案集中在 `content/site.json`，配 `admin/` 可视化后台，改完 1 分钟上线。
-**部署与后台的完整步骤见 [部署说明.md](部署说明.md)。**
+静态站点，解压后可双击 `index.html` 预览，也可用本地 HTTP 服务。线上地址为 [fengyulu.cn](https://fengyulu.cn/)，[使用说明书](https://fengyulu.cn/manual) 可以单独打开和打印。现有 GitHub 仓库的 main 分支关联网站部署。
 
-## 目录结构
+## 源码与维护
 
-```text
-index.html          页面骨架（内容由 js/main.js 渲染）
-css/styles.css      全站样式
-js/main.js          页面和展示区切换
-js/models.js        房建、桥梁、隧道三维几何体
-js/viewer.js        自动旋转、视角控制、触摸手势和大图查看
-js/three.min.js     Three.js 0.180.0 本地精简构建，许可见 assets/three-license.txt
-content/site.json   ★ 全站文案（后台改这个）
-content/site.js     同一份内容的 JS 版本（file:// 直开兜底 + 首屏秒渲染）
-admin/index.html    可视化内容后台
-assets/             原站图标、头像、小程序码、工程示意图和 Tabler 图标许可
-404.html robots.txt sitemap.xml
+- `index.html` 包含页面结构、首屏文案、模拟案例、截图讲解及图标定义。
+- `css/styles.css` 包含首页布局、不同屏幕宽度下的样式和减少动画选项。
+- `js/main.js` 处理模型切换、二维码、工期与交接推演、功能分类和手机导航。
+- `content/site.json` 保存功能、个人简介、场景图片和联系方式等。首页直接读取 `content/site.js`，以便离线使用。仓库中的原有编辑器位于 `admin/`，使用说明见 [部署说明](部署说明.md)。推演、使用说明书和静态版式在各自源码中维护。
+- `manual.html` 是独立的 HTML 文件，内嵌样式、脚本和截图。每项操作对应一个带唯一 id 的 details 元素。修改条目时要检查场景导航、搜索关键词和培训清单中的对应引用。
+- `assets/` 保留原有产品图标、微信小程序码、头像和三维预览图。preview-1 至 preview-3 为 8.1 模拟项目截图，contact-wechat.png 为原网站的作者微信联系码。
+- `js/three.min.js` 为本地 Three.js 构建。许可见 `assets/three-license.txt` 和 `assets/tabler-license.txt`。
+
+手动编辑 `content/site.json` 后，可在项目根目录用 Node 同步页面数据。
+
+```sh
+node -e "const fs=require('fs'),data=require('./content/site.json');fs.writeFileSync('content/site.js','window.SITE_CONTENT = '+JSON.stringify(data,null,2)+';\n')"
 ```
 
-## 本地预览
+`product.features` 中每项的 `group` 是分类下标，从 0 开始。`topic` 必须与说明书中操作的 id 一致。更新版本时一并检查页面标题、简介、截图、资料入口和微信实际发布状态。
 
-```bash
-python -m http.server 8123
-```
+## 演示范围
 
-打开 <http://localhost:8123/>。也可直接双击 `本地预览.bat`。
-
-## 上线（域名未备案）
-
-走 **Cloudflare Pages**：GitHub 仓库 → Pages Connect to Git（Framework None、Build command 留空、输出目录 `/`）→ 域名 NS 交给 Cloudflare 或加 CNAME。全程免备案、自动 HTTPS。
-
-## 内容维护
-
-首页介绍冯先生的工程经历。房建、桥梁和隧道配图是生成的场景示意图，并非项目实拍。小程序介绍使用原有图标和小程序码。页面没有接入小程序的数据接口。
+推演使用模拟数据，不访问微信账号、云函数和项目记录。8 号楼外墙抹灰的计划为 10 天完成 1,000 ㎡，前三天已核实 270 ㎡。推演按连续工作日计算，等待期间每天仍完成 90 ㎡，图表将预计完成量封顶在计划总量。交接示例只对比假设交面日与两道直接后续的计划开工日期。
 
 ## 三维展示
 
-三维模型按房建、桥梁、隧道的顺序对应 `scenes`。后台的图片是静态预览，用于加载时和浏览器无法启用 WebGL 2 时。修改三维结构需要更新 `js/models.js`，同时更新对应的 WebP 预览。
+`js/models.js` 生成房建、桥梁、隧道三个模型，`js/viewer.js` 控制视角、旋转和标注投影。模型顺序与 `scenes` 相同。WebGL 2 不可用时显示原有 WebP 场景图。
 
-默认约 72 秒转一圈，操作后暂停约 4 秒。手机默认上下滑动可翻页，横向拖动旋转，双指缩放。在大图模式中还可以上下拖动调整俯角。开启系统「减少动态效果」时可按播放按钮启动。键盘焦点在模型上时，方向键旋转，加减键缩放，空格键暂停或播放，Home 键复位。
+默认约 72 秒转一圈，操作后暂停约 4 秒。手机上下滑动翻页，横向拖动旋转，支持双指缩放。大图模式下可上下拖动调整俯角。开启系统减少动态效果时，按播放按钮启动旋转。键盘焦点在模型上时，方向键旋转，加减键缩放，空格暂停或播放，Home 复位。
 
-## 发布前检查
+## 发布检查
 
-- 手机 / 电脑端首屏与产品区是否正常
-- 微信能否识别小程序码
-- 邮箱、电话、网址是否正确
-- 域名 HTTPS 是否生效
-- 首页标题、描述、分享封面是否符合公开展示需求
-- 若不准备公开电话，可在 `contact.contactInfo` 删掉电话项
+1. 用手机和桌面宽度确认导航、三维切换、推演、截图放大和小程序码可用。
+2. 检查今天协调与等待一天两种方案，默认日产 105 ㎡ 时分别有 5 ㎡ 余量和 10 ㎡ 缺口。
+3. 检查功能链接能打开说明书对应操作，搜索、岗位培训、打印和返回官网正常。
+4. 用微信确认小程序码指向的线上版本。网站与微信小程序分开发版。
