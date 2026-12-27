@@ -17,6 +17,7 @@
   <script defer src="content/site.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/dawn.js"></script>
+  <script defer src="js/music.js"></script>
   <script defer fetchpriority="low" src="js/three.min.js"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/night.js"></script>
@@ -24,6 +25,7 @@
   <script defer src="js/viewer.js"></script>
 </head>
 <body>
+<audio id="soundtrack" preload="none" loop src="assets/bridge-dawn.mp3"></audio>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-menu-2" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /> </symbol>
 <symbol id="i-x" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /> </symbol>
@@ -67,7 +69,10 @@
   <div class="wrap bar">
     <a href="#home" class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span>冯先生<small>AI ENGINEERING LAB</small></span></a>
     <nav id="nav" aria-label="主导航"><a href="#home">首页</a><a href="#products">小助手 8.1</a><a href="#about">关于我</a><a href="manual.html">使用说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></nav>
-    <button class="primary scan" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验</button>
+    <div class="headerActions">
+      <button class="sound" type="button" aria-label="开启背景音乐" hidden><i></i><i></i><i></i><i></i><i></i></button>
+      <button class="primary scan" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验</button>
+    </div>
     <button class="square" id="menu" aria-expanded="false" aria-label="导航菜单" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu-2"/></svg></button>
   </div>
   <div class="scrollLine"></div>

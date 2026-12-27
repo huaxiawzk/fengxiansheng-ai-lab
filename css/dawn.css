@@ -172,3 +172,43 @@ header .scan{background:#07203893;border-color:#ffffff6b;backdrop-filter:blur(15
   #quick .qValue{font-size:14px}
   #quick .qValue strong{font-size:18px}
 }
+
+/* Background music */
+.headerActions{display:flex;align-items:center;gap:12px}
+.sound{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;width:42px;height:42px;border-radius:50%;position:relative;color:#eef9ff;background:#092942aa;border:1px solid #d1eaff66;backdrop-filter:blur(12px)}
+.sound:hover,.sound.audible{background:#0b3857df;border-color:#9deafa99;color:#a1f5ff}
+.sound i{display:block;width:2px;height:8px;border-radius:3px;background:currentColor;transform-origin:center}
+.sound i:nth-child(2){height:15px;animation-delay:-.54s}
+.sound i:nth-child(3){height:20px;animation-delay:-.2s}
+.sound i:nth-child(4){height:12px;animation-delay:-.38s}
+.sound i:nth-child(5){height:6px;animation-delay:-.12s}
+.sound:not(.audible):after{content:"";position:absolute;width:23px;height:2px;border-radius:2px;transform:rotate(-45deg);background:currentColor;box-shadow:0 -1.5px 0 #163450}
+@media(prefers-reduced-motion:no-preference){
+  .sound.audible i{animation-name:pulseBar;animation-duration:.74s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes pulseBar{0%{transform:scaleY(.32)}50%{transform:scaleY(1)}100%{transform:scaleY(.58)}}
+}
+#viewer .sound,#quick .sound{position:absolute;top:max(22px,env(safe-area-inset-top));left:4%;z-index:9}
+#quick .sound{top:15px;left:auto;right:64px}
+.sheetTop .sound,#lightbox .sound{background:#edf4ff;color:#123e66;border-color:#a6c4df;margin-right:8px}
+.sheetTop .sound.audible,#lightbox .sound.audible{color:#0064b3;background:#daf1ff}
+.sheetTop .sound:after,#lightbox .sound:after{box-shadow:0 -1.5px 0 #edf4ff}
+#lightbox .floater{gap:6px}
+#lightbox .sound{margin-left:auto;margin-right:0}
+#lightbox #close{flex:none}
+@media(max-width:800px){
+  .headerActions{margin-left:auto;gap:8px}
+  header .sound{width:38px;height:38px}
+  .headerActions .scan{margin-left:0;margin-right:5px;padding-inline:10px}
+  .brand small{white-space:nowrap;letter-spacing:.055em}
+}
+@media(max-width:520px){
+  #quick .sound{top:13px;right:54px;width:38px;height:38px}
+  #quick .qBrand{padding-right:72px;gap:7px;font-size:15px}
+  #lightbox h3{font-size:16px;text-align:left}
+}
+@media(max-width:380px){
+  .brand small,#quick .qBrand span{display:none}
+  .headerActions{gap:5px}
+  .headerActions .scan{padding:0 8px;margin-right:2px;font-size:13px}
+  #quick .qBrand{font-size:14px}
+}
