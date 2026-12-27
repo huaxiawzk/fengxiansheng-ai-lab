@@ -212,3 +212,8 @@ header .scan{background:#07203893;border-color:#ffffff6b;backdrop-filter:blur(15
   .headerActions .scan{padding:0 8px;margin-right:2px;font-size:13px}
   #quick .qBrand{font-size:14px}
 }
+
+@media (min-width:801px) and (max-width:870px){
+  header nav{gap:14px}
+  header nav a{white-space:nowrap}
+}
