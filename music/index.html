@@ -295,7 +295,7 @@ function select(s,pos=0){
  if('mediaSession' in navigator&&window.MediaMetadata){
   navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'爱恋',album:s.album,artwork:[{src:new URL(art(s),document.baseURI).href,type:'image/webp'}]})
  }
- if(location.protocol!=='file:'&&params.has('song'))history.replaceState(null,'','?song='+s.id);
+ if(location.protocol!=='file:'&&params.has('song'))history.replaceState(null,'',location.origin+location.pathname+'?song='+s.id);
  start()
 }
 function move(delta,ended=false){
