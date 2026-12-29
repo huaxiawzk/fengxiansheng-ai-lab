@@ -731,6 +731,7 @@ function view(s){
   card('工程部长 · 已登记','8号楼抹灰增援','生产副经理牵头。目标 '+next+' 收工完成 105㎡，提供复测单。')
   if(s.step===1)card('模拟责任人反馈',s.back?'已补充清单，申请再核':'增援已到，班组报量 105㎡','演示凭据 QH-04 · 东立面分区复测记录。','reply','提交结果待复核')
   if(s.step===2){
+   if(entry==='review')q.sub='模拟项目已安排增援，班组报量 105㎡。现在由你独立复核。'
    card('模拟另一位管理员','独立核量后再结案','事项只核对增援及反馈。完成事项不代表工序已交接。','pass','核实 105㎡，结案')
    card('也可试试','复测只有 95㎡','如实记录差异，保留下一步追踪事项。','short','按 95㎡ 记录并看偏差')
    card('凭据不齐','退回责任人补充','要求补齐分区复测记录。','back','退回补充')
@@ -775,6 +776,12 @@ module.exports={start,act,view,seed,csv,day,today,text:memo.text}
 const demo=require('./demo');
 
 let state=demo.start()
+const entry=location.hash.slice(1)
+if(['risk','supply','pipe','week'].includes(entry))state=demo.act(state,entry)
+if(entry==='review'){
+  // Replay the same local example up to, but never through, independent review.
+  for(const action of ['risk','pick0','memo','issue','reply'])state=demo.act(state,action)
+}
 function el(tag,txt,cls,go){
  const v=document.createElement(tag);if(txt)v.textContent=txt;if(cls)v.className=cls;if(go)v.dataset.go=go;return v
 }

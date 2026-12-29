@@ -8,10 +8,8 @@
     close.before(button.cloneNode(true));
   }
   const buttons = document.querySelectorAll('.sound');
-  const key = 'fengyulu:music-off';
-  let off = false, waiting = false, resume = true, fade = 0, request = 0;
-  try { off = localStorage.getItem(key) === '1'; } catch {}
-
+  // Every new page starts quiet. Only a sound button may opt in.
+  let off = true, fade = 0, request = 0;
   function display(playing) {
     const label = playing ? '关闭背景音乐' : '开启背景音乐';
     for (const b of buttons) {
@@ -32,14 +30,13 @@
   async function start() {
     if (off || document.hidden || !music.paused) return;
     const id = ++request;
-    waiting = false;
     // The MP3 is also mixed quietly for devices with hardware-only volume.
     music.volume = .03;
     try {
       await music.play();
     } catch (error) {
       if (id !== request) return;
-      waiting = error.name === 'NotAllowedError';
+      off = true;
       display(false);
       return;
     }
@@ -48,7 +45,7 @@
     const begin = performance.now();
     function rise(now) {
       const t = Math.min(1, Math.max(0, now - begin) / 950);
-      music.volume = .03 + .67 * t * (2 - t);
+      music.volume = .03 + .24 * t * (2 - t);
       if (t < 1) fade = requestAnimationFrame(rise);
     }
     fade = requestAnimationFrame(rise);
@@ -56,8 +53,6 @@
 
   for (const b of buttons) b.onclick = () => {
     off = !music.paused;
-    waiting = false;
-    try { localStorage.setItem(key, off ? '1' : '0'); } catch {}
     if (off) stop();
     else start();
   };
@@ -72,28 +67,11 @@
     for (const b of buttons) b.hidden = true;
   });
 
-  // An audible play() may require a trusted gesture. Never override an opt-out.
-  function unlock(e) {
-    if (!waiting || off || !e.isTrusted || e.target.closest('.sound')) return;
-    if (e.type === 'keydown' && !['Enter', ' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    if (e.type === 'pointerup' && e.button !== 0) return;
-    start();
-  }
-  for (const event of ['pointerup', 'click', 'keydown']) {
-    document.addEventListener(event, unlock, true);
-  }
-
   function suspend() {
-    if (document.hidden && !music.paused) {
-      resume = true;
-      stop();
-    } else if (!document.hidden && resume) {
-      resume = false;
-      start();
-    }
+    off = true;
+    stop();
   }
-  document.addEventListener('visibilitychange', suspend);
-  window.addEventListener('pageshow', suspend);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+  window.addEventListener('pagehide',suspend);
   display(false);
-  suspend();
 })();

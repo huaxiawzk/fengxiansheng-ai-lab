@@ -81,6 +81,25 @@
   $('#bio').textContent=data.about.bio;
   $('#intro').textContent=data.about.intro;
   $('.lead').replaceChildren(...data.hero.lead.split('\n').flatMap((part,i)=>i?[document.createElement('br'),part]:[part]));
+  const profile=data.profile;
+  if(profile){
+    $('#engineer').textContent=$('#profileName').textContent=profile.name;
+    $('#position').textContent=profile.role;
+    $('#playcase').firstChild.nodeValue=data.hero.primary+' ';
+    $('#home .actions a').firstChild.nodeValue=data.hero.secondary+' ';
+    $('#profileRole').textContent=[profile.role,profile.background].filter(Boolean).join(' · ');
+    $('#practice').textContent=profile.practice;
+    $('#skills').replaceChildren(...profile.skills.map(skill=>{
+      const li=document.createElement('li');li.textContent=skill;return li;
+    }));
+  }
+  const edition=data.product.position.split(' ')[0];
+  all('[data-edition]').forEach(node=>node.textContent=edition);
+  $('#edition').textContent=data.product.position;
+  $('#productTitle').textContent=data.product.title;
+  $('#purpose').textContent=data.product.desc;
+  $('#builtBy').textContent=data.product.contribution;
+  $('#stack').textContent=data.product.tech;
   const title=$('h1'),accent=document.createElement('em');
   accent.textContent=data.hero.titleHighlight;
   title.replaceChildren(data.hero.title,document.createElement('br'),accent);
@@ -105,7 +124,7 @@
     if(download)save.href=src;
     box.showModal();
   }
-  for(const b of all('[data-scan]'))b.onclick=()=>show(qr.src,data.product.title,'微信扫一扫，或长按保存后在微信中识别。官网演示为 8.2 版，体验内容以微信内当前版本为准。',true);
+  for(const b of all('[data-scan]'))b.onclick=()=>show(qr.src,data.product.title,'微信扫一扫，或长按保存后在微信中识别。官网演示为 '+edition+' 版，体验内容以微信内当前版本为准。',true);
   $('#wechat').onclick=()=>show('assets/contact-wechat.png','联系冯先生','微信扫一扫，添加好友交流现场问题。');
   $('#close').onclick=()=>box.close();
   box.onclick=e=>{if(e.target===box&&e.target.closest('dialog')){
@@ -191,7 +210,7 @@
     choose(stories,current);
     const row=shots[current];
     device.src='assets/helper82/'+row[0]+'.jpg';
-    device.alt='8.2 模拟场景 · '+row[1];
+    device.alt=edition+' 模拟场景 · '+row[1];
     $('#step').textContent=String(current+1).padStart(2,'0');
     $('#case82 h3').textContent=row[2];
     $('#case82 p').textContent=row[3];
@@ -199,10 +218,20 @@
       const el=document.createElement('span'),b=document.createElement('b');
       b.textContent=row[k+1];el.append(row[k],b);return el;
     }));
+    $('.deviceStage').style.setProperty('--scene-angle',current*60+'deg');
     animate(device);
   }
   slide(0);
-  stories.forEach((b,i)=>b.onclick=()=>slide(i));
+  stories.forEach((b,i)=>{
+    b.onclick=()=>slide(i);
+    b.onkeydown=e=>{
+      const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:shots.length-1}[e.key];
+      if(n===undefined)return;
+      e.preventDefault();
+      slide(n);
+      stories[current].focus({preventScroll:true});
+    };
+  });
   $('#next').onclick=()=>slide(current+1);
   $('#prev').onclick=()=>slide(current-1);
   let start;

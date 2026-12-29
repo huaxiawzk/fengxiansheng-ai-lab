@@ -24,7 +24,8 @@
 
   // Compute the terrain contours once, at source resolution. Dragging only clips layers.
   function trace(){
-    const c=$('#contours'),w=c.width=picture.naturalWidth,h=c.height=picture.naturalHeight;
+    const ratio=Math.min(1,(compact.matches?960:1600)/Math.max(1,picture.naturalWidth));
+    const c=$('#contours'),w=c.width=Math.round(picture.naturalWidth*ratio),h=c.height=Math.round(picture.naturalHeight*ratio);
     if(!w||!h||location.protocol==='file:')return;
     const ctx=c.getContext('2d',{willReadFrequently:true});
     if(!ctx)return;
@@ -78,6 +79,9 @@
     }
     frame=requestAnimationFrame(move);
   }
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches&&frame){cancelAnimationFrame(frame);frame=0;if(compared)setCut(middle())}
+  });
   function touch(){
     cancelAnimationFrame(frame);frame=0;
     home.classList.add('touched');
@@ -122,33 +126,76 @@
   new ResizeObserver(size).observe(aperture);
   compact.addEventListener('change',()=>{if(compared){cancelAnimationFrame(frame);frame=0}size()});
   function reveal(){
-    trace();size();
+    size();
+    if(window.requestIdleCallback)requestIdleCallback(trace,{timeout:900});
+    else setTimeout(trace,120);
     if(!reduced.matches&&!home.classList.contains('touched')&&scrollY<100){
       setCut(100);moveTo(middle(),1800);
     }
   }
   if(picture.complete)reveal();else picture.addEventListener('load',reveal,{once:true});
 
-  // Preserve the night tour and a still gallery on devices without WebGL 2.
-  const gallery=$('.gallery'),viewer=$('#viewer'),host=$('.stage');
-  function available(){
-    const live=gallery.classList.contains('live');
-    if(!pin.hidden&&pin.dataset.live===String(live))return;
-    pin.dataset.live=String(live);
-    pin.hidden=false;
-    pin.querySelector('span').firstChild.nodeValue=live?'探索 3D':'看夜景';
-    pin.setAttribute('aria-label',live?'进入三维模型，可旋转缩放':'浏览三个夜景示意图');
+  // The same dialog supports live 3D and the three still views.
+  const gallery=$('.gallery'),viewer=$('#viewer'),host=$('.stage'),tour=$('#tour');
+  const status=$('#sceneStatus');
+  let loading,opener=pin;
+  function sceneAssets(){
+    if(!loading){
+      const files=['three.min','models','night','render','viewer'];
+      loading=Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.async=false;
+        script.onload=resolve;
+        script.onerror=reject;
+        script.src='js/'+file+'.js?v=field82';
+        document.head.append(script);
+      })));
+    }
+    return loading;
   }
-  window.addEventListener('DOMContentLoaded',available);
-  new MutationObserver(available).observe(gallery,{attributes:true,attributeFilter:['class']});
-  pin.onclick=()=>{
-    if(gallery.classList.contains('live'))$('#expand').click();
-    else {viewer.append(gallery);viewer.showModal()}
+  function fallback(){
+    host.append(gallery);
+    gallery.classList.remove('live','touring');
+    $('#tools').hidden=true;
+    $('#tourBar').hidden=true;
+    viewer.append(gallery);
+    viewer.showModal();
+    $('#stillNote').hidden=false;
     $('#backHome').focus({preventScroll:true});
-  };
+  }
+  async function visit(button){
+    if(home.hasAttribute('aria-busy')||viewer.open)return;
+    opener=button;
+    home.setAttribute('aria-busy','true');
+    status.textContent='正在载入三维场景…';
+    const cancel=()=>{if(!viewer.open)opener=null};
+    const key=e=>{if(e.key==='Escape')cancel()};
+    document.addEventListener('keydown',key);
+    document.addEventListener('pointerdown',cancel);
+    document.addEventListener('focusin',cancel);
+    try{
+      await sceneAssets();
+      if(!opener||document.querySelector('dialog[open]')||home.getBoundingClientRect().bottom<80)return;
+      if(!gallery.classList.contains('live')||!window.siteViewer)fallback();
+      else if(button===tour)window.siteViewer.tour();
+      else window.siteViewer.open();
+    }catch{
+      if(opener&&!document.querySelector('dialog[open]')&&home.getBoundingClientRect().bottom>=80)fallback();
+    }finally{
+      document.removeEventListener('keydown',key);
+      document.removeEventListener('pointerdown',cancel);
+      document.removeEventListener('focusin',cancel);
+      home.removeAttribute('aria-busy');
+      status.textContent='';
+    }
+  }
+  pin.hidden=tour.hidden=false;
+  pin.onclick=()=>visit(pin);
+  tour.onclick=()=>visit(tour);
   $('#backHome').onclick=()=>viewer.close();
   viewer.addEventListener('close',()=>{
-    if(viewer.contains(gallery)&&!gallery.classList.contains('live'))host.append(gallery);
-    if(!gallery.classList.contains('touring'))pin.focus({preventScroll:true});
+    $('#stillNote').hidden=true;
+    if(viewer.contains(gallery))host.append(gallery);
+    opener?.focus({preventScroll:true});
   });
 })();

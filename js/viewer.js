@@ -108,13 +108,14 @@
     tourLast=performance.now();
     wake();
   }
-  tour.onclick=()=>{
+  function startTour(){
     touring=true;tourClock=0;
     root.classList.add('touring');
     bar.hidden=false;
     expand.click();
     tourEnd.focus({preventScroll:true});
-    tourState(true);
+    if(reduce.matches)tourClock=.55;
+    tourState(!reduce.matches);
   };
   playTour.onclick=()=>tourState(!tourPlaying);
   tourEnd.onclick=()=>dialog.close();
@@ -271,17 +272,17 @@
     host.append(root);
     if(wasTour)exitTour();
     buttonState(expand,'放大查看','arrows-maximize');
-    if(!wasTour)expand.focus({preventScroll:true});
+
     resize();
   };
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
-    lost=true;tour.hidden=true;toolbar.hidden=true;
+    lost=true;toolbar.hidden=true;
     if(dialog.open) dialog.close();
     root.classList.remove('live');
   });
   canvas.addEventListener('webglcontextrestored',()=>{
-    lost=false;tour.hidden=false;toolbar.hidden=false;
+    lost=false;toolbar.hidden=false;
     render=createNightRenderer(gl,T);
     index=-1;
     select(Number(root.dataset.scene || 0));
@@ -291,9 +292,14 @@
   model.append(canvas);
   setRunning(running);
   select(Number(root.dataset.scene || 0));
-  tour.hidden=false;
+  window.siteViewer={open:()=>expand.click(),tour:startTour};
   toolbar.hidden=false;
-  reduce.onchange=()=>setRunning(!reduce.matches);
+  reduce.onchange=()=>{
+    if(!reduce.matches)return;
+    intro=dx=dy=mx=my=0;
+    setRunning(false);
+    if(touring)tourState(false);
+  };
   root.addEventListener('scenechange',e=>select(e.detail));
   document.addEventListener('visibilitychange',wake);
   new ResizeObserver(resize).observe(model);
