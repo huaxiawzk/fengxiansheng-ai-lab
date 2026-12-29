@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<base href="https://huaxiawzk.github.io/feng-music/">
+<link rel="preconnect" href="https://huaxiawzk.github.io">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<title>爱恋 · 冯先生的音乐空间</title>
+<meta name="description" content="听爱恋的原创歌曲，翻阅《人生来路》《人间值得》《星辰与远方》《中原渡》中的故事。">
+<link rel="icon" href="covers/artist.webp">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f7f6;--low:#b9c0cd;--gold:#ffda9f;--line:#ffffff22;--hover:#ffffff10}
+body{margin:0;background:#0c1421;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+#glow{position:fixed;inset:-8%;z-index:-2;background:center left/cover no-repeat;filter:blur(85px) saturate(1.2);opacity:.55}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(112deg,#0e18273b,#0d17299e 65%,#0b1423ec),linear-gradient(0deg,#071220d6,transparent 58%)}
+a,button,input,select{color:inherit;font:inherit}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,input,select{background:transparent;border:0;min-width:0;padding:0}
+button{min-height:40px;min-width:40px;border-radius:10px;transition:color .18s,background .18s,transform .18s}
+button:hover{background:var(--hover)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+i,svg{display:block}
+svg{width:21px;height:21px}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.shell{max-width:1680px;margin:auto;padding:0 clamp(24px,4.2vw,74px);display:flex;flex-direction:column;height:100dvh;min-height:590px}
+header,.brand,.actions,.libHead,.filters,.cap,.meta,.progress,.controls,.player,.volume{display:flex;align-items:center}
+header{min-height:clamp(70px,10.5vh,100px);gap:25px;border-bottom:1px solid var(--line);flex:none}
+.home{font-size:14px;color:#e4e8ef}
+.home:hover{color:var(--gold)}
+.brand{gap:11px;position:relative;padding-left:25px}
+.brand:before{content:"";width:1px;height:23px;background:var(--line);position:absolute;left:0}
+.brand strong{font-size:19px;letter-spacing:.08em}
+.brand img{border-radius:50%;object-fit:cover}
+.brand span{color:#cdd1da;font-size:14px;letter-spacing:.1em}
+.actions{margin-left:auto;gap:12px;font-size:14px}
+.actions button{padding:0 13px}
+#open{border:1px solid var(--line)}
+#open[aria-expanded=true]{background:#ffffff12}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(316px,26vw,390px);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(24px,3.6vw,64px);padding:clamp(24px,4.8vh,64px) 0}
+main.wide{grid-template-columns:1fr}
+main.wide .stage,main.wide .transport{max-width:1070px;width:100%;margin:auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,4vw,72px);min-height:0;height:100%}
+.record{width:min(100%,max(220px,calc(73dvh - 188px)),490px);justify-self:center}
+.art{border-radius:14px;overflow:hidden;box-shadow:0 20px 44px #0004,0 0 0 1px #ffffff1c;aspect-ratio:1}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+.playing .art img{animation:breathe 12s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.018)}}
+.meta{justify-content:space-between;gap:12px;margin-top:clamp(16px,3vh,30px)}
+h1{font-size:clamp(23px,2.05vw,36px);letter-spacing:.02em;line-height:1.35;text-wrap:balance}
+#album{color:var(--low);margin-top:7px;font-size:15px}
+#heart svg{width:25px;height:25px}
+#heart[aria-pressed=true]{color:#ffac9e}
+.words{display:flex;flex-direction:column;height:min(100%,610px);min-width:0;min-height:0}
+.cap{justify-content:space-between;color:#dce1ea;padding:0 5px}
+.cap b{font-size:16px;letter-spacing:.1em}
+#follow{font-size:12px;color:var(--low);padding:0 8px;gap:6px}
+#follow:before{content:"";border-radius:8px;background:#ffffff30;width:24px;height:14px;box-shadow:inset 0 0 0 1px #fff2}
+#follow:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;left:10px}
+#follow{position:relative}
+#follow[aria-pressed=true]:before{background:var(--gold)}
+#follow[aria-pressed=true]:after{left:20px;background:#453527}
+#lyrics{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 5px;mask-image:linear-gradient(transparent,black 10%,black 86%,transparent)}
+#lyrics button{width:100%;justify-content:flex-start;text-align:left;line-height:1.75;padding:clamp(8px,1.5vh,16px) 0;color:#c8cbd4;font-size:clamp(16px,1.36vw,23px);letter-spacing:.026em;transition:color .3s}
+#lyrics button:hover{color:white;background:transparent}
+#lyrics .current{color:var(--gold);font-weight:650;font-size:clamp(19px,1.62vw,27px)}
+#lyrics:before,#lyrics:after{display:block;content:"";height:7%}
+#lyrics:after{height:61%}
+aside{grid-row:1/3;grid-column:2;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:clamp(20px,2.25vw,40px)}
+.libHead{gap:11px;flex:none}
+h2{font-size:21px;letter-spacing:.03em}
+#count{font-size:13px;color:var(--low)}
+#close{margin-left:auto;color:var(--low)}
+.filters{gap:10px;margin:18px 0 16px}
+.filters label{display:flex;align-items:center;position:relative;min-width:0;height:39px;background:#ffffff0c;border:1px solid #ffffff1c;border-radius:9px;font-size:13px}
+.filters svg{width:16px;height:16px}
+.filters select{width:122px;padding:0 26px 0 12px;cursor:pointer;appearance:none;height:100%}
+option{background:#152132}
+.filters select+i{position:absolute;right:9px;pointer-events:none}
+.search{flex:1;gap:6px;padding:0 9px;color:var(--low)}
+.search input{width:100%;height:100%;color:white}
+.search input::placeholder{color:var(--low)}
+#tracks{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff24 transparent;overscroll-behavior:contain;padding-right:5px}
+#tracks>p{margin-top:32px;text-align:center;color:var(--low)}
+.track{display:flex;width:100%;padding:10px;gap:12px;text-align:left;justify-content:flex-start;margin-bottom:3px}
+.track img{width:46px;height:46px;object-fit:cover;border-radius:6px}
+.track span{flex:1;min-width:0}
+.track strong,.track small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:500}
+.track small{color:var(--low);font-size:12px;margin-top:3px}
+.track time{font-size:12px;color:var(--low)}
+.track[aria-current]{background:#ffdaa918;color:var(--gold)}
+.track[aria-current] time{color:inherit}
+.track[aria-current] svg{width:18px}
+.transport{align-self:end;padding-top:clamp(16px,3.8vh,45px)}
+.progress{gap:17px;margin-bottom:clamp(12px,2.5vh,26px);color:#d0d5df;font-size:13px}
+time{font-variant-numeric:tabular-nums}
+input[type=range]{--fill:0%;height:22px;cursor:pointer;appearance:none;background:linear-gradient(to right,var(--ink) var(--fill),#ffffff38 var(--fill)) center/100% 4px no-repeat;margin:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:white;width:12px;height:12px;border-radius:50%}
+input[type=range]::-moz-range-thumb{background:white;width:12px;height:12px;border-radius:50%;border:0}
+#seek{flex:1}
+.controls{display:grid;grid-template-columns:1fr auto 1fr}
+#mode{justify-self:start}
+.player{gap:clamp(20px,2.6vw,45px)}
+.player svg{width:26px;height:26px}
+#play{color:#0f1927;background:#fbf7ee;width:62px;height:62px;border-radius:50%}
+#play:hover{background:var(--gold)}
+#play svg{width:29px;height:29px}
+.volume{justify-self:end;gap:4px}
+#vol{width:clamp(54px,6vw,95px)}
+#miniList{display:none}
+#msg{position:fixed;bottom:16%;left:50%;transform:translateX(-50%);background:#101725f7;box-shadow:0 6px 26px #0003;border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-size:14px;z-index:6;width:max-content;max-width:90%}
+@media(max-width:1080px){
+ main{grid-template-columns:1fr}
+ aside{position:fixed;z-index:5;background:#111c2e;inset:0 0 0 auto;width:min(430px,100%);padding:24px;border:none}
+ #shade{position:fixed;inset:0;z-index:4;background:#05091299}
+ .stage{gap:6vw}
+}
+@media(max-width:680px){
+ .shell{padding:0 22px;min-height:530px}
+ header{min-height:64px;gap:14px}
+ .brand{gap:8px;padding-left:0}
+ .brand:before,.home span,#share span,.volume,#open{display:none}
+ .brand img{width:29px;height:29px}
+ .brand strong{font-size:17px}
+ .brand span{font-size:13px}
+ .actions button{padding:0}
+ main{padding:clamp(15px,3vh,30px) 0 max(20px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr)}
+ .stage{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+ .record{width:100%;display:flex;align-items:center;gap:16px}
+ .art{width:min(31vw,17dvh,146px);flex:none;border-radius:10px}
+ .meta{flex:1;margin:0;flex-wrap:wrap;gap:6px}
+ h1{font-size:clamp(19px,5.5vw,26px)}
+ #album{font-size:13px;margin-top:6px}
+ #heart{min-height:32px;min-width:32px}
+ #heart svg{width:21px;height:21px}
+ .words{flex:1;min-height:0}
+ .cap{padding:0}
+ .cap b{font-size:14px}
+ #lyrics button{justify-content:center;text-align:center;font-size:16px}
+ #lyrics .current{font-size:19px}
+ #miniList{display:flex;justify-self:end}
+ .transport{padding-top:10px}
+ .progress{gap:12px;font-size:12px;margin-bottom:12px}
+ .player{gap:clamp(10px,4vw,24px)}
+ #play{width:56px;height:56px}
+ aside{inset:auto 0 0;width:100%;height:85dvh;padding:18px 18px max(20px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+ .filters label{font-size:14px}
+ .search input{font-size:16px}
+}
+@media(max-height:650px) and (max-width:680px){.art{width:80px}.stage{gap:8px}.shell header{min-height:51px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#msg{pointer-events:none}</style>
+<script>window.ICONS={"arrow-left": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrow-left\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" /> </svg>", "link": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-link\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 15l6 -6\" /> <path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\" /> <path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\" /> </svg>", "playlist": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-playlist\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M14 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M17 17v-13h4\" /> <path d=\"M13 5h-10\" /> <path d=\"M3 9l10 0\" /> <path d=\"M9 13h-6\" /> </svg>", "search": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-search\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" /> </svg>", "chevron-down": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-chevron-down\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 9l6 6l6 -6\" /> </svg>", "x": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-x\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" /> </svg>", "repeat": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-repeat\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3\" /> <path d=\"M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3\" /> </svg>", "repeat-once": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-repeat-once\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3\" /> <path d=\"M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3\" /> <path d=\"M11 11l1 -1v4\" /> </svg>", "arrows-shuffle": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-arrows-shuffle\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M18 4l3 3l-3 3\" /> <path d=\"M18 20l3 -3l-3 -3\" /> <path d=\"M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5\" /> <path d=\"M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3\" /> </svg>", "volume": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-volume\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M15 8a5 5 0 0 1 0 8\" /> <path d=\"M17.7 5a9 9 0 0 1 0 14\" /> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\" /> </svg>", "volume-3": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-volume-3\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\" /> <path d=\"M16 10l4 4m0 -4l-4 4\" /> </svg>", "list": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-list\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" /> </svg>", "music": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-music\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M9 17v-13h10v13\" /> <path d=\"M9 8h10\" /> </svg>", "player-play": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"icon icon-tabler icons-tabler-filled icon-tabler-player-play\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z\" /> </svg>", "player-pause": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"icon icon-tabler icons-tabler-filled icon-tabler-player-pause\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z\" /> <path d=\"M17 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z\" /> </svg>", "player-skip-back": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"icon icon-tabler icons-tabler-filled icon-tabler-player-skip-back\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M19.496 4.136l-12 7a1 1 0 0 0 0 1.728l12 7a1 1 0 0 0 1.504 -.864v-14a1 1 0 0 0 -1.504 -.864z\" /> <path d=\"M4 4a1 1 0 0 1 .993 .883l.007 .117v14a1 1 0 0 1 -1.993 .117l-.007 -.117v-14a1 1 0 0 1 1 -1z\" /> </svg>", "player-skip-forward": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"icon icon-tabler icons-tabler-filled icon-tabler-player-skip-forward\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 5v14a1 1 0 0 0 1.504 .864l12 -7a1 1 0 0 0 0 -1.728l-12 -7a1 1 0 0 0 -1.504 .864z\" /> <path d=\"M20 4a1 1 0 0 1 .993 .883l.007 .117v14a1 1 0 0 1 -1.993 .117l-.007 -.117v-14a1 1 0 0 1 1 -1z\" /> </svg>", "heart": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-heart\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /> </svg>", "heart-filled": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"icon icon-tabler icons-tabler-filled icon-tabler-heart\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\" /> </svg>", "vinyl": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon icon-tabler icons-tabler-outline icon-tabler-vinyl\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M16 3.937a9 9 0 1 0 5 8.063\" /> <path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M20 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M20 4l-3.5 10l-2.5 2\" /> </svg>"};
+</script>
+<script defer src="playlist.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{if(!window.SONGS){document.getElementById('msg').hidden=false;return}
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const audio=$('audio'), lyrics=$('lyrics'), seek=$('seek'), tracks=$('tracks'), filter=$('filter');
+const songs=window.SONGS, small=matchMedia('(max-width:1080px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const icons=window.ICONS;
+const remember=(k,v)=>{try{localStorage.setItem('ailian:'+k,JSON.stringify(v))}catch{}};
+const recall=(k,d)=>{try{return JSON.parse(localStorage.getItem('ailian:'+k))??d}catch{return d}};
+const fav=new Set(recall('likes',[])), last=recall('last',{}), params=new URLSearchParams(location.search);
+let song,queue=songs,mode=recall('mode',0),follow=recall('scroll',true),active=-1,times=[],rows=[],saving=-1,timer,version=0;
+const modes=[['repeat','列表循环'],['repeat-once','单曲循环'],['arrows-shuffle','随机播放']];
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const art=s=>'covers/'+s.cover+'.webp';
+const label=(id,icon,name)=>{const b=$(id);b.innerHTML=icons[icon];b.title=name;b.setAttribute('aria-label',name)};
+document.querySelectorAll('[data-icon]').forEach(e=>{e.innerHTML=icons[e.dataset.icon];if(e.ariaLabel)e.title=e.ariaLabel});
+function note(s,delay=2400){
+ clearTimeout(timer);$('msg').textContent=s;$('msg').hidden=false;
+ timer=setTimeout(()=>$('msg').hidden=true,delay);
+}
+function library(on){
+ $('library').hidden=!on;$('shade').hidden=!on||!small.matches;
+ document.querySelector('main').classList.toggle('wide',!on);
+ $('open').setAttribute('aria-expanded',on);
+ for(const el of document.querySelectorAll('header,.stage,.transport'))el.inert=on&&small.matches;
+ if(on){reveal();if(small.matches)$('close').focus()}
+}
+function reveal(){
+ const b=tracks.querySelector('[aria-current]');
+ if(b)tracks.scrollTop+=b.getBoundingClientRect().top-tracks.getBoundingClientRect().top-tracks.clientHeight/2+32;
+}
+$('open').onclick=()=>library($('library').hidden);
+$('miniList').onclick=()=>library(true);
+$('close').onclick=$('shade').onclick=()=>library(false);
+small.onchange=()=>library(!small.matches);
+for(const v of new Set(songs.map(s=>s.album)))filter.add(new Option(v,v));
+filter.add(new Option('我的收藏','liked'));
+function results(){
+ const q=$('query').value.trim().toLowerCase();
+ return songs.filter(t=>(!filter.value||(filter.value==='liked'?fav.has(t.id):t.album===filter.value))&&
+ (t.title+' '+t.album).toLowerCase().includes(q));
+}
+function render(){
+ const list=results();
+ $('count').textContent=list.length+' 首';tracks.replaceChildren();
+ if(!list.length){const p=document.createElement('p');p.textContent=filter.value==='liked'&&!fav.size?'点歌曲旁的爱心来收藏':'没有找到歌曲';tracks.append(p)}
+ for(const t of list){
+  const b=document.createElement('button');b.className='track';b.dataset.id=t.id;
+  const img=new Image();img.alt='';img.loading='lazy';img.src=art(t);
+  const text=document.createElement('span'),name=document.createElement('strong'),sub=document.createElement('small'),d=document.createElement('time');
+  name.textContent=t.title;sub.textContent=t.album;d.textContent=time(t.duration);text.append(name,sub);b.append(img,text,d);
+  b.onclick=()=>{queue=list;if(small.matches)library(false);if(t===song)toggle();else select(t)};
+  tracks.append(b)
+ }
+ highlight()
+}
+function highlight(){
+ for(const b of tracks.querySelectorAll('.track')){
+  const on=b.dataset.id===song?.id;
+  if(on){b.setAttribute('aria-current','true');if(!b.querySelector('svg'))b.querySelector('time').insertAdjacentHTML('beforebegin',icons.music)}
+  else{b.removeAttribute('aria-current');b.querySelector('svg')?.remove()}
+ }
+}
+filter.onchange=()=>{render();tracks.scrollTop=0;const list=results();queue=list.length?list:songs};
+$('query').oninput=()=>{render();tracks.scrollTop=0;if(!$('query').value.trim())queue=results().length?results():songs};
+function likes(){
+ const on=fav.has(song.id);label('heart',on?'heart-filled':'heart',on?'取消收藏':'收藏');$('heart').setAttribute('aria-pressed',on)
+}
+$('heart').onclick=()=>{
+ if(fav.has(song.id))fav.delete(song.id);else fav.add(song.id);
+ remember('likes',[...fav]);likes();if(filter.value==='liked')filter.onchange()
+};
+function scrollMode(){
+ $('follow').setAttribute('aria-pressed',follow);
+ $('follow').title=follow?'按歌词长度估算，点击暂停滚动':'点击继续跟随播放进度';
+}
+function center(smooth=false){
+ if(!rows[active])return;
+ const delta=rows[active].getBoundingClientRect().top-lyrics.getBoundingClientRect().top;
+ lyrics.scrollTo({top:Math.max(0,lyrics.scrollTop+delta-lyrics.clientHeight*.36),behavior:smooth&&!reduced.matches?'smooth':'instant'})
+}
+function setFollow(on,save=false){
+ follow=on;scrollMode();if(on)center();if(save)remember('scroll',on)
+}
+$('follow').onclick=()=>setFollow(!follow,true);
+for(const evt of ['wheel','touchmove'])lyrics.addEventListener(evt,()=>setFollow(false),{passive:true});
+lyrics.onkeydown=e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key))setFollow(false)};
+function lines(){
+ active=-1;lyrics.replaceChildren();lyrics.scrollTop=0;
+ const plain=song.lyrics.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ const timed=plain.flatMap(l=>[...l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)].map(m=>({at:Number(m[1])*60+Number(m[2]),s:l.replace(/\[.*?\]/g,'').trim()}))).filter(x=>x.s).sort((a,b)=>a.at-b.at);
+ const content=timed.length?timed.map(x=>x.s):plain;
+ const weights=content.map(l=>Math.max(5,l.replace(/[\s，。！？、]/g,'').length)**.68);
+ const total=weights.reduce((a,b)=>a+b,0);let passed=0;
+ const pad=Math.min(14,song.duration*.06);
+ times=timed.length?timed.map(x=>x.at):weights.map(w=>{const t=pad+passed/total*(song.duration-pad*2);passed+=w;return t});
+ $('follow').textContent=timed.length?'同步滚动':'估算滚动';
+ rows=content.map((l,i)=>{
+  const b=document.createElement('button');b.textContent=l;b.title=(timed.length?'跳转至 ':'估算位置 ')+time(times[i]);
+  b.onclick=()=>{audio.currentTime=times[i];setFollow(true);start()};lyrics.append(b);return b
+ });
+ setFollow(recall('scroll',true))
+}
+function save(){
+ if(song&&audio.readyState>=1)remember('last',{id:song.id,pos:audio.ended?0:audio.currentTime})
+}
+const paint=el=>el.style.setProperty('--fill',100*el.value/el.max+'%');
+function tick(){
+ const t=audio.currentTime||0;
+ seek.value=t;paint(seek);$('elapsed').textContent=time(t);
+ let i=times.findLastIndex(v=>v<=t);if(i<0)i=0;
+ if(i!==active){rows[active]?.classList.remove('current');rows[i]?.classList.add('current');active=i;if(follow)center(true)}
+ if(Math.floor(t/3)!==saving){saving=Math.floor(t/3);save()}
+}
+function playback(){
+ const playing=!audio.paused&&!audio.ended;
+ document.body.classList.toggle('playing',playing);
+ if(playing)label('play','player-pause','暂停');else label('play','player-play','播放');
+ if('mediaSession' in navigator)navigator.mediaSession.playbackState=playing?'playing':'paused'
+}
+async function start(){
+ const v=version;
+ try{await audio.play();if(v===version)$('msg').hidden=true}
+ catch(e){if(e.name==='AbortError'||v!==version)return;
+  note(e.name==='NotAllowedError'?'点击播放键，开始听歌':'音频加载失败，请再次点击播放或切换歌曲',4000);playback()}
+}
+function toggle(){if(audio.paused){if(audio.error)audio.load();start()}else audio.pause()}
+function select(s,pos=0){
+ version++;song=s;saving=-1;
+ $('title').textContent=s.title;$('album').textContent='爱恋　·　'+s.album;
+ document.title=s.title+' - 爱恋 | 冯先生的音乐空间';
+ $('art').src=art(s);$('art').alt=s.title+'封面';$('glow').style.backgroundImage='url("'+art(s)+'")';
+ audio.src='music/'+s.id+'.mp3';
+ if(pos>0&&pos<s.duration-2)audio.currentTime=pos;
+ seek.max=s.duration;$('duration').textContent=time(s.duration);
+ lines();tick();highlight();likes();reveal();
+ if('mediaSession' in navigator&&window.MediaMetadata){
+  navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'爱恋',album:s.album,artwork:[{src:new URL(art(s),document.baseURI).href,type:'image/webp'}]})
+ }
+ if(location.protocol!=='file:'&&params.has('song'))history.replaceState(null,'','?song='+s.id);
+ start()
+}
+function move(delta,ended=false){
+ if(ended&&mode===1){audio.currentTime=0;start();return}
+ const i=queue.indexOf(song),len=queue.length;
+ if(mode===2&&len>1)delta=1+Math.floor(Math.random()*(len-1));
+ select(queue[i<0?(delta<0?len-1:0):(i+delta+len)%len])
+}
+function setMode(){label('mode',...modes[mode]);remember('mode',mode)}
+$('mode').onclick=()=>{mode=(mode+1)%3;setMode();note(modes[mode][1])};
+$('play').onclick=toggle;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+audio.onended=()=>move(1,true);
+audio.onplay=audio.onplaying=playback;audio.onpause=()=>{playback();save()};
+audio.ontimeupdate=tick;
+audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration)){seek.max=audio.duration;$('duration').textContent=time(audio.duration)}tick()};
+audio.onerror=()=>{note('暂时无法播放，请重试或换一首',5000);playback()};
+seek.oninput=()=>{audio.currentTime=+seek.value;tick()};
+function volume(){
+ const v=audio.muted?0:audio.volume;$('vol').value=v;paint($('vol'));label('mute',v?'volume':'volume-3',v?'静音':'取消静音')
+}
+$('vol').oninput=()=>{audio.volume=+$('vol').value;audio.muted=false;remember('volume',audio.volume);volume()};
+$('mute').onclick=()=>{if(!audio.volume)audio.volume=.8;else audio.muted=!audio.muted;volume()};
+audio.volume=recall('volume',.8);
+$('share').onclick=async()=>{
+ const u=new URL(location.protocol==='file:'?'https://huaxiawzk.github.io/feng-music/':location.href);u.search='?song='+song.id;u.hash='';
+ try{if(navigator.share&&small.matches)await navigator.share({title:document.title,url:u.href});
+ else{await navigator.clipboard.writeText(u.href);note('歌曲链接已复制')}}
+ catch(e){if(e.name!=='AbortError')window.prompt('复制歌曲链接',u.href)}
+};
+if('mediaSession' in navigator){
+ for(const [name,fn] of Object.entries({play:start,pause:()=>audio.pause(),nexttrack:()=>move(1),previoustrack:()=>move(-1),seekto:e=>audio.currentTime=e.seekTime})){
+  try{navigator.mediaSession.setActionHandler(name,fn)}catch{}
+ }
+}
+window.addEventListener('pagehide',()=>{save();audio.pause()});
+window.addEventListener('resize',()=>{if(follow)center()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')library(false);
+ if(e.target.closest('input,select,button,a'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')audio.currentTime=Math.max(0,Math.min(+seek.max,audio.currentTime+(e.key==='ArrowRight'?5:-5)))
+});
+render();library(!small.matches);setMode();volume();
+const id=params.get('song')||last.id;
+select(songs.find(t=>t.id===id)||songs[0],params.has('song')?0:last.pos)
+})();
+
+})</script>
+</head>
+<body>
+<div id="glow"></div>
+<div class="shell">
+<header>
+<a class="home" href="https://fengyulu.cn/" aria-label="返回冯先生的主页"><i data-icon="arrow-left"></i><span>返回主页</span></a>
+<div class="brand"><img src="covers/artist.webp" alt="" width="36" height="36"><strong>爱恋</strong><span>原创音乐</span></div>
+<div class="actions">
+<button id="share"><i data-icon="link"></i><span>分享歌曲</span></button>
+<button id="open" aria-controls="library" aria-expanded="true"><i data-icon="playlist"></i>歌单</button>
+</div>
+</header>
+<main>
+<section class="stage" aria-label="播放区">
+<div class="record">
+<div class="art"><img id="art" alt=""></div>
+<div class="meta"><div><h1 id="title"></h1><p id="album"></p></div><button id="heart" aria-label="收藏"></button></div>
+</div>
+<section class="words" aria-label="歌词">
+<div class="cap"><b>歌词</b><button id="follow" aria-pressed="true">估算滚动</button></div>
+<div id="lyrics" tabindex="0" aria-label="歌词，滚动可自由浏览"></div>
+</section>
+</section>
+<div class="transport">
+<div class="progress"><time id="elapsed">0:00</time><input type="range" min="0" step="0.1" value="0" id="seek" aria-label="播放进度"><time id="duration"></time></div>
+<div class="controls">
+<button id="mode" aria-label="列表循环"></button>
+<div class="player"><button id="prev" aria-label="上一首" data-icon="player-skip-back"></button>
+<button id="play" aria-label="播放" data-icon="player-play"></button>
+<button id="next" aria-label="下一首" data-icon="player-skip-forward"></button></div>
+<div class="volume"><button id="mute" aria-label="静音" data-icon="volume"></button><input id="vol" aria-label="音量" type="range" min="0" max="1" step=".01" value=".8"></div>
+<button id="miniList" data-icon="playlist" aria-label="打开歌单"></button>
+</div>
+</div>
+<div id="shade" hidden></div>
+<aside id="library" aria-label="歌单">
+<div class="libHead"><h2>播放列表</h2><span id="count"></span><button id="close" aria-label="收起歌单" data-icon="x"></button></div>
+<div class="filters">
+<label><select id="filter" aria-label="选择专辑"><option value="">全部专辑</option></select><i data-icon="chevron-down"></i></label>
+<label class="search"><i data-icon="search"></i><input type="search" placeholder="搜索歌曲" id="query" aria-label="搜索歌曲"></label>
+</div>
+<div id="tracks"></div>
+</aside>
+</main>
+</div>
+<div id="msg" role="status" hidden>歌单未加载，请刷新重试</div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<noscript>请允许浏览器运行 JavaScript 以播放歌曲。</noscript>
+</body></html>
