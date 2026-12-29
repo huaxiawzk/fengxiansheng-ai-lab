@@ -58,7 +58,7 @@
     if(download)save.href=src;
     box.showModal();
   }
-  for(const b of all('[data-scan]'))b.onclick=()=>show(qr.src,data.product.title,'微信扫一扫，或长按保存后在微信中识别。官网演示为 8.1 版，体验内容以微信内当前版本为准。',true);
+  for(const b of all('[data-scan]'))b.onclick=()=>show(qr.src,data.product.title,'微信扫一扫，或长按保存后在微信中识别。官网演示为 8.2 版，体验内容以微信内当前版本为准。',true);
   $('#wechat').onclick=()=>show('assets/contact-wechat.png','联系冯先生','微信扫一扫，添加好友交流现场问题。');
   $('#close').onclick=()=>box.close();
   box.onclick=e=>{if(e.target===box&&e.target.closest('dialog')){
@@ -137,17 +137,24 @@
     animate(n?$('#handoff'):$('#production'));
   });
   const stories=all('#storyTabs button'), device=$('.device img');
-  const shots=[['管理首页','today'],['工作面核对','trial'],['工程部长履职简报','queue']];
+  const shots=[["home", "今日重点", "今天先抓哪件事？", "项目工作台把工期、材料和交面放在一起。点开 8 号楼，就能看到剩余工程量和最晚协调时间。", "前道待交接", "1 处", "材料待核", "2 处", "抹灰剩余", "730 ㎡"], ["board82", "现场问询", "到了现场，应该先找谁？", "按协调时间查看责任人和核量依据。发现报量与实测不一致，先核日志、计量范围和原始记录，再定对外口径。", "现场上报", "92 ㎡", "复测确认", "90 ㎡", "需核差额", "2 ㎡"], ["detail82", "工期推演", "再等一天，还来得及吗？", "抹灰只剩 7 个施工日。若明天仍做 90 ㎡，之后即使每天做到 105 ㎡，节点当天也会差 10 ㎡。", "现有日均", "90 ㎡", "增援日产", "105 ㎡", "晚一天差", "10 ㎡"], ["request82", "一页请示", "向项目经理请示，怎样说清取舍？", "把增援和调序放进同一份请示，写明已核事实、资源前提及最晚答复时间。点开下方样张看完整讨论稿。", "备选措施", "2 套", "最晚答复", "16 时", "复测时间", "明日收工"], ["item82", "会商跟进", "会开完了，谁来跟进？", "请示内容可带入会商，核对工作面、责任人和期限后再登记。责任人上报结果，另一位管理员核实后结案或退回。", "关联部位", "8 号楼", "前次承诺", "100 ㎡", "核实完成", "90 ㎡"], ["weekly82", "周例会", "周例会，哪些数字可以直接用？", "按工作面列出近七天已核数量，缺报另列。不同单位不相加，实绩和预测分开写，形成可复核的周例会简报。", "已核天数", "3 天", "抹灰实绩", "270 ㎡", "当前研判", "3 项"]];
   let current=0;
   function slide(i){
     current=(i+shots.length)%shots.length;
     choose(stories,current);
-    device.src='assets/preview-'+(current+1)+'.jpg';
-    device.alt='8.1 '+shots[current][0];
-    $('#step').textContent='0'+(current+1);
-    $('#storyLink').href='manual.html#'+shots[current][1];
+    const row=shots[current];
+    device.src='assets/helper82/'+row[0]+'.jpg';
+    device.alt='8.2 模拟场景 · '+row[1];
+    $('#step').textContent=String(current+1).padStart(2,'0');
+    $('#case82 h3').textContent=row[2];
+    $('#case82 p').textContent=row[3];
+    $('.fig82').replaceChildren(...[4,6,8].map(k=>{
+      const el=document.createElement('span'),b=document.createElement('b');
+      b.textContent=row[k+1];el.append(row[k],b);return el;
+    }));
     animate(device);
   }
+  slide(0);
   stories.forEach((b,i)=>b.onclick=()=>slide(i));
   $('#next').onclick=()=>slide(current+1);
   $('#prev').onclick=()=>slide(current-1);

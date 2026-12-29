@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>冯先生的小助手 8.1 · 工程决策版 | 冯先生 AI 工程实验室</title>
-  <meta name="description" content="冯先生的小助手 8.1 工程决策版。试算工期、核对交接、跟踪履约，看看今天最需要协调的工作面。">
-  <meta property="og:title" content="冯先生的小助手 8.1 · 工程决策版">
+  <title>冯先生的小助手 8.2 · 工程决策版 | 冯先生 AI 工程实验室</title>
+  <meta name="description" content="冯先生的小助手 8.2 工程决策版。试算工期、核对交接、跟踪履约，看看今天最需要协调的工作面。">
+  <meta property="og:title" content="冯先生的小助手 8.2 · 工程决策版">
   <meta property="og:description" content="动手推演 8 号楼的工期，看看今天最值得协调哪件事。">
   <meta property="og:image" content="https://fengyulu.cn/assets/dawn-bridge.webp">
   <meta property="og:url" content="https://fengyulu.cn/">
@@ -45,7 +45,7 @@
     }
   </style>
   <script defer src="content/site.js"></script>
-  <script defer src="js/main.js"></script>
+  <script defer src="js/main.js?v=82"></script>
   <script defer src="js/dawn.js"></script>
   <script defer src="js/music.js"></script>
   <script defer fetchpriority="low" src="js/three.min.js"></script>
@@ -53,6 +53,7 @@
   <script defer src="js/night.js"></script>
   <script defer src="js/render.js"></script>
   <script defer src="js/viewer.js"></script>
+  <link rel="stylesheet" href="css/helper82.css">
 </head>
 <body>
 <audio id="soundtrack" preload="none" loop src="assets/bridge-dawn.mp3"></audio>
@@ -98,7 +99,7 @@
 <header>
   <div class="wrap bar">
     <a href="#home" class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span>冯先生<small>AI ENGINEERING LAB</small></span></a>
-    <nav id="nav" aria-label="主导航"><a href="#home">首页</a><a href="#products">小助手 8.1</a><a href="/x2/" target="_blank" rel="noopener noreferrer" aria-label="拆建房沙盘（新标签页打开）">拆建房沙盘 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://huaxiawzk.github.io/rebirth-second-life/" target="_blank" rel="noopener noreferrer" aria-label="重启第二世（网页版游戏，新标签页打开）">重启第二世 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="/music/" class="musicLink">我的音乐</a><a href="#about">关于我</a><a href="manual.html">使用说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="#home">首页</a><a href="#products">小助手 8.2</a><a href="/x2/" target="_blank" rel="noopener noreferrer" aria-label="拆建房沙盘（新标签页打开）">拆建房沙盘 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://huaxiawzk.github.io/rebirth-second-life/" target="_blank" rel="noopener noreferrer" aria-label="重启第二世（网页版游戏，新标签页打开）">重启第二世 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="/music/" class="musicLink">我的音乐</a><a href="#about">关于我</a><a href="manual.html">使用说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></nav>
     <div class="headerActions">
       <button class="sound" type="button" aria-label="开启背景音乐" hidden><i></i><i></i><i></i><i></i><i></i></button>
       <button class="primary scan" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验</button>
@@ -201,19 +202,16 @@
   <section id="products">
     <div class="wrap show">
       <div class="stories">
-        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span>8.1 工程决策版演示</span></div>
+        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span>8.2 工程决策版演示</span></div>
         <h2>冯先生的小助手</h2>
-        <div id="storyTabs">
-          <button aria-pressed="true"><span>01</span><b>今天先抓哪件事？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>把进度、材料和工序交接放在一起看。晨会前，先找出最需要协调的三件事。</small></button>
-          <button aria-pressed="false"><span>02</span><b>再等一天，还来得及吗？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>对照承诺量与核实量，试一个交接日期，看看哪道后续工序可能受影响。</small></button>
-          <button aria-pressed="false"><span>03</span><b>周例会，拿什么说话？</b><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><small>筛选生产、技术或物资事项，落实责任人。周例会前，再把近七天的核量记录汇成草稿。</small></button>
-        </div>
-        <div class="actions"><button class="primary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button><button class="secondary" data-demo><svg aria-hidden="true"><use href="#i-player-play"/></svg>试试工期推演</button><button class="secondary" data-catalog>全部功能 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></div>
-        <a class="textLink" id="storyLink" href="manual.html#today">阅读对应说明 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <div id="storyTabs" role="group" aria-label="选择工程场景"><button type="button" aria-pressed="true" aria-controls="case82"><span>01</span><b>今日重点</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>02</span><b>现场问询</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>03</span><b>工期推演</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>04</span><b>一页请示</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>05</span><b>会商跟进</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>06</span><b>周例会</b></button></div>
+        <div class="case82" id="case82" aria-live="polite"><h3></h3><p></p><div class="fig82"></div></div>
+        <div class="actions"><a class="primary" href="tour82.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-player-play"/></svg>亲手试一遍</a><button class="secondary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button><button class="secondary" data-catalog>全部功能 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></div>
+        <div class="links82"><a href="assets/helper82/decision.png" target="_blank" rel="noopener">请示样张 ↗</a><a href="assets/helper82/week.png" target="_blank" rel="noopener">周报样张 ↗</a><button data-demo>工期推演</button><a href="manual.html">使用说明 ↗</a></div>
       </div>
       <div class="deviceStage">
-        <button class="device" aria-label="放大示例界面"><img src="assets/preview-1.jpg" width="289" height="625" loading="lazy" alt="8.1 管理首页"></button>
-        <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>8.1 模拟项目 · <b id="step">01</b> / 03</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+        <button class="device" aria-label="放大示例界面"><img src="assets/helper82/home.jpg" width="289" height="625" loading="lazy" alt="8.2 项目工作台"></button>
+        <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>8.2 模拟场景 · <b id="step">01</b> / 06</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -232,7 +230,7 @@
 <dialog id="quick" aria-labelledby="quickTitle">
   <button class="square" aria-label="关闭" id="closeQuick"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="qIntro">
-    <div class="qBrand"><img src="assets/product-little-helper.svg" width="28" height="28" alt="">冯先生的小助手 <span>8.1</span></div>
+    <div class="qBrand"><img src="assets/product-little-helper.svg" width="28" height="28" alt="">冯先生的小助手 <span>8.2</span></div>
     <div class="qLocation">模拟项目　/　8 号楼 · 外墙抹灰</div>
     <h2 id="quickTitle">等到明天，还赶得上吗？</h2>
     <p>还剩 <b>730 ㎡</b>，离交面只剩 <b>7 天</b>。班组每天做 90 ㎡，协调后能提到 105 ㎡。你打算什么时候提产？</p>
@@ -300,7 +298,7 @@
 </dialog>
 <dialog class="sheet" id="catalogBox" aria-label="功能全览"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <section id="catalog" class="wrap block">
-    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em>8.1</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em>8.2</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     <div class="filters" aria-label="选择功能分类"></div>
     <div id="features"></div>
     <p class="usage">点击功能查看操作步骤，实际入口随项目和岗位而变化。</p>

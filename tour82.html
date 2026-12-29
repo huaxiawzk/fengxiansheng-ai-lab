@@ -1,0 +1,807 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>清河综合体 · 小助手 8.2 现场演练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13374c;background:#eef4f6;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}button{cursor:pointer;font:inherit;color:inherit;border:none;background:none;font-weight:600}button:focus-visible{outline:3px solid #f99134}main{max-width:1080px;margin:auto;display:grid;grid-template-columns:340px 1fr;gap:46px;padding:32px 22px 65px}aside{position:sticky;top:32px;align-self:start;padding:32px 26px;background:#103951;color:white;border-radius:20px}aside p{color:#cce4ea;font-size:15px}h1{line-height:1.25;margin:15px 0;font-size:31px}aside span{color:#90e9d4;font-size:14px}aside button{display:block;width:100%;text-align:left;border-top:1px solid #386074;padding:16px 0}aside button:hover{color:#8ce5cf}header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#eef4f6f7;border-bottom:1px solid #c9dbdf;padding:13px 0;font-size:14px;z-index:3}header button{color:#086760}h2{font-size:29px;margin:20px 0 4px}h3{font-size:21px;line-height:1.45;margin:8px 0}p{margin:5px 0;white-space:pre-line}article{padding:22px 24px;border-radius:17px;background:white;margin:16px 0;box-shadow:0 3px 15px #19394c06}article small{color:#006962;font-weight:650;font-size:14px}article p,#sub{color:#405d70}.hot small{color:#ad481b}.action{margin-top:18px;background:#046861;color:white;padding:13px 18px;border-radius:10px;width:100%;font-size:16px}.action:hover{background:#004c4a}.report{border-radius:14px;overflow:hidden;margin-top:16px;background:#fff}.report div{padding:16px 24px;border-bottom:1px solid #d4e4e7}.report div:first-child{background:#11394f;color:white;border-bottom:4px solid #50c5b2}.report strong{color:#076961}footer{font-size:13px;color:#476370;text-align:center;margin-top:25px}
+@media(max-width:760px){main{display:block;padding:0 15px 38px}aside{position:static;padding:16px 20px;margin:16px 0 0}aside button,aside p,h1{display:none}aside span{color:white}article{padding:19px}h2{font-size:24px}header{font-size:13px}}
+@media print{aside,header,button,article,#sub,footer{display:none}main{padding:0;display:block}body{font-size:12px;background:white}.report div{break-inside:avoid;padding:10px}.report div:first-child{color:#143749;background:white}}
+</style></head><body>
+<main><aside><span>冯先生的小助手 8.2　/　清河综合体</span><h1>项目部的一个下午</h1><p>在演示项目里试做一次协调决定。<br>所有操作仅在本页生效，刷新可重来。</p><button data-go="home">01　工作面与交接</button><button data-go="supply">02　砂浆责任核查</button><button data-go="pipe">03　雨水管备料</button><button data-go="week">04　周例会简报</button></aside>
+<section><header><button data-go="home">‹ 演示项目</button><span id="date"></span><button data-go="reset">重新开始</button></header><div id="panel" aria-live="polite"></div><footer>全部为模拟数据　/　不发消息，不写业务库</footer></section></main>
+<script>
+const modules={},cache={};function require(k){if(cache[k])return cache[k].exports;const m=cache[k]={exports:{}};modules[k](m,require);return m.exports}
+modules['./domain']=function(module,require){
+'use strict'
+// 按北京时间收工日计算。整数微单位累加，日期不依赖云函数宿主时区。
+const iso=n=>Number.isFinite(n)&&n>=0&&n<=2932896?new Date(n*86400000).toISOString().slice(0,10):''
+const index=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&iso(Date.parse(d)/86400000)===d?Date.parse(d)/86400000:NaN
+const valid=n=>Number.isFinite(n)&&n>=0&&n<=1e9
+const micro=n=>Math.round(n*1e6)
+const units=n=>n/1e6
+const round=x=>units(micro(x))
+function material(m,today,step){
+ const latest=Number.isInteger(m.leadDays)&&m.leadDays>=0&&m.leadDays<=3650?step(m.needDate,-m.leadDays):''
+ const gap=m.unit&&valid(m.needQty)&&valid(m.available)?Math.max(0,round(m.needQty-m.available)):null
+ const notes=[]
+ let status=gap===null?'库存待核':gap?'可用量不足':'已报可用量充足'
+ if(m.owner==='team'){
+   notes.push('分包自供，核对履约')
+   if(m.issued>0)notes.push('项目有出库，核查代供凭据与实际用途')
+ }else if(m.owner==='project'){
+   if(!m.planId&&gap!==0)notes.push((latest&&latest<=today?'已到提单期限，':'')+'未见关联申请，先核纸单和调拨')
+   if(m.planId&&m.plannedDate>m.needDate)notes.push('计划到货晚于需用日')
+   if(!latest&&gap!==0)notes.push('核实采购和验收周期')
+ }else notes.push('确认合同供料方')
+ if(m.planExcess>0)notes.push('关联需求合计 '+m.planDemand+m.unit+'，申请 '+m.planTotal+m.unit+'，需核对是否重复占量')
+ if(valid(m.arrived))notes.push('关联申请累计到货 '+m.arrived+m.unit+'，未叠加到库存')
+ let variance=null
+ if(m.owner==='project'&&m.line&&m.proof&&m.unit&&['opening','issued','returned','transferIn','transferOut','closing','design','loss'].every(k=>valid(m[k]))){
+   const net=micro(m.opening)+micro(m.issued)+micro(m.transferIn)-micro(m.transferOut)-micro(m.returned)-micro(m.closing)
+   if(net>=0)variance=units(net-micro(m.design)-micro(m.loss))
+   else notes.push('盘存出现负量，请查退调记录')
+ }
+ if(variance)notes.push((variance>0?'超出':'低于')+'应耗含损耗 '+Math.abs(variance)+m.unit+'，需复核')
+ else if(variance==null&&m.owner==='project')notes.push('节超凭据待补')
+ return {name:m.name,status,latest,gap,variance,note:notes.join('。')}
+}
+function analyze(f,{today,fronts=[]}){
+ const stop=new Set(f.calendar||[])
+ function step(d,n){
+   let t=index(d)
+   if(!Number.isFinite(t)||!Number.isSafeInteger(n)||Math.abs(n)>2932896)return ''
+   const dir=Math.sign(n)
+   // 排除非工作日，预估超远日期也不逐日循环。
+   let target=t+n
+   for(const day of [...stop].map(index).sort((a,b)=>dir*(a-b))){
+     if(dir*(day-t)>0&&dir*(target-day)>=0)target+=dir
+   }
+   return iso(target)
+ }
+ const count=(a,b)=>Math.max(0,index(b)-index(a)+1-[...stop].filter(d=>a<=d&&d<=b).length)
+ const materials=(f.materials||[]).map(m=>material(m,today,step))
+ const issues=[],options=[]
+ for(const [k,v] of Object.entries({people:'人手',equipment:'机具',environment:'环境',briefing:'交底'})){
+   if(f[k]!=='ok')issues.push(v+(f[k]==='no'?'未满足':'待核实'))
+ }
+ if(f.resource&&f.resourceDate>=today&&fronts.some(x=>x._id!==f._id&&x.projectCode===f.projectCode&&
+    !x.revoked&&!x.deleted&&!x.archived&&x.resource===f.resource&&x.resourceDate===f.resourceDate))issues.push('同日资源重复占用，核对班次')
+ if(!materials.length)issues.push('材料需求未登记')
+ materials.forEach((m,i)=>{
+   const raw=f.materials[i]
+   if(m.gap!==0||!['team','project'].includes(raw.owner))issues.push(m.name+' · '+m.status+' '+m.note)
+   else if(m.variance||raw.owner==='team'&&raw.issued>0)issues.push(m.name+' · '+m.note)
+ })
+ const blocked=issues.length>0
+ const readyProof=f.quality==='ok'&&f.handoff==='ok'
+ const handover=f.quality!=='ok'?'联合验收待确认':!readyProof?'待双方签交接单':'已记录联验与交接'
+ if(!readyProof)issues.push(handover)
+ if(materials.some(m=>m.gap!==0)||!materials.length)options.push('先查供料方、现场可用量与到货承诺。调拨前核对原工作面缺口，避免重复申料。')
+ options.push('核实人员、机具和作业空间，向队伍确认可兑现日产量及新增费用。未核实前不计入预测。')
+ options.push('核对'+(f.next||'下道工序')+'的备用工作面和转场时间。换序前确认交接条件，原节点仍需跟进。')
+ const r={materials,issues,options,handover,ready:false,level:'unknown',label:'待核实',finish:'',intervene:'',rate:null,remaining:null,required:null,summary:'核量记录不完整，请逐日核对。未报不按零计算。'}
+ if(!valid(f.total)||!f.total||!f.unit||![today,f.start,f.end,...stop].every(d=>Number.isFinite(index(d)))||f.start>f.end)return r
+ if(today<f.start){r.summary='开工准备中，请核对下道工序条件';return r}
+ const rows=[...(f.reports||[])].sort((a,b)=>a.date.localeCompare(b.date))
+ let sum=0,end=''
+ for(const row of rows){
+   if(!row.verified||!valid(row.actual)||!Number.isFinite(index(row.date))||row.date>today||row.date<f.start||stop.has(row.date)||row.date===end)return r
+   sum+=micro(row.actual)
+   end=row.date
+ }
+ if(!rows.length||rows.length!==count(f.start,sum>=micro(f.total)?end:today))return r
+ const left=micro(f.total)-sum
+ const days=count(today,f.end)-(today<=f.end&&!stop.has(today)?1:0)
+ const need=Math.max(0,left)
+ r.rate=round(units(sum)/rows.length)
+ r.remaining=units(need)
+ r.required=days>0?round(r.remaining/days):null
+ r.finish=!need?end:sum?step(today,Math.ceil(need*rows.length/sum)):''
+ r.ready=!need&&readyProof
+ const late=need>0?sum*days<need*rows.length:end>f.end
+ const cap=valid(f.capacity)?micro(f.capacity):0
+ if(need&&late&&cap*days>=need&&days>0){
+   const wait=Math.floor((cap*days-need)*rows.length/(cap*rows.length-sum))
+   r.intervene=step(today,wait)
+ }
+ if(!need)r.level=!readyProof?(today>=f.end?(f.critical?'red':'orange'):'blue'):late?'orange':'green'
+ else if(late)r.level=f.critical&&(!days||f.confirmed&&cap>0&&cap*days<need)?'red':
+   f.confirmed&&r.intervene&&!blocked?'blue':'orange'
+ else r.level=blocked?'blue':'green'
+ r.label={blue:'可控',green:'正常',orange:'滞后',red:'严重滞后'}[r.level]
+ r.summary=need?'剩余 '+r.remaining+f.unit+'，按核实产量'+(r.finish?'预计 '+r.finish+' 完工':'尚不能预测完工日')+'。'+
+   (r.intervene?'按可兑现日产 '+f.capacity+f.unit+'，最晚 '+r.intervene+' 收工前协调。':''):handover+'，核实量达到计划。'
+ if(f.reviews?.length)options.push('已有处置记录，请对照实施前预测和本班核实量检查效果。')
+ return r
+}
+// 纠偏比较只读。等待期可选维持原速度或停工，未提供费用绝不补零。
+function compare(f,a,today,choices){
+ if(!valid(a.remaining)||!a.remaining||!valid(a.rate)||!Number.isFinite(index(today))||
+   !Array.isArray(choices)||!choices.length||choices.length>4)throw Error('INVALID')
+ const stop=new Set(f.calendar)
+ const move=(days)=>{
+   let target=index(today)+days
+   for(const d of [...stop].sort())if(d>today&&index(d)<=target)target++
+   return iso(target)
+ }
+ const options=choices.map(x=>{
+   if(!['人力','机械','保供','调序'].includes(x.type)||!valid(x.rate)||!micro(x.rate)||!Number.isInteger(x.wait)||
+      x.wait<0||x.wait>3650||x.cost!=null&&!valid(x.cost))throw Error('INVALID')
+   const base=x.stopped?0:micro(a.rate)
+   const left=micro(a.remaining)-base*x.wait
+   const span=left<=0?Math.ceil(micro(a.remaining)/base):x.wait+Math.ceil(left/micro(x.rate))
+   const finish=move(span)
+   if(!finish)throw Error('INVALID')
+   return {type:x.type,wait:x.wait,rate:x.rate,finish,span,meets:finish<=f.end&&x.verified===true,
+      cost:x.cost??null,verified:x.verified===true,stopped:!!x.stopped}
+ })
+ return options.sort((a,b)=>Number(b.meets)-Number(a.meets)||Number(b.verified)-Number(a.verified)||
+   (a.meets&&a.cost!==null&&b.cost!==null?a.cost-b.cost:0)||a.span-b.span)
+}
+// 早会采用最近一个已核实的收工截点。材料与资源按今天重新核查。
+function brief(f,ctx){
+ const {today}=ctx
+ const a=analyze(f,ctx)
+ const concerns=[],actions=[]
+ const flag=(k,line)=>{
+   if(!concerns.includes(k))concerns.push(k)
+   actions.push(line)
+ }
+ a.asOf=a.remaining===null?'':today
+ if(a.level==='unknown'&&f.start<=today){
+   const rows=f.reports.filter(r=>r.verified&&r.date<today)
+   const last=rows[rows.length-1]?.date
+   let previous=index(today)-1
+   const stop=new Set(f.calendar)
+   while(stop.has(iso(previous)))previous--
+   if(last){
+     const prior=analyze({...f,reports:rows},{...ctx,today:last})
+     if(last===iso(previous)&&prior.remaining>0){
+       for(const k of ['summary','level','label','remaining','finish','intervene','rate','required'])a[k]=prior[k]
+       a.asOf=last
+       a.summary='截至 '+last+' 收工，'+prior.summary+' 当班实绩待核。'
+       if(a.intervene&&a.intervene<today)a.summary='截至 '+last+' 收工，剩余 '+a.remaining+f.unit+'，按已核实产量预计 '+a.finish+' 完工。原协调期限已过，请复核当班资源。'
+     }else if(['orange','red'].includes(prior.level)){
+       a.level=prior.level;a.label=prior.label
+       a.summary='截至 '+last+' 的核量有延期风险。后续实绩待核，暂不重估。'
+     }
+   }
+   if(!a.asOf&&(f.start<=iso(previous)||f.reports.some(r=>!r.verified))){
+     flag('evidence','逐日核对漏报或待确认数量，暂不推算完工日')
+   }
+ }
+ if(!a.ready){
+   if(a.intervene&&a.intervene<=today)flag('coordination','最晚协调日 '+a.intervene+(a.intervene<today?' 已过':' 是今天')+'，请核实资源并更新安排')
+   else if(['orange','red'].includes(a.level)&&a.remaining!==0)flag('coordination','核查滞后原因并比较纠偏方案')
+   if(a.remaining===0)flag('handover',a.handover)
+   if(a.issues.some(t=>t.includes('资源重复')))flag('coordination','核对共用资源 '+f.resource+' 在 '+f.resourceDate+' 的班次')
+   for(const k of ['people','equipment','briefing','environment']){
+     if(f[k]==='no')flag('coordination',({people:'人员',equipment:'机具',briefing:'交底',environment:'现场环境'})[k]+'条件未满足，联系责任人核实')
+   }
+ }
+ a.materials.forEach((m,i)=>{
+   const raw=f.materials[i]
+   if(!a.ready&&raw.planExcess>0)flag('supply',m.name+' 关联需求合计超出申请 '+raw.planExcess+raw.unit+'，核对各工作面分配和调拨记录')
+   if(!a.ready&&m.gap!==0&&(!m.latest||m.latest<=today||raw.plannedDate>raw.needDate)){
+     const gap=m.gap===null?'库存待核':'缺 '+m.gap+raw.unit
+     const task=raw.owner==='team'?'核实分包履约':raw.owner!=='project'?'核对供料责任':!raw.planId?'核对漏提和调拨':'核对到货与现场可用量'
+     flag('supply',m.name+' '+gap+'，'+(raw.plannedDate>raw.needDate?'计划到货晚于需用日，':'')+task+(m.latest?'。最晚提单 '+m.latest:'。提前期待核'))
+   }
+   if(m.variance||raw.owner==='team'&&raw.issued>0)flag('variance',m.name+' · '+m.note)
+ })
+ const goal=[...(f.reviews||[])].reverse().find(r=>r.targetDate&&r.targetDate<=today)
+ if(goal){
+   const row=f.reports.find(r=>r.date===goal.targetDate&&r.verified)
+   if(row&&row.actual<goal.target)flag('promise',goal.targetDate+' 承诺 '+goal.target+f.unit+'，核实 '+row.actual+f.unit+'，跟进差异')
+ }
+ if(a.level==='green'&&!a.ready&&concerns.length){a.level='blue';a.label='可控'}
+ return {...a,concerns,actions}
+}
+module.exports={analyze,compare,brief}
+
+};
+modules['./advisor']=function(module,require){
+'use strict'
+// 仅在项目授权过滤后计算。结果不写库，不自动分派，不对外传输。
+const parents=x=>[x.previousId,...(Array.isArray(x.extraPrevious)?x.extraPrevious:[])].filter(Boolean)
+function graph(rows){
+ const children=new Map(),byId=new Map()
+ for(const f of rows){
+  byId.set(f._id,f)
+  for(const p of parents(f)){
+   if(!children.has(p))children.set(p,[])
+   children.get(p).push(f)
+  }
+ }
+ function after(id){
+  const seen=new Set([id]),q=[id],out=[]
+  for(let j=0;j<q.length;j++)for(const x of children.get(q[j])||[]){
+   if(seen.has(x._id))continue
+   seen.add(x._id);q.push(x._id);out.push(x)
+  }
+  return out
+ }
+ return {children,after,byId}
+}
+const plus=(t,n)=>new Date(Date.parse(t)+86400000*n).toISOString().slice(0,10)
+const round=x=>+x.toFixed(3)
+function delay(f,a,today){
+ if(!(f.confirmed&&f.capacity>0&&a.remaining>0&&a.rate>=0&&Number.isFinite(a.rate)&&a.asOf===today&&today<f.end))return null
+ const total=(Date.parse(f.end)-Date.parse(today))/86400000
+ const left=total-new Set((f.calendar||[]).filter(x=>x>today&&x<=f.end)).size
+ if(!Number.isInteger(left)||left<1)return null
+ const short=round(Math.max(0,a.remaining-a.rate-(left-1)*f.capacity))
+ const now=round(Math.max(0,a.remaining-left*f.capacity))
+ const required=left>1?round(Math.max(0,a.remaining-a.rate)/(left-1)):null
+ const message='余 '+a.remaining+f.unit+'，还有 '+left+' 个施工日。按已确认日产 '+f.capacity+f.unit+'，从下一班开始'+(now?'仍差 '+now+f.unit:'理论上能守住节点')+'。若再按均产 '+a.rate+f.unit+' 做一天，'+(required==null?'届时已到节点':'之后日均需 '+required+f.unit)+'，按同一产能'+(short?'还差 '+short+f.unit:'仍可覆盖')+'。'
+ return {short,now,required,message}
+}
+const templates=[
+ [/抹灰/,/砂浆|水泥|石膏/,'抹灰砂浆或设计指定材料'],
+ [/砌筑|砖胎膜/,/砌块|砖|条石/,'砌体主材'],[/砌筑|砖胎膜/,/砂浆|水泥|粘结剂/,'砌筑砂浆或粘结材料'],
+ [/真石漆|外墙涂装/,/真石漆|涂料|面漆/,'面层涂料'],
+ [/雨水管|污水管|排水管|管道安装/,/管材|管节|管道|管子|砼管|混凝土管|波纹管|钢管|塑料管|给水管|排水管|PE管/i,'管材及规格'],
+ [/雨水管|污水管|排水管|管道安装/,/胶圈|接口|密封|连接件|焊材/,'接口材料与连接方式'],
+ [/混凝土浇|砼浇/,/混凝土|砼/,'混凝土供应'],[/钢筋绑扎|钢筋安装/,/钢筋|螺纹钢/,'钢筋'],
+ [/防水/,/卷材|涂膜|防水/,'防水主材'],[/沥青摊铺|沥青路面/,/沥青/,'沥青混合料']
+]
+function omitted(f,quota){
+ const ms=f.materials||[],out=[]
+ for(const [work,material,label] of templates)if(work.test(f.name)&&!ms.some(m=>material.test(m.name)))out.push('按工序名称核对：'+label)
+ for(const q of quota)if(q.frontId===f._id&&q.approved===true&&q.materialCode&&!ms.some(m=>m.materialCode===q.materialCode&&(m.spec||'')===(q.spec||'')&&m.unit===q.unit))
+  out.push('已核定额度未匹配需求：'+[q.materialCode,q.spec,q.unit].filter(Boolean).join(' '))
+ return [...new Set(out)]
+}
+const isOpen=t=>t.status!=='已撤销'&&t.status!=='已复核'
+const title=f=>[f.location,f.name,f.team].filter(Boolean).join(' · ')
+function history(f,rows,today){
+ const examples=[],targets=new Map(),output=[]
+ let days=0,sum=0,disputed=0
+ for(const x of rows){
+  if(x.team!==f.team||x.name!==f.name||x.unit!==f.unit)continue
+  const daily=new Map()
+  for(const r of x.reports||[])if(r.verified&&Number.isFinite(r.actual)&&r.date<=today){
+    sum+=r.actual;days++;daily.set(r.date,r.actual)
+    if(r.qty!==r.actual)disputed++
+  }
+  for(const v of x.reviews||[]){
+   if(!v.targetDate||v.targetDate>today||!(v.target>0))continue
+   targets.set(x._id+'|'+v.targetDate,{location:x.location,date:v.targetDate,decision:v.decision,target:v.target,actual:daily.get(v.targetDate)})
+  }
+ }
+ const sorted=[...targets.values()].sort((a,b)=>b.date.localeCompare(a.date))
+ let missed=0,unverified=0
+ for(const row of sorted){
+  if(row.actual==null)unverified++
+  else if(row.actual<row.target)missed++
+  if(examples.length<4)examples.push(row.date+' '+row.location+' · '+row.decision+'，目标 '+row.target+f.unit+'，'+(row.actual==null?'待核量':'实绩 '+row.actual+f.unit))
+ }
+ output.push(days?'同名队伍、工序与单位共 '+days+' 个已核工作面日，均量 '+round(sum/days)+f.unit+'，报核有差异 '+disputed+' 次。':'尚无同名队伍、同工序同单位的已核实绩。')
+ if(sorted.length)output.push('按每个工作面同一天最后一项产量承诺统计，已达 '+(sorted.length-missed-unverified)+'，未达 '+missed+'，待核 '+unverified+'。')
+ return [...output,...examples]
+}
+function frame(list,tasks,forecasts,today,docs={}){
+ const g=graph(list),groups=new Map(),index=new Map()
+ for(const t of tasks){
+  if(!groups.has(t.frontId))groups.set(t.frontId,[])
+  groups.get(t.frontId).push(t)
+ }
+ for(const n of ['material_quota','material_issue','site_stock']){
+  const m=new Map()
+  for(const x of docs[n]||[]){
+   if(!m.has(x.frontId))m.set(x.frontId,[])
+   m.get(x.frontId).push(x)
+  }
+  index.set(n,m)
+ }
+ function analyze(f,detail=false){
+  const a=forecasts.get(f._id),linked=groups.get(f._id)||[],pending=linked.filter(isOpen)
+  const signals=[],materials=[],gaps=[],reasons=[],week=plus(today,7)
+  const add=(rank,label,why,action,date,area='生产')=>signals.push({rank,label,why,action,date:date||'',area})
+  const children=(g.children.get(f._id)||[]).filter(x=>!forecasts.get(x._id)?.ready)
+  const deadlines=children.map(x=>x.start).sort()
+  const evidence=Object.fromEntries([...index].map(([k,m])=>[k,m.get(f._id)||[]]))
+  const simulation=a?delay(f,a,today):null
+  const active=!a?.ready
+  const near=f.start<=week
+  const priority=pending.filter(t=>t.status==='待会商'||t.urgent||t.due<today)
+  for(const t of priority)add(t.status==='待会商'?1:t.urgent?0:4,t.status==='待会商'?'实施受阻':t.urgent?'紧急跟进':'履职逾期',t.title,t.ownerName+' · '+t.status+'，查看原事项',t.due,'技术')
+  if(active){
+   if(near&&a?.remaining===0&&!a?.ready)add(2,'完工待交接',a.handover||'待核实联验和交接','核对验收状态和双方签认依据',f.end,'技术')
+   if(!a)add(3,'预测不可用','部分工序数据待核','请核实核量记录和材料来源',f.start)
+   if(simulation?.now>0||a?.level==='red')add(1,'节点需重排',a.summary,'核实替代作业面、资源和交接日，超出权限请上报',a.intervene||f.end)
+   else if(a?.intervene||a?.level==='orange'&&a.remaining>0)add(a.intervene&&a.intervene<=today?1:a.concerns?.includes('coordination')?2:3,'协调产能',a.summary,'请施工队负责人确认下一班产量和资源来源',a.intervene||f.end)
+   if(near&&!a?.asOf&&f.start<=today)add(4,'实绩待核',a?.summary||'未取得工序预测','先核实缺报、停工和当班实绩',f.start)
+   if(!a?.ready&&deadlines.length&&(deadlines[0]<=today||(a?.finish&&deadlines[0]<=a.finish)))add(2,'交面冲突','后道最早 '+deadlines[0]+' 开始，'+(a?.finish?'前道预计 '+a.finish+' 完成':'尚无已确认的交面日期'),'核实可分段移交范围、联验和签认安排',deadlines[0])
+   if((near||a?.downstream)&&a?.blockedByPrevious)add(a.downstream?2:3,'前道待交接',a.issues.find(x=>x.startsWith('前道'))||'前置工作面未确认交接','向前道负责人确认交面和联验时间',f.start)
+   if(f.resource&&f.resourceDate>=today&&list.some(x=>x._id!==f._id&&x.resource===f.resource&&x.resourceDate===f.resourceDate))add(2,'资源同时占用',f.resource+' · '+f.resourceDate,'核对实际班次、转场和替代设备',f.resourceDate)
+   if(near&&[f.briefing,f.environment,f.people,f.equipment].includes('no'))add(2,'作业条件未满足',[['交底',f.briefing],['环境',f.environment],['人员',f.people],['机械',f.equipment]].filter(x=>x[1]==='no').map(x=>x[0]).join('、'),'落实现场核查，记录处置依据',f.start,'技术')
+   if(a?.concerns?.includes('promise'))add(2,'承诺未兑现',a.actions.find(x=>x.includes('承诺'))||'实际低于承诺','复查资源、供料与班组实际投入',today)
+   if(f.start<=today&&(!f.materials?.length))add(4,'材料需求待核','工作面尚无材料明细','先查图纸、合同和既有申请，确认是否需料',f.start,'物资')
+   gaps.push(...omitted(f,evidence.material_quota))
+   if(gaps.length)add(near?3:6,'需求可能漏项',gaps[0],'查图纸、清单与供料责任，再核申请及提前期',f.start,'物资')
+  }
+  for(const [i,m] of (f.materials||[]).entries()){
+   const actual=a?.materials?.[i]
+   const tracked=actual&&actual.gap!==0
+   if(active&&tracked){
+    const latest=actual.latest,urgent=latest&&latest<=today||m.plannedDate>m.needDate
+    const cause=m.owner==='team'?'核分包履约':m.owner!=='project'?'供料方待核':!m.planId?'未关联申请':m.plannedDate>m.needDate?'到货晚于需用':'核到货及可用量'
+    const fact=m.name+' · '+(actual.gap==null?'可用量待核':'缺 '+actual.gap+m.unit)+'，'+cause+'，需用 '+m.needDate+(latest?'，最晚提单 '+latest:'，提前期待核')
+    materials.push(fact)
+    add(urgent?1:m.needDate<=week||!latest?3:6,'供料待落实',fact,'先核库存预占与纸单，再确认供料责任和可用日期',latest||m.needDate,'物资')
+   }
+   if(active&&m.planExcess>0)add(2,'申请被超额占用',m.name+' · 总需求超申请 '+m.planExcess+m.unit,'核实各工作面分配，不重复计算共享库存',m.needDate,'物资')
+   if(m.owner==='team'&&m.issued>0||actual?.variance){
+    const why=m.owner==='team'?m.name+' · 分包自供但记录项目发出 '+m.issued+m.unit:m.name+' · 与应耗含损耗相差 '+actual.variance+m.unit
+    materials.push(why)
+    add(3,'耗用差异',why,'核对合同、变更、领用去向、退调、盘存和返工，暂不归责',today,'物资')
+   }
+   if(detail&&m.materialCode&&!docs.partial){
+    const rec=reconcile(f,m,evidence)
+    materials.push(m.name+' · 台账复核：'+rec.note)
+   }
+  }
+  const recent=(f.reports||[]).filter(r=>r.verified&&r.actual!==r.qty&&r.date>=plus(today,-6)&&r.date<=today).sort((x,y)=>y.date.localeCompare(x.date))[0]
+  if(recent)add(4,'报核有差异',recent.date+' 上报 '+recent.qty+f.unit+'，核实 '+recent.actual+f.unit,'按核量依据核对日志和对外口径',recent.date)
+  for(const t of pending)if(!priority.includes(t))add(5,'跟进事项',t.title,t.ownerName+' · '+t.status,t.due,'技术')
+  if(detail){
+   if(f.baseline?.end&&f.baseline.end!==f.end)reasons.push('原基准完工 '+f.baseline.end+'，现计划 '+f.end+'。核对变更依据。')
+   if(a?.asOf&&a.rate!=null&&a.remaining!=null)reasons.push('数据截至 '+a.asOf+'，均产 '+a.rate+f.unit+'，剩余 '+a.remaining+f.unit+'。')
+   if(simulation)reasons.push(simulation.message)
+   else if(active)reasons.push('需当日连续核量、剩余施工日和已确认日产能力，才能比较推迟一天的影响。')
+   for(const id of parents(f)){
+    const prev=g.byId.get(id)
+    reasons.push('前置 · '+(prev?title(prev)+' / '+(forecasts.get(id)?.ready?'已记录交接':'交接待核'):'关联失效，请重新选择'))
+   }
+  }
+  return {signals,materials,gaps,reasons,children,linked,simulation}
+ }
+ return {analyze,graph:g,groups}
+}
+module.exports={parents,graph,delay,omitted,history,frame,title,isOpen}
+
+function compare(x,y){
+ return x.rank-y.rank||Number(y.critical)-Number(x.critical)||(x.date||'9999').localeCompare(y.date||'9999')||(y.affected||0)-(x.affected||0)||x.id.localeCompare(y.id)
+}
+function collect(list,tasks,forecasts,today,docs,ready,users,area=''){
+ const model=frame(list,tasks,forecasts,today,docs),queue=[]
+ const byFront=new Map(ready.map(x=>[x.id,x])),names=new Map(users.map(x=>[x._id,x.name]))
+ const totals={fronts:list.length,blocked:0,critical:0,materials:0,disputes:tasks.filter(t=>t.status==='待会商').length,unread:tasks.filter(t=>t.status==='待接报').length,opening:0}
+ const map=new Map((docs.plan_tasks||[]).map(x=>[x._id,x]))
+ const bound=new Set()
+ const due=plus(today,7)
+ for(const f of list){
+  const prep=byFront.get(f._id),a=forecasts.get(f._id)
+  const {signals,children}=model.analyze(f)
+  if(f.taskId){
+   bound.add(f.taskId)
+   const plan=map.get(f.taskId)
+   if(plan&&plan.endDate&&plan.endDate<f.end)signals.push({rank:3,label:'计划冲突',action:'核对计划版本和里程碑影响',area:'生产',date:plan.endDate,why:'总计划截止 '+plan.endDate+'，工作面计划至 '+f.end})
+  }
+  if(f.start>=today&&f.start<=due&&!a?.ready)totals.opening++
+  if(prep&&prep.near)signals.push({rank:prep.priority?3:4,date:f.start,label:'准备待核',area:'技术',why:prep.issue,action:'逐项核对 '+prep.count+' 条准备与交接记录'})
+  if(!signals.length)continue
+  signals.sort(compareSignal)
+  const first=signals.find(x=>x.area===area)||signals[0],areas=[...new Set(signals.map(z=>z.area))]
+  if(areas.includes('物资'))totals.materials++
+  if(a?.blockedByPrevious)totals.blocked++
+  if(f.critical&&(!a||a.level!=='green'||first.rank<4))totals.critical++
+  queue.push({...first,id:f._id,title:title(f),kind:'front',affected:children.length,areas,critical:!!f.critical,
+   who:names.get(f.technicianId)||'技术员待指定',more:signals.length-1,
+   source:a?.asOf?'核量至 '+a.asOf:'按当前登记核查',secondary:signals.find(x=>x.area!==first.area)?.why||''})
+ }
+ for(const t of tasks.filter(t=>isOpen(t)&&(!t.frontId||!model.graph.byId.has(t.frontId)))){
+  queue.push({id:t._id,kind:'item',title:t.title,rank:t.urgent?0:t.due<=today?3:5,label:t.status,date:t.due,why:t.frontId?'原工作面已变化，请核对关联':t.kind+' · '+t.status,who:t.ownerName,action:'查看办理依据与期限',areas:['技术'],source:'履职记录'})
+ }
+ for(const t of docs.plan_tasks||[]){
+  if(bound.has(t._id)||!/^\d{4}-\d\d-\d\d$/.test(t.startDate)||t.startDate<today||t.startDate>due||['已完成','已关闭','已取消'].includes(t.status))continue
+  queue.push({id:t._id,kind:'plan',title:t.name||t.taskName||t.title||'计划任务',rank:4,label:'计划未关联',date:t.startDate,why:'近期计划未匹配工作面编号',action:'先核实是否已登记，再关联计划或补录工作面',who:t.team||'工程部',areas:['生产'],source:'施工计划'})
+ }
+ queue.sort(compare)
+ const listView=queue.map(t=>({...t,when:t.date?(t.date<today?'已过 '+t.date:t.date===today?'今天':t.date):'待核日期'}))
+ return {totals,queue:listView}
+}
+function compareSignal(a,b){return a.rank-b.rank||(a.date||'9999').localeCompare(b.date||'9999')}
+function drill(f,list,tasks,forecasts,today,docs){
+ const model=frame(list,tasks,forecasts,today,docs),x=model.analyze(f,true)
+ const chain=model.graph.after(f._id).filter(row=>!forecasts.get(row._id)?.ready).sort((a,b)=>a.start.localeCompare(b.start))
+ const immediate=new Set(x.children.map(x=>x._id))
+ if(docs.partial)x.materials.unshift('材料来源不完整，暂不做跨表节超判断。')
+ const conflicts=list.filter(row=>row._id!==f._id&&row.resource&&row.resource===f.resource&&row.resourceDate===f.resourceDate&&row.resourceDate>=today)
+ const downstream=chain.map(row=>({id:row._id,title:title(row),when:row.start,direct:immediate.has(row._id),critical:!!row.critical}))
+ const prior=tasks.filter(t=>t.frontId!==f._id&&t.status==='已复核'&&['会商决策','技术准备','现场求助','现场偏差','方案纠错'].includes(t.kind)&&model.graph.byId.get(t.frontId)?.name===f.name)
+  .sort((a,b)=>b.updateTime-a.updateTime).slice(0,5).map(t=>({id:t._id,title:t.title,place:model.graph.byId.get(t.frontId).location}))
+ const seen=new Set(),signals=x.signals.sort(compareSignal).filter(t=>{if(seen.has(t.why))return false;seen.add(t.why);return true})
+ const asOf=forecasts.get(f._id)?.asOf||''
+ const collisions=conflicts.map(x=>x.resourceDate+' · '+x.resource+' / '+title(x))
+ const hints=[...x.gaps,...x.materials]
+ const headline=signals[0]
+ const summary=[title(f),'截至 '+today+' · 计划 '+f.start+' 至 '+f.end,
+  ...signals.slice(0,3).map(s=>s.label+' · '+s.why),
+  ...x.reasons.slice(0,4),
+  '未交接后续 '+downstream.length+' 处，'+(downstream.length?'最早 '+downstream[0].when+' '+downstream[0].title:'核对线下交接'),
+  ...collisions.slice(0,2),'建议先做：'+(headline?.action||'核对原始记录和现场状态'),
+  '已采取措施及未解决原因：','请协调或拍板的事项：','责任人和最晚答复时间：'].join('\n')
+ return {signals:signals.slice(0,20),reasons:x.reasons,materials:hints,collisions,asOf,summary,prior,history:history(f,list,today),
+  directDates:x.children.map(row=>row.start),downstream:downstream.slice(0,60),affected:downstream.length,finish:forecasts.get(f._id)?.finish||'',today}
+}
+function report(list,queue,today,days){
+ const start=plus(today,1-days),lines=['工作面汇报草稿　'+start+' 至 '+today],pending=[],done=[]
+ for(const f of list){
+  const rows=f.reports.filter(x=>x.date>=start&&x.date<=today)
+  const reviewed=rows.filter(x=>x.verified&&Number.isFinite(x.actual))
+  if(reviewed.length)done.push(title(f)+'　核实 '+round(reviewed.reduce((s,r)=>s+r.actual,0))+f.unit+'（'+reviewed.length+' 天）')
+  const need=rows.length-reviewed.length
+  if(need)pending.push(title(f)+' · '+need+' 条待核')
+  if(!rows.length&&f.start<=today&&f.end>=start)pending.push(title(f)+' · 本期未见填报，核实休工或交面')
+ }
+ lines.push('一、按工作面核实量汇总，未核不计，不跨单位合并',...done.length?done:['无已核记录'],'二、记录缺口',...pending.length?pending:['未发现整期缺报或待核记录，逐日完整性另核'],'三、当前优先事项（前五项）',...queue.slice(0,5).map(t=>t.title+' · '+t.why+' / '+t.action+' · '+t.who),'请核对范围、口径、现场凭据和接收权限后使用。')
+ const content=lines.join('\n')
+ return content.length<=24000?content:content.slice(0,23900)+'\n内容过长，以上为节选，不能作为完整报告。'
+}
+Object.assign(module.exports,{collect,drill,report})
+
+const number=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0
+const date=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+const pick=(x,fields)=>Object.fromEntries(fields.split(' ').map(k=>[k,x[k]??null]))
+function reconcile(f,m,docs){
+ const numeric=v=>number(v)?v:typeof v==='string'&&/^\d{1,10}(?:\.\d{1,6})?$/.test(v.trim())?Number(v):null
+ const match=x=>!!m.materialCode&&x.materialCode===m.materialCode&&x.team===f.team&&(x.spec||'')===(m.spec||'')&&x.unit===m.unit&&x.frontId===f._id
+ const stock=(docs.site_stock||[]).filter(match),issues=(docs.material_issue||[]).filter(match),quota=(docs.material_quota||[]).filter(match)
+ const snapshot=pick(m,'opening issued returned transferIn transferOut closing design loss owner proof line')
+ if(stock.length===1)for(const k of ['opening','returned','transferIn','transferOut','closing'])if(numeric(stock[0][k])!==null)snapshot[k]=numeric(stock[0][k])
+ if(!issues.length&&stock.length===1&&numeric(stock[0].outQty)!==null)snapshot.issued=numeric(stock[0].outQty)
+ const ambiguous=stock.length>1||quota.length>1||issues.some(x=>numeric(x.qty)===null||x.direction!=='领用'||x.use!=='施工')
+ if(issues.length&&issues.every(x=>numeric(x.qty)!==null&&x.direction==='领用'&&x.use==='施工'))snapshot.issued=+issues.reduce((v,x)=>v+numeric(x.qty),0).toFixed(6)
+ if(quota.length===1&&quota[0].approved===true&&quota[0].version&&quota[0].contractLine){
+   const q=quota[0]
+   if(number(q.design)&&number(q.change)&&number(q.lossRate)){
+    snapshot.design=+(q.design+q.change).toFixed(6)
+    snapshot.loss=+(snapshot.design*q.lossRate).toFixed(6)
+   }
+   if(['team','client','project'].includes(q.owner))snapshot.owner=q.owner
+   snapshot.line=q.contractLine;snapshot.version=q.version
+ }
+ const v=['opening','issued','returned','transferIn','transferOut','closing','design','loss']
+ const complete=!ambiguous&&v.every(k=>number(snapshot[k]))&&snapshot.line&&snapshot.proof&&snapshot.owner==='project'
+ const net=complete?snapshot.opening+snapshot.issued+snapshot.transferIn-snapshot.transferOut-snapshot.returned-snapshot.closing:null
+ return {name:f.location+' · '+m.name,unit:m.unit,owner:snapshot.owner,front:f._id,
+   sources:{stock:stock.map(x=>x._id),issues:issues.map(x=>x._id),quota:quota.map(x=>x._id)},
+   note:ambiguous?'台账多条或用途混杂，请拆分核实':snapshot.owner==='team'&&snapshot.issued>0?'物资部核查代供凭证和实际用途':snapshot.owner==='client'?'甲供，核对交付与领用凭据':net===null||net<0?'工程部、物资部待补证':'较允许用量差 '+(net-snapshot.design-snapshot.loss).toFixed(3)+m.unit,
+   snapshot}
+}
+
+};
+modules['./risk']=function(module,require){
+'use strict'
+const labels={red:'严重滞后',orange:'滞后',blue:'可控',green:'正常',unknown:'待核实'}
+const aliases={critical:'red',warning:'orange',重大:'red',严重:'orange',关注:'blue'}
+for(const [key,name] of Object.entries(labels)){aliases[name]=key;aliases[key]=key}
+function rating(token){
+ const level=Object.prototype.hasOwnProperty.call(aliases,token)?aliases[token]:'unknown'
+ return {level,label:labels[level]}
+}
+// 仅提前协调提醒，不修改工程计算和审批依据。
+function advance(t={},type){
+ const typed=type&&Object.prototype.hasOwnProperty.call(t.byType||{},type)?t.byType[type]?.coordinationDays:null
+ return [typed,t.coordinationDays,0].find(x=>Number.isInteger(x)&&x>=0&&x<=30)
+}
+function apply(a,today,days){
+ Object.assign(a,rating(a.level))
+ if(!a.ready&&a.intervene&&Date.parse(a.intervene)-Date.parse(today)<=days*86400000&&!a.concerns.includes('coordination'))a.concerns.push('coordination')
+}
+module.exports={labels,rating,advance,apply}
+
+};
+modules['./projections']=function(module,require){
+const {brief}=require('./domain'),risk7=require('./risk'),chain=require('./advisor')
+function projections(fronts,today,days=0){
+  const index=new Map(fronts.map(x=>[x._id,x]))
+  const forecasts=new Map(fronts.map(x=>{
+    return [x._id,brief(x,{fronts,today})]
+  }))
+  for(const x of fronts){
+    const a=forecasts.get(x._id)
+    const visited=new Set([x._id])
+    const queue=chain.parents(x)
+    for(let i=0;i<queue.length;i++){
+      const id=queue[i],previous=index.get(id),b=forecasts.get(id)
+      if(!previous||id===x._id){
+        a.issues.unshift('前道关联失效或冲突，请管理员核对');a.blockedByPrevious=true;continue
+      }
+      if(visited.has(id))continue
+      visited.add(id)
+      if(b.ready){queue.push(...chain.parents(previous));continue}
+      const clash=b.finish&&b.finish>=x.start
+      a.issues.unshift('前道 '+previous.location+' '+previous.name+' 尚未交接。'+
+        (clash?'预测完成日 '+b.finish+' 已到或超过本工序计划开工日。':'核实联验与交接时间。'))
+      a.blockedByPrevious=true
+      if(clash||x.start<=today){
+        b.issues.push('影响后续 '+x.location+' '+x.name+'，计划 '+x.start+' 开工。')
+        b.downstream=true;a.downstream=true
+      }
+    }
+    if(a.blockedByPrevious){
+      if(!a.concerns.includes('handover'))a.concerns.push('handover')
+      a.actions.unshift(a.issues[0])
+      a.ready=false
+      a.handover='前道待核，不能确认连续交接'
+      if(a.downstream&&!['red','orange'].includes(a.level)){
+        a.level='orange';a.label='滞后'
+      }else if(a.level==='green'){a.level='unknown';a.label='待核实'}
+    }
+    if(a.level==='unknown'&&x.end<today&&!a.ready){
+      a.issues.unshift('计划期已过，完成和交接凭据不足，请优先核实')
+      a.overdueEvidence=true
+    }
+  }
+  for(const a of forecasts.values()){
+    if(a.downstream&&!a.concerns.includes('handover')){
+      a.concerns.push('handover')
+      a.actions.unshift(a.issues.find(t=>t.startsWith('影响后续'))||'核对下道工序交接条件')
+    }
+  }
+  for(const a of forecasts.values())risk7.apply(a,today,days)
+  return forecasts
+}
+
+module.exports=projections
+};
+modules['./brief82']=function(module,require){
+'use strict'
+// 只投影会商要用的字段。自动遮盖常见号码，姓名、单位等仍须人工核对。
+function clean(x){
+ return String(x==null?'':x).replace(/https?:\/\/[^\s]+/gi,'[链接略]').replace(/[a-z0-9_.+-]+@[a-z0-9_.-]+/gi,'[邮箱略]')
+ .replace(/\d{17}[\dxX]|\d{15,}|1[3-9]\d[- ]?\d{4}[- ]?\d{4}/g,'[号码略]').trim()
+}
+function paper(name,day,title,meta){
+ return {name:clean(name),day:clean(day),title:clean(title),meta:clean(meta),rows:[]}
+}
+function add(p,k,lines){
+ const body=lines.filter(Boolean).map(clean).filter(Boolean).join('\n')
+ if(body)p.rows.push({key:k,body})
+}
+function sources(p,r){
+ if(r.missing?.length)add(p,'来源不全',['待核对 '+r.missing.join('、')+'。本页只反映已取到的记录。'])
+}
+function week(p,raw,day){
+ // 仅识别 8.1 固定段落，格式变化时不从自由文本推算数量。
+ const lines=String(raw).split('\n')
+ const start=lines.indexOf('一、按工作面核实量汇总，未核不计，不跨单位合并')
+ const mid=lines.indexOf('二、记录缺口'),end=lines.indexOf('三、当前优先事项（前五项）')
+ if(start!==1||mid<=start+1||end<=mid+1||!/^工作面汇报草稿\s+\d{4}-\d\d-\d\d 至 /.test(lines[0])||!lines[0].endsWith(day))
+   return add(p,'近七日',['未能核对完整周期，请到履职台账查看周报原文。'])
+ function excerpt(key,rows,n){
+   add(p,key,[...rows.slice(0,n),rows.length>n?'另有 '+(rows.length-n)+' 行，见台账周报。':''])
+ }
+ excerpt('核实产量 · '+lines[0].slice(8).trim(),lines.slice(start+1,mid),3)
+ excerpt('记录缺口',lines.slice(mid+1,end),2)
+}
+function project(r,name,raw){
+ if(!r?.admin||!r.totals||!r.stats||!r.today||!Array.isArray(r.queue))throw Error('请重新核对项目简报权限')
+ const t=r.totals,s=r.stats,p=paper(name,r.today,raw==null?'现场协调要点':'周例会简报','当前研判 '+r.queue.length+' / '+r.queueTotal+' 项　·　各指标可能重叠')
+ sources(p,r)
+ add(p,'当前需关注',['履职急件 '+s.urgent+' 项　前道待交接 '+t.blocked+' 处　材料待核 '+t.materials+' 处',...(r.attention||[]).map(x=>x.text)])
+ if(raw!=null)week(p,raw,r.today)
+ r.queue.slice(0,3).forEach((q,i)=>add(p,'0'+(i+1)+'　'+q.label+'  /  '+q.when,[q.title,q.why,'建议 · '+q.action,q.source?'依据 · '+q.source:'']))
+ if(!r.queue.length)add(p,'先查覆盖',['暂无优先事项，请核对在施工作面、核量与交接登记是否齐全。'])
+ add(p,'会后跟进',[s.review+' 项待复核，'+s.waiting+' 项待接报或接单。会上明确牵头人、最晚答复时间和下次复核凭据。'])
+ return p
+}
+function option(x,dates=[]){
+ const earlier=dates.filter(d=>d<x.finish).length,same=dates.filter(d=>d===x.finish).length
+ return x.type+' · '+(x.unit?'日产 '+x.rate+x.unit+'，':'')+(x.wait?'等 '+x.wait+' 个工作日（'+(x.stopped?'停工':'维持原速')+'）':'下一班起')+'，预计 '+x.finish+' 完成，'+(!x.verified?'条件待核':x.meets?'预计守住计划':'仍有滞后')+(earlier?'。有 '+earlier+' 处后道计划先于完工':'')+(same?'。同日衔接 '+same+' 处，核实班次':'')
+}
+// 依据原始供料责任和服务端核算结果给出核对顺序，不把领用量认定为实耗。
+function material(f,i,today){
+ const m=f.materials?.[i],a=f.analysis.materials?.[i]
+ if(!m||!a||m.name!==a.name)throw Error('材料明细已变化，请重新打开')
+ const qty=n=>Number.isFinite(n)?n+m.unit:'待核'
+ const label=[m.name,m.spec,m.materialCode].filter(Boolean).join(' · ')
+ const team=m.owner==='team',project=m.owner==='project',substitute=team&&m.issued>0
+ let request='请核定供料责任与到场安排',owner='工程、商务',check='核合同供料界面、清单和责任确认记录'
+ if(team){
+   request=substitute?'请核实自供材料的项目出库去向':'请确认分包自供到场安排'
+   owner=substitute?'物资、商务、施工队':'施工队、工程'
+   check=substitute?'按部位核合同、代供签认、领退料单和实际用途，分清不同工序':'核到货单、验收记录和现场可用数量'
+ }else if(project){
+   owner='物资、工程'
+   if(a.gap!==0){
+     request=!m.planId?'请核对需求是否已提报及可调拨量':m.plannedDate>m.needDate?'请协调到货晚于需用日的缺口':'请核实到货节点和可用量'
+     check='核纸质申请、调拨单、供方确认和进场验收，避免重复申报'
+   }else if(a.variance){
+     request='请核对用料差异及归属部位'
+     check='按同部位和单位核领退、调拨、期初期末盘点、设计量和允许损耗'
+   }else{
+     request='请复核材料可用量及节超依据'
+     check='核盘点、领退料凭据及计量范围，进场量不能直接作实耗'
+   }
+ }
+ const facts=[
+  label+' / '+(team?'分包自供':project?'项目供料':'责任待核'),
+  (m.needDate||'日期待核')+' 需用 '+qty(m.needQty)+'，可用 '+qty(m.available)+'，缺口 '+qty(a.gap),
+  project&&a.latest?'最晚提单 '+a.latest+(a.latest<=today&&!m.planId&&a.gap!==0?'，已到提单节点，先核是否线下申请':''):'',
+  substitute?'项目出库 '+qty(m.issued)+'，不直接认定为超耗。':'',
+  project&&Number.isFinite(a.variance)?'相对含损耗应耗量的差额 '+qty(a.variance)+'，以复核凭据为准。':'',
+  a.note
+ ].filter(Boolean)
+ return {facts,owner,check,request,by:'',label}
+}
+
+function subject(r,name,d={},choices=[]){
+ if(!r?.admin||!r.insight||!r.front?.id||!r.insight.today)throw Error('请重新核对工作面权限')
+ const a=r.insight,f=r.front,q=a.signals[0],next=a.downstream[0]
+ const p=paper(name,a.today,f.title,'计划完成 '+f.end+'　·　预测 '+(a.finish||'待核')+'　·　版本 '+f.version)
+ sources(p,r)
+ add(p,'提请协调',[d.request||q?.action||'先核实施工条件及现场凭据，明确需要协调的事项。',d.owner||d.by?'拟由 '+(d.owner||'待指定')+' 牵头，'+(d.by||'时间待定')+' 反馈。':'牵头岗位和答复时间待会上确认。'])
+ if(r.focus82)add(p,'供料核查 · 当前选中明细',r.focus82.facts)
+ add(p,'现场依据'+(a.asOf?' · 核量至 '+a.asOf:' · 核量日期待查'),[q?.why,d.done?'已跟进 · '+d.done:'',...a.reasons.slice(0,2)])
+ const prior=a.signals.find(t=>t.label.includes('承诺')&&t!==q)
+ add(p,'上次承诺',[prior?.why])
+ add(p,'后道与交面',['未交接后续 '+a.affected+' 处'+(next?'，最早计划 '+next.when+' 开工，'+next.title+'。':'，仍需核实线下交接。'),
+   d.trialText?'假设 '+d.trialDate+' 交面，'+d.trialText:'',a.collisions[0]?'同日资源待核 · '+a.collisions[0]:''])
+ if(choices.length)add(p,'备选测算 · 现场假设，未计费用',choices.map(x=>option(x,a.directDates)))
+ add(p,'拟办意见',[d.proposal||'实施条件与备选办法待会商。',d.check?'复核 · '+d.check:'下班次以核实量、到货凭据或交接签认为准。'])
+ const mat=!r.focus82&&a.materials[0]
+ add(p,'待核依据',[mat?'材料线索 · '+mat:'',r.checks?.lack?.length?'尚有 '+r.checks.lack.length+' 项待补证，含 '+r.checks.lack.slice(0,2).join('、')+'。':''])
+ return p
+}
+const footer='内部讨论稿 · 请核对现场凭据和接收范围，不作审批或施工指令。'
+function text(p){return [p.name+'　'+p.day,p.title,p.meta,...p.rows.map(x=>'【'+x.key+'】\n'+x.body),footer].join('\n')}
+module.exports={clean,material,subject,project,option,text,footer}
+
+};
+modules['./demo']=function(module,require){
+'use strict'
+const project='清河综合体（模拟）',memo=require('./brief82'),domain=require('./domain'),projector=require('./projections'),advisor=require('./advisor')
+const day=(d,n=0)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)
+const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+function seed(d=today()){
+ const at=n=>day(d,n)
+ function face(_id,location,name,team,start,end,total,unit,next,prev=''){
+  return {_id,projectCode:'QHYS',location,name,team,start:at(start),end:at(end),unit,total,next,previousId:prev,
+   critical:_id==='a',calendar:[],reviews:[],reports:[],materials:[],technicianId:'u',version:1,people:'ok',equipment:'ok',environment:'ok',briefing:'ok',quality:'unknown',handoff:'unknown'}
+ }
+ const a=face('a','8号楼','外墙抹灰','装修一队',-2,7,1000,'㎡','真石漆')
+ const b=face('b','8号楼','真石漆','涂装二队',8,14,1000,'㎡','外立面联验','a')
+ const c=face('c','地下室东区','砖胎膜砌筑','砌筑三队',2,6,80,'m³','垫层交接')
+ const e=face('d','市政东路','雨水管安装','管网一队',3,9,120,'m','闭水试验')
+ const mat=(name,spec,owner,needDate,unit,needQty,available,leadDays,issued=null)=>({name,spec,owner,needDate:at(needDate),unit,needQty,available,leadDays,issued})
+ a.capacity=105;a.confirmed=true
+ a.materials=[mat('抹灰砂浆','M10','project',1,'吨',12,12,2)]
+ b.materials=[mat('真石漆','样板色','team',8,'桶',20,20,3)]
+ c.materials=[mat('砌筑砂浆','M5','team',2,'吨',5,2,1,3),mat('砖','样砖','team',2,'块',8000,8000,1)]
+ e.materials=[mat('雨水管','DN600','project',3,'m',120,40,3)]
+ a.reports=[90,92,90].map((qty,i)=>({date:at(i-2),qty,actual:90,verified:true,workers:12,machines:1,reason:i===1?'扣除洞口重复量 2㎡':'现场分区复测'}))
+ a.reviews=[{decision:'增援班组',date:at(-1),targetDate:d,target:100}]
+ return [a,b,c,e]
+}
+function csv(d){
+ const list=seed(d)
+ return '部位,工序,班组,开始,结束,单位,计划量,责任人,关键线路,前置工序,填报人,后续工序,停工日\r\n'+list.map(f=>{
+ const x=list.find(v=>v._id===f.previousId)
+ return [f.location,f.name,f.team,f.start,f.end,f.unit,f.total,'',f.critical?'是':'否',x?[x.location,x.name,x.team].join('/'):'','',f.next,''].join(',')
+ }).join('\r\n')+'\r\n'
+}
+function start(date=today()){return {date,tab:'home',chosen:-1,step:0,checked:false,order:false,actual:null,back:false}}
+function view(s){
+ const list=seed(s.date),[a,b,c,e]=list,d=day(s.date,s.step===3?1:0)
+ if(s.step===3){
+  a.reviews.push({date:s.date,decision:'落实增援',target:105,targetDate:d})
+  a.reports.push({date:d,qty:105,actual:s.actual,verified:true})
+ }
+ if(s.checked)c.materials[0].issued=0
+ if(s.order)e.materials[0].available=120
+ const map=projector(list,d),z=map.get('a'),docs={}
+ const queue=advisor.collect(list,[],map,d,docs,[],[{_id:'u',name:'演示技术员'}])
+ const r={...queue,today:d,admin:true,stats:{urgent:0,review:s.step===2?1:0,waiting:s.step===1?1:0},queueTotal:queue.queue.length,queue:queue.queue.slice(0,3)}
+ const insight=advisor.drill(a,list,[],map,d,docs)
+ const q={title:'今天先处理什么？',sub:'从一个现场问题开始，每一步都能看到依据。',date:d,cards:[],paper:null}
+ const card=(tag,title,body,go='',btn='',tone='')=>q.cards.push({tag,title,body,go,btn,tone})
+ const risk=advisor.delay(a,z,d)
+ const next=day(s.date,1)
+ const opts=domain.compare(a,z,d,[{type:'人力',wait:0,rate:105,verified:true},{type:'调序',wait:1,rate:105,verified:true},{type:'保供',wait:0,rate:90,verified:true}])
+ const choose=i=>opts.find(x=>x.type===['人力','调序','保供'][i])
+ const at=n=>day(s.date,n)
+ const miss=s.actual!==null&&s.actual<105
+ const steps=['待协调','待反馈','待独立复核','已复核']
+ if(s.tab==='home'){
+  card('01   工期与交面','8号楼 · 外墙抹灰',z.summary+'\n真石漆计划 '+b.start+' 开工。',s.step?'case':'risk',s.step?'查看会商 · '+steps[s.step]:'比较三种安排','hot')
+  card('02   供料责任','地下室 · 砂浆去了哪里？',s.checked?'已核对领料用途，本轮留有更正说明。':'合同约定分包自供，项目却登记发出 3 吨。','supply','核对合同和单据')
+  card('03   备料节点','市政东路 · 雨水管',s.order?'已复盘可用量，剩余缺口为零。':'需用 120 m，可用 40 m。还剩几天可以提单？','pipe','检查到货与库存')
+  card('04   项目汇报','周例会看什么？','按工作面汇总近七日核量，单独列出当前卡点。','week','生成周例会简报')
+ }else if(s.tab==='risk'){
+  q.title='再等一天，来得及吗？';q.sub='外墙抹灰计划 '+a.end+' 完成，下道真石漆 '+b.start+' 开工。'
+  card('核量依据','上报 272㎡，复测 270㎡',a.reports.slice(0,3).map(x=>x.date+'　报 '+x.qty+'㎡ / 核 '+x.actual+'㎡').join('\n')+'\n第二天扣除重复洞口面积。上次承诺 100㎡，实绩 90㎡。')
+  card('8.2 工期推演','按原速度预计 '+z.finish+' 完工',risk.message,'','','hot')
+  for(let i=0;i<3;i++){
+   const x=choose(i)
+   card('方案 '+(i+1)+'   /   '+(x.meets?'预计守住节点':'预计超期'),['立即协调增援','先等一个工作日','维持原班组'][i],['下一班起日产 105㎡','先做 90㎡，之后日产 105㎡','保持日产 90㎡'][i]+'，预计 '+x.finish+' 完成。','pick'+i,'查看这套安排')
+  }
+ }else if(s.tab==='plan'){
+  const x=choose(s.chosen)
+  q.title=x.meets?'能守住，但要落实资源':'这套安排会碰到后道'
+  q.sub='预计完成 '+x.finish+'　/　计划完成 '+a.end
+  card('交面检查','真石漆计划 '+b.start+' 进场',x.finish>=b.start?'抹灰预计完成日已到或超过进场日，尚需联验和双方签认。请改选方案。':'请生产负责人落实增援，工程部复测，并约好交面联验。','risk','返回比较')
+  if(x.meets)card('下一步','请项目部确认增援','已预填工作面、前提、答复时间和下班次目标。','memo','生成一页请示')
+ }else if(s.tab==='memo'){
+  q.title='请项目部拍板';q.sub='以下为模拟讨论稿，可查看后带入会商。'
+  q.paper=memo.subject({front:{id:'a',title:'8号楼 · 外墙抹灰',end:a.end,version:1},insight,admin:true},project,{request:'请确认抹灰增援与真石漆交接时间',done:'已复测三天工程量，待两队确认交面时点。',owner:'生产副经理',by:'今日 16 时前',proposal:'建议下一班增援至日产 105㎡，若人员未到，立即复核交面安排。',check:'下班次收工复测，另核联验和交接签认。'},opts.filter(x=>x.type!=='保供').map(x=>({...x,unit:'㎡'})))
+  card('会商决策','拟交生产副经理跟进','模拟推演只在本机记录，不向任何人发消息。','issue','模拟登记会商')
+ }else if(s.tab==='case'){
+  q.title='班组承诺 · '+steps[s.step];q.sub='演练中按顺序模拟三方操作。真实项目由不同人员分别办理。'
+  card('工程部长 · 已登记','8号楼抹灰增援','生产副经理牵头。目标 '+next+' 收工完成 105㎡，提供复测单。')
+  if(s.step===1)card('模拟责任人反馈',s.back?'已补充清单，申请再核':'增援已到，班组报量 105㎡','演示凭据 QH-04 · 东立面分区复测记录。','reply','提交结果待复核')
+  if(s.step===2){
+   card('模拟另一位管理员','独立核量后再结案','事项只核对增援及反馈。完成事项不代表工序已交接。','pass','核实 105㎡，结案')
+   card('也可试试','复测只有 95㎡','如实记录差异，保留下一步追踪事项。','short','按 95㎡ 记录并看偏差')
+   card('凭据不齐','退回责任人补充','要求补齐分区复测记录。','back','退回补充')
+  }
+  if(s.step===3){
+   card('模拟次日 · '+next,miss?'承诺未兑现，还差 10㎡':'本班兑现 105㎡','班组上报 105㎡，独立复测 '+s.actual+'㎡。'+z.summary+'\n'+(miss?'增援事项已复核，产量偏差仍需协调。':'需继续跟进后续产量与交接。'),'week','查看更新后的周报',miss?'hot':'')
+  }
+ }else if(s.tab==='supply'||s.tab==='pipe'){
+  const pipe=s.tab==='pipe',f=pipe?e:c
+  const x=memo.material({...f,analysis:map.get(f._id)},0,d)
+  q.title=pipe?'管材能按时到吗？':'先分清谁该供料';q.sub=f.location+'　/　'+f.name
+  card('原始记录',x.label,x.facts.join('\n'))
+  card('建议找 '+x.owner,x.request,x.check)
+  if(pipe){
+   if(!s.order)card('模拟补货','到货单能直接抵库存吗？','先核到货单，再点收验收并清点可用量。演示假设补到 80 m 且全部验收可用。','arrive','确认复点后可用 120 m')
+   else card('复点结果','登记缺口已消除','原有 40 m 加验收可用 80 m。进场数量未重复叠加。','week','核对周报')
+  }else if(!s.checked)card('演示凭据 QH-03','领料单用途为 8 号楼抹灰','库房分配表误挂到地下室，8号楼库存已含该批。核对凭据后，纠正错挂记录，避免重复入账。','correct','模拟核实并更正归属')
+  else card('复盘','本面项目发出已更正为 0 吨','可用量仍只有 2 吨，分包需按合同补足其余 3 吨。不能因此认定材料超耗。','pipe','继续检查雨水管')
+ }else if(s.tab==='week'){
+  q.title='七日实绩与当前风险';q.sub='不合并不同单位，未核量不计入完成量。'
+  q.paper=memo.project(r,project,advisor.report(list,queue.queue,d,7))
+  card('演练进度',steps[s.step],'砂浆用途'+(s.checked?'已核':'待核')+'　/　管材'+(s.order?'已复点':'待补足'),'home','返回项目')
+ }
+ return q
+}
+function act(s,go){
+ if(go==='reset')return start(s.date)
+ const n={...s}
+ if(go.startsWith('pick')){n.chosen=+go.slice(-1);n.tab='plan'}
+ else if(go==='issue'&&s.step===0){n.step=1;n.tab='case'}
+ else if(go==='reply'&&s.step===1)n.step=2
+ else if(go==='back'&&s.step===2){n.step=1;n.back=true}
+ else if(['short','pass'].includes(go)&&s.step===2){n.step=3;n.actual=go==='short'?95:105}
+ else if(go==='correct')n.checked=true
+ else if(go==='arrive')n.order=true
+ else if(['home','risk','week','supply','pipe','case','memo'].includes(go))n.tab=go
+ return n
+}
+module.exports={start,act,view,seed,csv,day,today,text:memo.text}
+
+};
+const demo=require('./demo');
+
+let state=demo.start()
+function el(tag,txt,cls,go){
+ const v=document.createElement(tag);if(txt)v.textContent=txt;if(cls)v.className=cls;if(go)v.dataset.go=go;return v
+}
+function render(){
+ const v=demo.view(state),p=document.getElementById('panel')
+ document.getElementById('date').textContent='演练日 '+v.date
+ p.replaceChildren(el('h2',v.title),el('p',v.sub))
+ p.lastChild.id='sub'
+ if(v.paper){
+  const r=v.paper,section=el('section','','report'),top=el('div')
+  top.append(el('p',r.name+'　/　'+r.day),el('h3',r.title),el('p',r.meta));section.append(top)
+  for(const row of r.rows){const div=el('div');div.append(el('strong',row.key),el('p',row.body));section.append(div)}
+  section.append(el('div','模拟讨论稿，仅供演练。'));p.append(section,el('button','打印或另存 PDF','action','print'))
+ }
+ for(const row of v.cards){
+  const a=el('article','',row.tone);a.append(el('small',row.tag),el('h3',row.title),el('p',row.body))
+  if(row.go)a.append(el('button',row.btn+'　›','action',row.go))
+  p.append(a)
+ }
+ window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+ const g=e.target.dataset.go
+ if(!g)return
+ if(g==='print')return window.print()
+ if(g==='reset'&&!confirm('清空本轮操作，重新演练？'))return
+ state=g==='reset'?demo.start():demo.act(state,g);render()
+})
+render()
+</script></body></html>
