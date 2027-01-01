@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "冯宇璐｜工程管理与数字化实践",
-    "description": "冯宇璐，工程部长。探索冯先生的小助手 8.2 和三维电子沙盘，体验现场核量、工期推演与项目协调。",
+    "description": "冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。",
     "keywords": "冯宇璐,工程管理,冯先生的小助手,施工组织,电子沙盘,工期推演",
     "author": "冯宇璐",
     "url": "https://fengyulu.cn/",
     "ogTitle": "冯宇璐｜工程管理与数字化实践",
-    "ogDesc": "冯宇璐，工程部长。探索冯先生的小助手 8.2 和三维电子沙盘，体验现场核量、工期推演与项目协调。",
+    "ogDesc": "冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。",
     "ogImage": "assets/dawn-bridge.webp",
     "themeColor": "#030c1c"
   },
@@ -41,7 +41,7 @@
     "eyebrow": "冯宇璐 · 工程部长",
     "title": "从图纸",
     "titleHighlight": "到现场",
-    "lead": "2012 年入行，参与十多个工程项目。\n自研「冯先生的小助手」，预警工期与供料风险。",
+    "lead": "2012 年入行，参与十多个工程项目。\n自研「冯先生的小助手」，跟踪工期、资源与经营损失。",
     "intro": "我是冯先生，一名来自施工一线的工程管理数字化实践者。",
     "primary": "体验工程决策",
     "secondary": "查看我的作品"
@@ -63,9 +63,44 @@
   "product": {
     "icon": "assets/product-little-helper.svg",
     "title": "冯先生的小助手",
-    "position": "8.2 工程决策版",
-    "desc": "把现场核量、工期推演和会商复核放在同一个工作面上。",
+    "position": "8.3 工程决策版",
+    "desc": "从工作面核量到项目统筹，推演节点延误、错峰排班和收尾成本。",
     "features": [
+      {
+        "topic": "efficiency83",
+        "title": "分周期工效与纠偏",
+        "text": "对照近 3、7、14 个施工日的均产和预计完工日。",
+        "group": 0,
+        "icon": "assets/icon-plan.svg"
+      },
+      {
+        "topic": "network83",
+        "title": "节点延误传递",
+        "text": "给一个工作面增加施工日，查看后续节点与时差。",
+        "group": 0,
+        "icon": "assets/icon-plan.svg"
+      },
+      {
+        "topic": "shift83",
+        "title": "资源错峰排班",
+        "text": "按时段计算人员和机械的同时占用峰值。",
+        "group": 3,
+        "icon": "assets/icon-collab.svg"
+      },
+      {
+        "topic": "ledger83",
+        "title": "变更签证与损失",
+        "text": "核对七项变更影响，分开记录暂估、损失和补偿。",
+        "group": 1,
+        "icon": "assets/icon-data.svg"
+      },
+      {
+        "topic": "close83",
+        "title": "收尾成本测算",
+        "text": "算出追加投入需要提前多少天才能回本。",
+        "group": 2,
+        "icon": "assets/icon-quantity.svg"
+      },
       {
         "icon": "assets/icon-plan.svg",
         "title": "今日研判",

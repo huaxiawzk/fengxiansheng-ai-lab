@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>冯宇璐｜工程管理与数字化实践</title>
-  <meta name="description" content="冯宇璐，工程部长。探索冯先生的小助手 8.2 和三维电子沙盘，体验现场核量、工期推演与项目协调。">
+  <meta name="description" content="冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。">
   <meta property="og:title" content="冯宇璐｜工程管理与数字化实践">
-  <meta property="og:description" content="冯宇璐，工程部长。探索冯先生的小助手 8.2 和三维电子沙盘，体验现场核量、工期推演与项目协调。">
+  <meta property="og:description" content="冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。">
   <meta property="og:image" content="https://fengyulu.cn/assets/dawn-bridge.webp">
   <meta property="og:url" content="https://fengyulu.cn/">
   <meta name="theme-color" content="#030c1c">
@@ -61,12 +61,12 @@
       #worksPanel strong{margin-bottom:4px}
     }
   </style>
-  <script defer src="content/site.js?v=role82"></script>
-  <script defer src="js/main.js?v=field82"></script>
+  <script defer src="content/site.js?v=control83"></script>
+  <script defer src="js/main.js?v=control83"></script>
   <script defer src="js/dawn.js?v=field82"></script>
   <script defer src="js/music.js?v=field82"></script>
   <link rel="stylesheet" href="css/helper82.css?v=field82">
-</head>
+<style>#trial83{padding-bottom:44px;scroll-margin-top:90px}.lab83{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#335163;border:1px solid #335163;border-radius:22px;overflow:hidden;text-align:left;color:#f2fafc}.lab83>div{min-width:0;background:#0b2234;padding:clamp(20px,3vw,40px)}.lab83 small,.lab83 a{color:#75e4d9;font-size:14px}.lab83 h3{line-height:1.4;font-size:clamp(20px,2vw,27px);margin:12px 0}.lab83 p,.foot83{color:#b3c9d7;font-size:14px;line-height:1.7;margin:12px 0 18px}.foot83{color:inherit;opacity:.8}.lab83 label{font-size:14px;display:block}.lab83 input{accent-color:#62dccb;display:block;width:100%;margin:10px 0;box-sizing:border-box;cursor:pointer}.lab83 strong{display:block;font-size:21px;line-height:1.5;margin-top:18px;color:#a1efe5}.inputs83{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.inputs83 label:last-child{grid-column:1/-1}.inputs83 input{border:1px solid #416175;border-radius:8px;padding:10px;color:white;background:#142f45;font-size:16px;cursor:text}.timeline83{background:repeating-linear-gradient(90deg,#264353 0 1px,transparent 1px 10%);padding:6px 0}.timeline83 i{display:block;height:11px;border-radius:3px;width:40%;background:#72d8d1}.timeline83 i+i{background:#ffbb76;margin:7px 0 0 20%}.axis83{display:flex;justify-content:space-between;font-size:12px;color:#a9c7d9}.axis83 span:nth-child(2){transform:translateX(-85%)}@media(max-width:840px){.lab83{grid-template-columns:1fr}}</style></head>
 <body>
 <audio id="soundtrack" preload="none" loop src="assets/bridge-dawn.mp3"></audio>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -120,7 +120,7 @@
             <strong id="appsHeading">工程管理</strong>
             <a href="#products">
               <img src="assets/product-little-helper.svg" width="40" height="40" alt="">
-              <span>冯先生的小助手 <em data-edition>8.2</em><small>工期预警、供料核查与决策</small></span>
+              <span>冯先生的小助手 <em data-edition>8.3</em><small>工期推演、资源排班与经营</small></span>
             </a>
             <a href="/tour82" target="_blank" rel="noopener">
               <svg class="tile" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>
@@ -242,7 +242,7 @@
       <div class="pitch">
         <a href="#about" class="signature"><i></i><strong id="engineer">冯宇璐</strong><span id="position">工程部长</span><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <h1>从图纸<br><em>到现场</em></h1>
-        <p class="lead">2012 年入行，参与十多个工程项目。<br>自研「冯先生的小助手」，预警工期与供料风险。</p>
+        <p class="lead">2012 年入行，参与十多个工程项目。<br>自研「冯先生的小助手」，跟踪工期、资源与经营损失。</p>
         <ul id="skills" aria-label="工程专长"><li>施工组织</li><li>技术管理</li><li>进度管控</li><li>工程数字化</li></ul>
         <div class="actions">
           <button id="playcase" class="primary">体验工程决策 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
@@ -254,21 +254,35 @@
   <section id="products">
     <div class="wrap show">
       <div class="stories">
-        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span id="edition">8.2 工程决策版</span></div>
+        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span id="edition">8.3 工程决策版</span></div>
         <h2 id="productTitle">冯先生的小助手</h2>
-        <div class="purpose"><p id="purpose">把现场核量、工期推演和会商复核放在同一个工作面上。</p>
+        <div class="purpose"><p id="purpose">从工作面核量到项目统筹，推演节点延误、错峰排班和收尾成本。</p>
           <p id="builtBy">我负责产品设计、工程业务建模与开发。</p><small id="stack">微信原生小程序 · JavaScript · 微信云开发</small></div>
         <div id="storyTabs" role="group" aria-label="选择工程场景"><button type="button" aria-pressed="true" aria-controls="case82"><span>01</span><b>今日重点</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>02</span><b>现场问询</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>03</span><b>工期推演</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>04</span><b>一页请示</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>05</span><b>会商跟进</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>06</span><b>周例会</b></button></div>
         <div class="case82" id="case82" aria-live="polite"><h3></h3><p></p><div class="fig82"></div></div>
         <div class="actions"><a class="primary" href="tour82.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-player-play"/></svg>进入模拟项目</a><button class="secondary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button><button class="secondary" data-catalog>全部功能 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></div>
-        <div class="links82"><a href="assets/helper82/decision.png" target="_blank" rel="noopener">请示样张 ↗</a><a href="assets/helper82/week.png" target="_blank" rel="noopener">周报样张 ↗</a><button data-demo>工期推演</button><a href="manual.html">使用说明 ↗</a></div>
+        <div class="links82"><a href="#trial83">试算排班与成本 ↓</a><a href="assets/helper82/decision.png" target="_blank" rel="noopener">请示样张 ↗</a><a href="assets/helper82/week.png" target="_blank" rel="noopener">周报样张 ↗</a><button data-demo>工期推演</button><a href="manual.html">使用说明 ↗</a></div>
       </div>
       <div class="deviceStage">
-        <button class="device" aria-label="放大示例界面"><img src="assets/helper82/home.jpg" width="289" height="625" loading="lazy" alt="8.2 项目工作台"></button>
+        <button class="device" aria-label="放大示例界面"><img src="assets/helper82/home.jpg" width="289" height="625" loading="lazy" alt="项目工作台示例"></button>
         <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>模拟场景 · <b id="step">01</b> / 06</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
       </div>
     </div>
-  </section>
+  <div class="wrap" id="trial83">
+<div class="lab83">
+<div><small>8.3　/　生产统筹与经营</small><h3>两个工作面，怎么分这一班人？</h3>
+<p>上午抹灰占用 18 人，到 12 点结束。另一工作面需 16 人，连续施工 4 小时。全班可用 30 人。</p>
+<label for="hour83">第二个工作面开工　<output id="time83">10:00</output></label>
+<input type="range" id="hour83" min="8" max="14" value="10" step="1">
+<div class="timeline83"><i></i><i id="bar83"></i></div><div class="axis83"><span>08:00</span><span>12:00</span><span>18:00</span></div>
+<strong id="peak83" aria-live="polite">同时需要 34 人，缺 4 人</strong>
+<p>同一时刻交接不重复计数，实际排班需预留转场时间。</p><a href="manual.html#shift83">查看排班步骤 ↗</a></div>
+<div><small>8.3　/　收尾测算</small><h3>提前收尾，能省多少钱？</h3>
+<p>仅计提前退场后能减少的费用。更改下方示例值，比较节约金额和新增投入。</p>
+<div class="inputs83"><label>可避免日费（元）<input id="daily83" type="number" min="0" max="99999999" step="0.01" value="6800"></label><label>提前天数<input id="days83" type="number" min="0" max="9999" value="60"></label><label>追加投入（元）<input id="add83" type="number" min="0" max="99999999" step="0.01" value="200000"></label></div>
+<strong id="net83" aria-live="polite">预计净节约 208,000 元</strong><p id="balance83">至少提前 30 天收回投入。</p>
+<a href="manual.html#close83">查看测算口径 ↗</a></div>
+</div><div class="foot83">网页案例均为模拟数据，仅在本页计算。小程序可用功能以微信端当前版本为准。</div></div></section>
   <section id="field" class="wrap" aria-labelledby="fieldTitle">
     <div class="sectionHead">
       <div><div class="label">模拟项目 · 清河综合体</div><h2 id="fieldTitle">你会怎么拍板？</h2></div>
@@ -320,7 +334,7 @@
 <dialog id="quick" aria-labelledby="quickTitle">
   <button class="square" aria-label="关闭" id="closeQuick"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="qIntro">
-    <div class="qBrand"><img src="assets/product-little-helper.svg" width="28" height="28" alt="">冯先生的小助手 <span data-edition>8.2</span></div>
+    <div class="qBrand"><img src="assets/product-little-helper.svg" width="28" height="28" alt="">冯先生的小助手 <span data-edition>8.3</span></div>
     <div class="qLocation">模拟项目　/　8 号楼 · 外墙抹灰</div>
     <h2 id="quickTitle">等到明天，还赶得上吗？</h2>
     <p>还剩 <b>730 ㎡</b>，离交面只剩 <b>7 天</b>。班组每天做 90 ㎡，协调后能提到 105 ㎡。你打算什么时候提产？</p>
@@ -388,7 +402,7 @@
 </dialog>
 <dialog class="sheet" id="catalogBox" aria-label="功能全览"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <section id="catalog" class="wrap block">
-    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em data-edition>8.2</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em data-edition>8.3</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     <div class="filters" aria-label="选择功能分类"></div>
     <div id="features"></div>
     <p class="usage">点击功能查看操作步骤，实际入口随项目和岗位而变化。</p>
@@ -411,4 +425,23 @@
     });
   });
 </script>
-</body></html>
+<script>(()=>{
+ const el=id=>document.getElementById(id+'83')
+ const hour=el('hour'),currency=n=>(n/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
+ function shift(){
+  const t=Number(hour.value)
+  el('time').textContent=String(t).padStart(2,'0')+':00'
+  el('bar').style.marginLeft=(t-8)*10+'%'
+  el('peak').textContent=t<12?'重叠 '+(12-t)+' 小时，峰值 34 人，缺 4 人':'已错峰，峰值 18 人，余 12 人'
+ }
+ function calc(){
+  const inputs=['daily','days','add'].map(el)
+  if(inputs.some(x=>!x.value||!x.validity.valid)){el('net').textContent='请核对非负金额和整数天数';el('balance').textContent='金额最多保留两位小数。';return}
+  const [daily,days,add]=inputs.map(x=>Number(x.value)),d=Math.round(daily*100),a=Math.round(add*100),n=d*days-a
+  el('net').textContent=(n>=0?'预计净节约 ':'预计多支出 ')+currency(Math.abs(n))+' 元'
+  el('balance').textContent=!a?'无需追加投入。':d?'至少提前 '+Math.ceil(a/d)+' 天收回投入。':'日费为零，无法靠提前退场收回投入。'
+ }
+ hour.addEventListener('input',shift)
+ ;['daily','days','add'].forEach(id=>el(id).addEventListener('input',calc))
+ shift();calc()
+})()</script></body></html>

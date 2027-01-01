@@ -210,7 +210,7 @@
     choose(stories,current);
     const row=shots[current];
     device.src='assets/helper82/'+row[0]+'.jpg';
-    device.alt=edition+' 模拟场景 · '+row[1];
+    device.alt=' 模拟场景 · '+row[1];
     $('#step').textContent=String(current+1).padStart(2,'0');
     $('#case82 h3').textContent=row[2];
     $('#case82 p').textContent=row[3];

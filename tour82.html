@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>清河综合体 · 小助手 8.2 现场演练</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>清河综合体 · 小助手 8.3 现场演练</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#13374c;background:#eef4f6;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}button{cursor:pointer;font:inherit;color:inherit;border:none;background:none;font-weight:600}button:focus-visible{outline:3px solid #f99134}main{max-width:1080px;margin:auto;display:grid;grid-template-columns:340px 1fr;gap:46px;padding:32px 22px 65px}aside{position:sticky;top:32px;align-self:start;padding:32px 26px;background:#103951;color:white;border-radius:20px}aside p{color:#cce4ea;font-size:15px}h1{line-height:1.25;margin:15px 0;font-size:31px}aside span{color:#90e9d4;font-size:14px}aside button{display:block;width:100%;text-align:left;border-top:1px solid #386074;padding:16px 0}aside button:hover{color:#8ce5cf}header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#eef4f6f7;border-bottom:1px solid #c9dbdf;padding:13px 0;font-size:14px;z-index:3}header button{color:#086760}h2{font-size:29px;margin:20px 0 4px}h3{font-size:21px;line-height:1.45;margin:8px 0}p{margin:5px 0;white-space:pre-line}article{padding:22px 24px;border-radius:17px;background:white;margin:16px 0;box-shadow:0 3px 15px #19394c06}article small{color:#006962;font-weight:650;font-size:14px}article p,#sub{color:#405d70}.hot small{color:#ad481b}.action{margin-top:18px;background:#046861;color:white;padding:13px 18px;border-radius:10px;width:100%;font-size:16px}.action:hover{background:#004c4a}.report{border-radius:14px;overflow:hidden;margin-top:16px;background:#fff}.report div{padding:16px 24px;border-bottom:1px solid #d4e4e7}.report div:first-child{background:#11394f;color:white;border-bottom:4px solid #50c5b2}.report strong{color:#076961}footer{font-size:13px;color:#476370;text-align:center;margin-top:25px}
 @media(max-width:760px){main{display:block;padding:0 15px 38px}aside{position:static;padding:16px 20px;margin:16px 0 0}aside button,aside p,h1{display:none}aside span{color:white}article{padding:19px}h2{font-size:24px}header{font-size:13px}}
 @media print{aside,header,button,article,#sub,footer{display:none}main{padding:0;display:block}body{font-size:12px;background:white}.report div{break-inside:avoid;padding:10px}.report div:first-child{color:#143749;background:white}}
 </style></head><body>
-<main><aside><span>冯先生的小助手 8.2　/　清河综合体</span><h1>项目部的一个下午</h1><p>在演示项目里试做一次协调决定。<br>所有操作仅在本页生效，刷新可重来。</p><button data-go="home">01　工作面与交接</button><button data-go="supply">02　砂浆责任核查</button><button data-go="pipe">03　雨水管备料</button><button data-go="week">04　周例会简报</button></aside>
+<main><aside><span>冯先生的小助手 8.3　/　清河综合体</span><h1>项目部的一个下午</h1><p>在演示项目里试做一次协调决定。<br><a style="color:inherit" href="index.html#trial83">试算错峰排班与收尾费用 ↗</a><br>所有操作仅在本页生效，刷新可重来。</p><button data-go="home">01　工作面与交接</button><button data-go="supply">02　砂浆责任核查</button><button data-go="pipe">03　雨水管备料</button><button data-go="week">04　周例会简报</button></aside>
 <section><header><button data-go="home">‹ 演示项目</button><span id="date"></span><button data-go="reset">重新开始</button></header><div id="panel" aria-live="polite"></div><footer>全部为模拟数据　/　不发消息，不写业务库</footer></section></main>
 <script>
 const modules={},cache={};function require(k){if(cache[k])return cache[k].exports;const m=cache[k]={exports:{}};modules[k](m,require);return m.exports}
@@ -711,7 +711,7 @@ function view(s){
  }else if(s.tab==='risk'){
   q.title='再等一天，来得及吗？';q.sub='外墙抹灰计划 '+a.end+' 完成，下道真石漆 '+b.start+' 开工。'
   card('核量依据','上报 272㎡，复测 270㎡',a.reports.slice(0,3).map(x=>x.date+'　报 '+x.qty+'㎡ / 核 '+x.actual+'㎡').join('\n')+'\n第二天扣除重复洞口面积。上次承诺 100㎡，实绩 90㎡。')
-  card('8.2 工期推演','按原速度预计 '+z.finish+' 完工',risk.message,'','','hot')
+  card('8.3 工期推演','按原速度预计 '+z.finish+' 完工',risk.message,'','','hot')
   for(let i=0;i<3;i++){
    const x=choose(i)
    card('方案 '+(i+1)+'   /   '+(x.meets?'预计守住节点':'预计超期'),['立即协调增援','先等一个工作日','维持原班组'][i],['下一班起日产 105㎡','先做 90㎡，之后日产 105㎡','保持日产 90㎡'][i]+'，预计 '+x.finish+' 完成。','pick'+i,'查看这套安排')
