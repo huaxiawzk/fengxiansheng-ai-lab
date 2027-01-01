@@ -295,7 +295,8 @@
     $('#measure i').style.width=total/750*100+'%';
     $('#formula').textContent=['90 ㎡ × 7 天','105 ㎡ × 7 天','90 ㎡ + 105 ㎡ × 6 天'][n+1]+' = '+total+' ㎡';
   }
-  $('#playcase').onclick=()=>{compare(-1);quick.showModal()};
+  $('#playcase').onclick=()=>{location.hash='network83-demo';$('#network83-demo').scrollIntoView({block:'start'})};
+  $('#oldcase83').onclick=()=>{compare(-1);quick.showModal()};
   answers.forEach((b,i)=>b.onclick=()=>compare(i));
   $('#closeQuick').onclick=()=>quick.close();
   quick.onclick=e=>{

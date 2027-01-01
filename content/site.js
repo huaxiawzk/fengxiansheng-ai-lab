@@ -41,9 +41,9 @@ window.SITE_CONTENT = {
     "eyebrow": "冯宇璐 · 工程部长",
     "title": "从图纸",
     "titleHighlight": "到现场",
-    "lead": "2012 年入行，参与十多个工程项目。\n自研「冯先生的小助手」，跟踪工期、资源与经营损失。",
+    "lead": "2012 年入行，参与十多个工程项目。\n自研「冯先生的小助手」8.3，推演工期与资源冲突。",
     "intro": "我是冯先生，一名来自施工一线的工程管理数字化实践者。",
-    "primary": "体验工程决策",
+    "primary": "试算节点延误",
     "secondary": "查看我的作品"
   },
   "scenes": [
@@ -64,7 +64,7 @@ window.SITE_CONTENT = {
     "icon": "assets/product-little-helper.svg",
     "title": "冯先生的小助手",
     "position": "8.3 工程决策版",
-    "desc": "从工作面核量到项目统筹，推演节点延误、错峰排班和收尾成本。",
+    "desc": "工作面晚两天，交付会晚几天？把前后工序、人员安排和赶工费用放在一起看。",
     "features": [
       {
         "topic": "efficiency83",
