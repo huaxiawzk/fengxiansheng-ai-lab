@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冯先生的小助手 8.3｜工程决策版</title><meta name="description" content="从核量、工期和资源到经营复盘，体验工期推演、错峰排班和收尾成本测算。"><meta property="og:title" content="冯先生的小助手 8.3｜工程决策版"><meta property="og:description" content="从核量、工期和资源到经营复盘，体验工期推演、错峰排班和收尾成本测算。"><meta property="og:image" content="https://fengyulu.cn/assets/dawn-bridge.webp"><link rel="canonical" href="https://fengyulu.cn/helper"><link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/css/folio83.css?v=1"><style>#trial83{padding-bottom:44px;scroll-margin-top:90px}.lab83{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#335163;border:1px solid #335163;border-radius:22px;overflow:hidden;text-align:left;color:#f2fafc}.lab83>div{min-width:0;background:#0b2234;padding:clamp(20px,3vw,40px)}.lab83 small,.lab83 a{color:#75e4d9;font-size:14px}.lab83 h3{line-height:1.4;font-size:clamp(20px,2vw,27px);margin:12px 0}.lab83 p,.foot83{color:#b3c9d7;font-size:14px;line-height:1.7;margin:12px 0 18px}.foot83{color:inherit;opacity:.8}.lab83 label{font-size:14px;display:block}.lab83 input{accent-color:#62dccb;display:block;width:100%;margin:10px 0;box-sizing:border-box;cursor:pointer}.lab83 strong{display:block;font-size:21px;line-height:1.5;margin-top:18px;color:#a1efe5}.inputs83{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.inputs83 label:last-child{grid-column:1/-1}.inputs83 input{border:1px solid #416175;border-radius:8px;padding:10px;color:white;background:#142f45;font-size:16px;cursor:text}.timeline83{background:repeating-linear-gradient(90deg,#264353 0 1px,transparent 1px 10%);padding:6px 0}.timeline83 i{display:block;height:11px;border-radius:3px;width:40%;background:#72d8d1}.timeline83 i+i{background:#ffbb76;margin:7px 0 0 20%}.axis83{display:flex;justify-content:space-between;font-size:12px;color:#a9c7d9}.axis83 span:nth-child(2){transform:translateX(-85%)}@media(max-width:840px){.lab83{grid-template-columns:1fr}}</style></head>
+<body><header class="bar"><div class="wrap row"><a class="mark" href="/"><img src="/assets/logo.svg" alt="">冯宇璐<span>工程管理与数字化实践</span></a>
+<nav aria-label="主导航"><a href="/#home">首页</a><a href="/#products">工程成果</a><a href="/#practice">工程实践</a><a href="/#about">关于我</a></nav></div></header>
+<main><section class="dark pad"><div class="wrap split"><div><div class="eyebrow">微信小程序　/　8.3 工程决策版</div><h1>冯先生的小助手</h1><p class="muted">从工作面当天核实的产量出发，判断哪个节点可能延误、何时需要协调，以及采取措施后有没有改善。</p><div class="actions"><a class="cta" href="#scan">微信扫码体验</a><a class="ghost" href="/tour82">进入模拟项目　↗</a></div><p class="note">工作台与工作面截图为示例，实际界面以微信端为准。</p></div><div class="phone"><img src="/assets/helper82/home.jpg" alt="项目工作台示例"><img src="/assets/helper82/detail82.jpg" alt="工作面详情示例"></div></div></section>
+<section class="pad wrap" id="scenes83"><div class="eyebrow">从核量到复盘</div><h2>下一次生产例会，先看这四件事</h2>
+<div class="steps"><article><h3>施工效率变了吗？</h3><div><p>对照累计和近 3、7、14 个施工日的均产。已核实的零产量保留，漏报不补零，样本不足时明确提示。<a href="/manual#efficiency83">工效分析</a></p></div></article><article><h3>哪个节点最紧？</h3><div><p>按前道关系与停工日历重排工序，查看可用时差。未确认的提产能力只作假设，不据此承诺最晚协调日。<a href="/#practice">试算延误传递</a></p></div></article><article><h3>人手、机械够用吗？</h3><div><p>检查同一时段的资源峰值。比较人力、机械、保供和调序方案时，费用未核实的项目单独标明。<a href="#trial83">试算班组占用</a></p></div></article><article><h3>措施落实了吗？</h3><div><p>保存决策时的产量和预计完工日，拿后续实绩复盘。变更事项记录七项核查、凭据索引和处置历史，暂估影响、实际损失和已获补偿分开统计。<a href="/manual#ledger83">变更签证步骤</a></p></div></article></div>
+<div class="actions"><a class="link" href="/lab#scenes83">查看六个现场演练场景 ↗</a><a class="link" href="/lab#catalog">全部功能目录 ↗</a><a class="link" href="/assets/helper82/week.png">周报样张 ↗</a></div></section>
+<section class="dark" style="padding-top:48px"><div class="wrap" id="trial83">
+<div class="lab83">
+<div><small>8.3　/　生产统筹与经营</small><h3>两个工作面，怎么分这一班人？</h3>
+<p>上午抹灰占用 18 人，到 12 点结束。另一工作面需 16 人，连续施工 4 小时。全班可用 30 人。</p>
+<label for="hour83">第二个工作面开工　<output id="time83">10:00</output></label>
+<input type="range" id="hour83" min="8" max="14" value="10" step="1">
+<div class="timeline83"><i></i><i id="bar83"></i></div><div class="axis83"><span>08:00</span><span>12:00</span><span>18:00</span></div>
+<strong id="peak83" aria-live="polite">同时需要 34 人，缺 4 人</strong>
+<p>同一时刻交接不重复计数，实际排班需预留转场时间。</p><a href="manual.html#shift83">查看排班步骤 ↗</a></div>
+<div><small>8.3　/　收尾测算</small><h3>提前收尾，能省多少钱？</h3>
+<p>仅计提前退场后能减少的费用。更改下方示例值，比较节约金额和新增投入。</p>
+<div class="inputs83"><label>可避免日费（元）<input id="daily83" type="number" min="0" max="99999999" step="0.01" value="6800"></label><label>提前天数<input id="days83" type="number" min="0" max="9999" value="60"></label><label>追加投入（元）<input id="add83" type="number" min="0" max="99999999" step="0.01" value="200000"></label></div>
+<strong id="net83" aria-live="polite">预计净节约 208,000 元</strong><p id="balance83">至少提前 30 天收回投入。</p>
+<a href="manual.html#close83">查看测算口径 ↗</a></div>
+</div><div class="foot83">网页案例均为模拟数据，仅在本页计算。小程序可用功能以微信端当前版本为准。</div></div></section><section class="pad wrap"><div class="scan" id="scan"><img alt="冯先生的小助手微信小程序码" src="/assets/uploads/mwfxte18-小程序码.png"><div><h3>微信扫码体验</h3><p class="muted">在微信中长按识别，或用另一台设备扫码。<br>登录和项目权限按实际授权执行，开放功能以微信端当前版本为准。</p><div class="actions"><a class="link" href="/manual">打开使用说明书　↗</a></div></div></div></section><script>(()=>{
+ const el=id=>document.getElementById(id+'83')
+ const hour=el('hour'),currency=n=>(n/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
+ function shift(){
+  const t=Number(hour.value)
+  el('time').textContent=String(t).padStart(2,'0')+':00'
+  el('bar').style.marginLeft=(t-8)*10+'%'
+  el('peak').textContent=t<12?'重叠 '+(12-t)+' 小时，峰值 34 人，缺 4 人':'已错峰，峰值 18 人，余 12 人'
+ }
+ function calc(){
+  const inputs=['daily','days','add'].map(el)
+  if(inputs.some(x=>!x.value||!x.validity.valid)){el('net').textContent='请核对非负金额和整数天数';el('balance').textContent='金额最多保留两位小数。';return}
+  const [daily,days,add]=inputs.map(x=>Number(x.value)),d=Math.round(daily*100),a=Math.round(add*100),n=d*days-a
+  el('net').textContent=(n>=0?'预计净节约 ':'预计多支出 ')+currency(Math.abs(n))+' 元'
+  el('balance').textContent=!a?'无需追加投入。':d?'至少提前 '+Math.ceil(a/d)+' 天收回投入。':'日费为零，无法靠提前退场收回投入。'
+ }
+ hour.addEventListener('input',shift)
+ ;['daily','days','add'].forEach(id=>el(id).addEventListener('input',calc))
+ shift();calc()
+})()</script></main><footer><div class="wrap"><span>冯宇璐　·　工程管理与数字化实践</span><div class="mini"><a href="/report">成果汇报</a><a href="/helper">小助手</a><a href="/manual">使用手册</a></div></div></footer></body></html>

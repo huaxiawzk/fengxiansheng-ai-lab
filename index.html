@@ -1,193 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>冯宇璐｜工程管理与数字化实践</title>
-  <meta name="description" content="冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。">
-  <meta property="og:title" content="冯宇璐｜工程管理与数字化实践">
-  <meta property="og:description" content="冯宇璐，工程部长。探索冯先生的小助手 8.3 和三维电子沙盘，体验工效预测、资源排班与收尾成本测算。">
-  <meta property="og:image" content="https://fengyulu.cn/assets/dawn-bridge.webp">
-  <meta property="og:url" content="https://fengyulu.cn/">
-  <meta name="theme-color" content="#030c1c">
-  <link rel="canonical" href="https://fengyulu.cn/">
-  <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/styles.css?v=field82">
-  <link rel="stylesheet" href="css/dawn.css?v=field82">
-  <style>
-    #nav{white-space:nowrap}
-    #nav .works{position:relative}
-    #worksButton{display:flex;position:relative;align-items:center;gap:5px;min-height:44px;color:#d5e1f2;font-size:15px;font-weight:500}
-    #worksButton[aria-expanded=true]{color:#82d9f7}
-    #worksButton svg{color:inherit;transition:transform .2s}
-    #worksButton[aria-expanded=true] svg{transform:rotate(180deg)}
-    #worksButton:hover,#worksButton[aria-expanded=true],#worksButton[data-current]{color:white}
-    #worksButton[data-current]:after{content:"";position:absolute;bottom:-1px;left:calc(50% - 9px);width:18px;height:3px;border-radius:3px;background:#52dcff}
-    #worksPanel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-40%);display:grid;grid-template-columns:1.06fr 1fr;gap:14px;padding:20px;width:590px;color:#eff6ff;background:linear-gradient(135deg,#0c233e,#061326 80%);border:1px solid #2e506a;border-radius:18px;box-shadow:0 20px 58px #0009;max-height:calc(100dvh - var(--header) - 12px);overflow:auto;overscroll-behavior:contain}
-    .worksGroup+.worksGroup{border-left:1px solid #294259;padding-left:14px}
-    .worksGroup strong{display:block;color:#82d9f7;font-size:13px;letter-spacing:.09em;margin:0 10px 8px}
-    #worksPanel a{padding:12px 10px;gap:12px;min-height:68px;border:0;border-radius:11px;font-size:16px;color:#f1f6ff;line-height:1.45;font-weight:600}
-    #worksPanel a[aria-current]:after{display:none}
-    #worksPanel a:hover,#worksPanel a:focus-visible,#worksPanel a[aria-current]{background:#16385a}
-    #worksPanel a:focus-visible{outline-offset:-2px}
-    #worksPanel small{display:block;color:#a8bfd7;font-size:13px;font-weight:400;margin-top:4px}
-    #worksPanel em{font-style:normal;font-size:12px;font-weight:600;color:#83efff;vertical-align:2px;margin-left:3px}
-    #worksPanel .tile,#worksPanel img{width:40px;height:40px;border-radius:11px;flex:none}
-    #worksPanel .tile{color:#71cfff;padding:8px;background:#0e3152;box-shadow:inset 0 0 0 1px #21517a}
-    #worksPanel .worksGroup:last-child .tile{background:#0c333f;color:#6ae2d1;box-shadow:inset 0 0 0 1px #195661}
-    @media(min-width:801px) and (max-width:1100px){
-      header .bar{width:94%}
-      header #nav{gap:clamp(16px,2.5vw,28px)}
-      #nav>a,#worksButton{font-size:14px}
-      #worksPanel{transform:translateX(-37%)}
-    }
-    @media(min-width:801px) and (max-width:960px){
-      header .brand small{display:none}
-      header .brand{font-size:18px;gap:6px}
-      header .headerActions{gap:6px}
-      header .scan{padding-inline:9px;font-size:14px}
-      #worksPanel{transform:translateX(-34%)}
-    }
-    @media(max-width:800px){
-      header nav.open{max-height:calc(100vh - var(--header));max-height:calc(100dvh - var(--header));overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-      #worksButton{width:100%;justify-content:space-between;min-height:52px;border-bottom:1px solid #263d57;font-size:16px}
-      #worksButton[data-current]{color:#76dcff}
-      #worksButton:after{display:none}
-      #worksPanel{position:static;transform:none;width:100%;max-height:none;overflow:visible;display:block;padding:12px 4px;border:none;border-radius:0;background:#081c32;box-shadow:none}
-      #worksPanel .worksGroup{padding:0;border:0}
-      #worksPanel .worksGroup+.worksGroup{margin-top:12px}
-      #worksPanel a{font-size:15px;padding:8px;gap:12px;min-height:58px;white-space:normal}
-      #worksPanel small{margin-top:2px}
-      #worksPanel strong{margin-bottom:4px}
-    }
-  </style>
-  <script defer src="content/site.js?v=network83a"></script>
-  <script defer src="js/main.js?v=network83a"></script>
-  <script defer src="js/dawn.js?v=field82"></script>
-  <script defer src="js/music.js?v=field82"></script>
-  <link rel="stylesheet" href="css/helper82.css?v=field82">
-<style>#trial83{padding-bottom:44px;scroll-margin-top:90px}.lab83{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#335163;border:1px solid #335163;border-radius:22px;overflow:hidden;text-align:left;color:#f2fafc}.lab83>div{min-width:0;background:#0b2234;padding:clamp(20px,3vw,40px)}.lab83 small,.lab83 a{color:#75e4d9;font-size:14px}.lab83 h3{line-height:1.4;font-size:clamp(20px,2vw,27px);margin:12px 0}.lab83 p,.foot83{color:#b3c9d7;font-size:14px;line-height:1.7;margin:12px 0 18px}.foot83{color:inherit;opacity:.8}.lab83 label{font-size:14px;display:block}.lab83 input{accent-color:#62dccb;display:block;width:100%;margin:10px 0;box-sizing:border-box;cursor:pointer}.lab83 strong{display:block;font-size:21px;line-height:1.5;margin-top:18px;color:#a1efe5}.inputs83{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.inputs83 label:last-child{grid-column:1/-1}.inputs83 input{border:1px solid #416175;border-radius:8px;padding:10px;color:white;background:#142f45;font-size:16px;cursor:text}.timeline83{background:repeating-linear-gradient(90deg,#264353 0 1px,transparent 1px 10%);padding:6px 0}.timeline83 i{display:block;height:11px;border-radius:3px;width:40%;background:#72d8d1}.timeline83 i+i{background:#ffbb76;margin:7px 0 0 20%}.axis83{display:flex;justify-content:space-between;font-size:12px;color:#a9c7d9}.axis83 span:nth-child(2){transform:translateX(-85%)}@media(max-width:840px){.lab83{grid-template-columns:1fr}}</style><style>#network83-demo,#scenes83{scroll-margin-top:88px}#network83-demo{padding-top:clamp(32px,5vw,76px);color:#f4f9ff;text-align:left}#network83-demo h2{font-size:clamp(26px,3.3vw,46px);line-height:1.28;letter-spacing:-.025em}.n83-heading,.n83-summary,.n83-settings label,.scale83,.n83-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.n83-k,#network83-demo a,.n83-nav button{color:#8fdcff;font-size:15px}.n83-grid{display:grid;grid-template-columns:38% 62%;margin:26px 0;border:1px solid #2b526e;border-radius:22px;background:#0a2036;overflow:hidden}.n83-grid>div{padding:clamp(20px,3vw,38px);min-width:0}.n83-grid p{font-size:16px;line-height:1.8;color:#d0e1ef;margin:0}.n83-chart{background:#102d45}.n83-summary{font-size:19px}.n83-summary strong{font-size:24px;color:#87eed7}#choose83{display:flex;gap:8px;margin:22px 0}#choose83 button{flex:1;border-radius:10px;color:#cee6f6;border:1px solid #49718c;background:transparent;padding:12px 0;font-size:15px;cursor:pointer}#choose83 button[aria-pressed=true]{background:#96e0ff;color:#062236}#lag83{width:100%;accent-color:#87ddff;cursor:pointer;margin:14px 0 3px}.scale83,.ticks83,#network83-demo small{font-size:13px;color:#adc6db;line-height:1.7}.n83-plot{display:grid;grid-template-columns:48px 1fr;align-items:center;row-gap:12px;font-size:14px;margin:24px 0}.track83{height:22px;position:relative;display:flex;background:repeating-linear-gradient(to right,#ffffff17 0 1px,transparent 1px 7.6923%)}.track83:after{content:"";position:absolute;height:100%;left:61.538%;border-left:1px dashed #fff}.track83 i,.track83 b{display:block;background:#68bdff;border-radius:4px}.track83 b{background:#ffb469}#accept83{background:#69e0c6}.ticks83{display:flex;justify-content:space-between;position:relative}.ticks83 span:nth-child(2){position:absolute;left:61.538%;transform:translateX(-50%)}.n83-nav{justify-content:flex-start;gap:14px 28px;margin-bottom:15px}.n83-nav button{border:0;background:none;padding:0;cursor:pointer}#network83-demo :focus-visible{outline:2px solid #fff;outline-offset:4px}@media(max-width:820px){.n83-grid{grid-template-columns:1fr}.n83-grid p{font-size:14px}.n83-summary strong{font-size:20px}.n83-nav{gap:12px}.n83-heading a{font-size:14px}}</style></head>
-<body>
-<audio id="soundtrack" preload="none" loop src="assets/bridge-dawn.mp3"></audio>
-<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="i-menu-2" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /> </symbol>
-<symbol id="i-x" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /> </symbol>
-<symbol id="i-qrcode" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M7 17l0 .01" /> <path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M7 7l0 .01" /> <path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M17 7l0 .01" /> <path d="M14 14l3 0" /> <path d="M20 14l0 .01" /> <path d="M14 14l0 3" /> <path d="M14 20l3 0" /> <path d="M17 17l3 0" /> <path d="M20 17l0 3" /> </symbol>
-<symbol id="i-arrow-right" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /> </symbol>
-<symbol id="i-arrow-up-right" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </symbol>
-<symbol id="i-player-play" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M7 4v16l13 -8z" /> </symbol>
-<symbol id="i-player-pause" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> </symbol>
-<symbol id="i-arrows-maximize" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M16 4l4 0l0 4" /> <path d="M14 10l6 -6" /> <path d="M8 20l-4 0l0 -4" /> <path d="M4 20l6 -6" /> <path d="M16 20l4 0l0 -4" /> <path d="M14 14l6 6" /> <path d="M8 4l-4 0l0 4" /> <path d="M4 4l6 6" /> </symbol>
-<symbol id="i-arrows-minimize" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 9l4 0l0 -4" /> <path d="M3 3l6 6" /> <path d="M5 15l4 0l0 4" /> <path d="M3 21l6 -6" /> <path d="M19 9l-4 0l0 -4" /> <path d="M15 9l6 -6" /> <path d="M19 15l-4 0l0 4" /> <path d="M15 15l6 6" /> </symbol>
-<symbol id="i-zoom-in" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M7 10l6 0" /> <path d="M10 7l0 6" /> <path d="M21 21l-6 -6" /> </symbol>
-<symbol id="i-zoom-out" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M7 10l6 0" /> <path d="M21 21l-6 -6" /> </symbol>
-<symbol id="i-rotate" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5" /> </symbol>
-<symbol id="i-building-skyscraper" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M3 21l18 0" /> <path d="M5 21v-14l8 -4v18" /> <path d="M19 21v-10l-6 -4" /> <path d="M9 9l0 .01" /> <path d="M9 12l0 .01" /> <path d="M9 15l0 .01" /> <path d="M9 18l0 .01" /> </symbol>
-<symbol id="i-building-bridge" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M6 5l0 14" /> <path d="M18 5l0 14" /> <path d="M2 15l20 0" /> <path d="M3 8a7.5 7.5 0 0 0 3 -2a6.5 6.5 0 0 0 12 0a7.5 7.5 0 0 0 3 2" /> <path d="M12 10l0 5" /> </symbol>
-<symbol id="i-road" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 19l4 -14" /> <path d="M16 5l4 14" /> <path d="M12 8v-2" /> <path d="M12 13v-2" /> <path d="M12 18v-2" /> </symbol>
-<symbol id="i-book-2" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" /> <path d="M19 16h-12a2 2 0 0 0 -2 2" /> <path d="M9 8h6" /> </symbol>
-<symbol id="i-chevron-right" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 6l6 6l-6 6" /> </symbol>
-<symbol id="i-download" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /> </symbol>
-<symbol id="i-arrow-up" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /> </symbol>
-<symbol id="i-brand-wechat" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M16.5 10c3.038 0 5.5 2.015 5.5 4.5c0 1.397 -.778 2.645 -2 3.47l0 2.03l-1.964 -1.178a6.649 6.649 0 0 1 -1.536 .178c-3.038 0 -5.5 -2.015 -5.5 -4.5s2.462 -4.5 5.5 -4.5z" /> <path d="M11.197 15.698c-.69 .196 -1.43 .302 -2.197 .302a8.008 8.008 0 0 1 -2.612 -.432l-2.388 1.432v-2.801c-1.237 -1.082 -2 -2.564 -2 -4.199c0 -3.314 3.134 -6 7 -6c3.782 0 6.863 2.57 7 5.785l0 .233" /> <path d="M10 8h.01" /> <path d="M7 8h.01" /> <path d="M15 14h.01" /> <path d="M18 14h.01" /> </symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /> </symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /> <path d="M3 7l9 6l9 -6" /> </symbol>
-<symbol id="i-arrows-move" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </symbol>
-<symbol id="i-check" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l5 5l10 -10" /> </symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /> </symbol>
-<symbol id="i-circle-dot" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> </symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </symbol>
-<symbol id="i-arrow-down" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 5l0 14" /> <path d="M18 13l-6 6" /> <path d="M6 13l6 6" /> </symbol>
-<symbol id="i-arrow-left" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </symbol>
-<symbol id="i-minus" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l14 0" /> </symbol>
-<symbol id="i-hand-move" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" /> <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" /> <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /> <path d="M2.541 5.594a13.487 13.487 0 0 1 2.46 -1.427" /> <path d="M14 3.458c1.32 .354 2.558 .902 3.685 1.612" /> </symbol>
-<symbol id="i-chart-line" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /> </symbol>
-<symbol id="i-chevron-down" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M6 9l6 6l6 -6" /> </symbol>
-<symbol id="i-device-mobile" viewBox="0 0 24 24"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z" /> <path d="M11 4h2" /> <path d="M12 17v.01" /> </symbol>
-</svg>
-
-
-<header>
-  <div class="wrap bar">
-    <a href="#home" class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span>冯先生<small>AI ENGINEERING LAB</small></span></a>
-    <nav id="nav" aria-label="主导航">
-      <a href="#home">首页</a>
-      <div class="works">
-        <button id="worksButton" type="button" aria-expanded="false" aria-controls="worksPanel">我的作品<svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div id="worksPanel" hidden>
-          <div class="worksGroup" role="group" aria-labelledby="appsHeading">
-            <strong id="appsHeading">工程管理</strong>
-            <a href="#products">
-              <img src="assets/product-little-helper.svg" width="40" height="40" alt="">
-              <span>冯先生的小助手 <em data-edition>8.3</em><small>工期推演、资源排班与经营</small></span>
-            </a>
-            <a href="/tour82" target="_blank" rel="noopener">
-              <svg class="tile" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>
-              <span>小助手在线体验<small>免登录，试做一次现场协调</small></span>
-            </a>
-            <a href="manual.html" target="_blank" rel="noopener">
-              <svg class="tile" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14M5 9l4 1m-4 3 4 1"/></svg>
-              <span>小助手使用说明书<small>按岗位与业务查找操作步骤</small></span>
-            </a>
-          </div>
-          <div class="worksGroup" role="group" aria-labelledby="sandHeading">
-            <strong id="sandHeading">电子沙盘</strong>
-            <a href="/x2/" target="_blank" rel="noopener noreferrer">
-              <svg class="tile" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM4 9v9l8 4 8-4V9m-8 4v9m4-10v7M8 12v7"/></svg>
-              <span>拆建房沙盘<small>单栋机电三维与工程量查询</small></span>
-            </a>
-            <a href="/shapan/" target="_blank" rel="noopener noreferrer">
-              <svg class="tile" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21 9 3m12 18L15 3m-3 2v2m0 4v3m0 4v3"/></svg>
-              <span>市政道路沙盘<small>沿道路查看市政工程现场</small></span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <a href="/music/?v=lrc-47ab4e8c" class="musicLink">我的音乐</a>
-      <a href="https://huaxiawzk.github.io/rebirth-second-life/" target="_blank" rel="noopener noreferrer" aria-label="我的游戏 · 重启第二世（新标签页打开）">我的游戏<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      <a href="#about">关于我</a>
-    </nav>
-    <div class="headerActions">
-      <button class="sound" type="button" aria-label="开启背景音乐" hidden><i></i><i></i><i></i><i></i><i></i></button>
-      <button class="primary scan" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg> 扫码体验</button>
-    </div>
-    <button class="square" id="menu" aria-expanded="false" aria-label="导航菜单" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu-2"/></svg></button>
-  </div>
-  <div class="scrollLine"></div>
-</header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冯宇璐｜工程管理与数字化实践</title><meta name="description" content="工程部长冯宇璐的施工一线实践。了解冯先生的小助手与审量助手，亲手推演工序延误对项目交付的影响。"><meta property="og:title" content="冯宇璐｜工程管理与数字化实践"><meta property="og:description" content="工程部长冯宇璐的施工一线实践。了解冯先生的小助手与审量助手，亲手推演工序延误对项目交付的影响。"><meta property="og:image" content="https://fengyulu.cn/assets/dawn-bridge.webp"><link rel="canonical" href="https://fengyulu.cn/"><link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/css/folio83.css?v=1"><style>#aperture,.dusk,.plan,.draft,#contours,#mountain{position:absolute;inset:0;width:100%;height:100%}
+#aperture{container-type:size;touch-action:pan-y pinch-zoom;user-select:none;overflow:hidden;cursor:ew-resize}
+.landscape{position:absolute;left:var(--point);top:50%;width:max(100cqw,200cqh);height:max(100cqh,50cqw);transform:translate(calc(-1 * var(--point)),-50%);pointer-events:none}
+#mountain{max-width:none;object-fit:fill}
+.plan{background:radial-gradient(ellipse at 62% 57%,#145d92,#0b3c6c 41%,#062443 79%,#051f38);clip-path:inset(0 calc(100% - var(--boundary,54%)) 0 0);overflow:hidden}
+.draft{color:#a0eaff;stroke-width:.6;stroke-linecap:butt}
+#contours{opacity:.84}
+.dusk{pointer-events:none;background:linear-gradient(to right,#021327b8 0,#051d36a6 19%,#04213c56 35%,transparent 52%),linear-gradient(to top,#021120f5 0%,#01132547 16%,transparent 32%,transparent 88%,#02142c45)}
+#modes{display:flex}
+#cut{position:absolute;top:0;bottom:0;left:var(--grip);width:52px;transform:translateX(-50%);touch-action:none;outline:none;cursor:ew-resize;display:grid;justify-items:center;--level:53%}
+#cut:before{position:absolute;content:"";inset:0 auto 0 50%;width:1.5px;background:linear-gradient(transparent,#d6ffff 21%,white 70%,transparent);filter:drop-shadow(0 0 5px #78ebff);mask-image:linear-gradient(black calc(var(--level) - 23px),transparent calc(var(--level) - 23px) calc(var(--level) + 23px),black calc(var(--level) + 23px))}
+.grip,.pin i{display:grid;place-items:center;border-radius:50%;border:1px solid #fff;backdrop-filter:blur(12px);background:#0c386790;box-shadow:0 0 0 5px #d4feff30,0 3px 28px #0acedf73;transition:scale .3s,background .3s}
+.grip{position:absolute;top:var(--level);transform:translateY(-50%);width:48px;height:48px}
+.grip svg{width:27px;height:24px}
+#cut span{position:absolute;top:calc(var(--level) + 42px);font:500 12px/2 "Microsoft YaHei",sans-serif;letter-spacing:.11em;white-space:nowrap;background:#031a30b8;backdrop-filter:blur(12px);padding:1px 10px;border-radius:5px;transition:opacity .25s}
+#cut:is(:hover,:focus-visible) .grip,.moving .grip{background:#145477dc;scale:1.1}
+#cut:focus-visible .grip{outline:3px solid white;outline-offset:5px}
+#home:is(.moving,.touched) #cut span{opacity:0}
+.base,.base>* ,#modes button{display:flex;align-items:center}
+.base{position:absolute;bottom:clamp(24px,5%,68px);left:50%;transform:translateX(-50%);pointer-events:none;justify-content:space-between}
+#modes{padding:4px;border:1px solid #c7e5ff48;background:#081e3766;backdrop-filter:blur(20px);border-radius:99px;gap:3px}
+#modes button{height:39px;padding:0 16px;border-radius:99px;font-size:14px;gap:7px;color:#d6e9ff}
+#modes button svg{width:16px;stroke-width:1.5}
+#modes button[aria-pressed=true],#modes button:hover{color:#fff;background:#8edcff33}
+#modes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #abecff66}
+#home.edge #cut:before{display:none}
+#home.edge .grip{width:38px;height:38px;background:#05233b80}
+#home.edge #cut{--level:78%}
+#home{position:relative;height:clamp(535px,75svh,770px);overflow:hidden;isolation:isolate;color:#fff;background:#082039;--grip:54%;--point:64%}#home svg{fill:none;stroke:currentColor;stroke-width:1.8}#home .draft{stroke-width:.65;color:#97e4fa}#home .base{pointer-events:none}#home .base .sceneModes{pointer-events:auto}.caption{font-size:13px;color:#d6eaf6}.intro{position:relative;display:flex;justify-content:center;align-items:start;flex-direction:column;pointer-events:none;height:92%;text-shadow:0 2px 18px #03172477}.intro .actions{pointer-events:auto;text-shadow:none}.intro .ghost{background:#051e3590}.intro h1{font-size:clamp(42px,4.7vw,74px);line-height:1.18;letter-spacing:.03em;font-weight:650}.intro p{margin-top:20px;color:#e3f1fa;line-height:1.85;font-size:clamp(15px,1.2vw,19px)}.intro .eyebrow{margin-bottom:18px}#home .dusk{background:linear-gradient(90deg,#001629dc 0%,#02223cab 24%,transparent 55%),linear-gradient(0deg,#021831c9,transparent 28%)}
+@media(max-width:800px){#home{height:auto;display:flex;flex-direction:column;--point:67%;--grip:34%;background:#061d32}.intro{order:-1;height:auto;padding:40px 0 4px}.intro .eyebrow{margin-bottom:12px}.intro h1{font-size:clamp(36px,8.6vw,52px)}.intro p{font-size:15px;line-height:1.7;margin-top:16px}.intro .actions{margin-top:20px}#home #aperture{position:relative;height:clamp(274px,73vw,410px)}#home .dusk{background:linear-gradient(#061d32 0%,transparent 19%,transparent 69%,#03182ccc 100%)}#home .base{bottom:14px}#cut{--level:48%}#cut span{display:none}#modes button{height:30px;font-size:12px;padding-inline:10px}#modes svg{display:none}.caption{font-size:11px}.grip{width:38px;height:38px}}@media(max-width:390px){.caption{font-size:10px}#modes button{padding-inline:8px}}#network83-demo,#scenes83{scroll-margin-top:88px}#network83-demo{padding-top:clamp(32px,5vw,76px);color:#f4f9ff;text-align:left}#network83-demo h2{font-size:clamp(26px,3.3vw,46px);line-height:1.28;letter-spacing:-.025em}.n83-heading,.n83-summary,.n83-settings label,.scale83,.n83-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.n83-k,#network83-demo a,.n83-nav button{color:#8fdcff;font-size:15px}.n83-grid{display:grid;grid-template-columns:38% 62%;margin:26px 0;border:1px solid #2b526e;border-radius:22px;background:#0a2036;overflow:hidden}.n83-grid>div{padding:clamp(20px,3vw,38px);min-width:0}.n83-grid p{font-size:16px;line-height:1.8;color:#d0e1ef;margin:0}.n83-chart{background:#102d45}.n83-summary{font-size:19px}.n83-summary strong{font-size:24px;color:#87eed7}#choose83{display:flex;gap:8px;margin:22px 0}#choose83 button{flex:1;border-radius:10px;color:#cee6f6;border:1px solid #49718c;background:transparent;padding:12px 0;font-size:15px;cursor:pointer}#choose83 button[aria-pressed=true]{background:#96e0ff;color:#062236}#lag83{width:100%;accent-color:#87ddff;cursor:pointer;margin:14px 0 3px}.scale83,.ticks83,#network83-demo small{font-size:13px;color:#adc6db;line-height:1.7}.n83-plot{display:grid;grid-template-columns:48px 1fr;align-items:center;row-gap:12px;font-size:14px;margin:24px 0}.track83{height:22px;position:relative;display:flex;background:repeating-linear-gradient(to right,#ffffff17 0 1px,transparent 1px 7.6923%)}.track83:after{content:"";position:absolute;height:100%;left:61.538%;border-left:1px dashed #fff}.track83 i,.track83 b{display:block;background:#68bdff;border-radius:4px}.track83 b{background:#ffb469}#accept83{background:#69e0c6}.ticks83{display:flex;justify-content:space-between;position:relative}.ticks83 span:nth-child(2){position:absolute;left:61.538%;transform:translateX(-50%)}.n83-nav{justify-content:flex-start;gap:14px 28px;margin-bottom:15px}.n83-nav button{border:0;background:none;padding:0;cursor:pointer}#network83-demo :focus-visible{outline:2px solid #fff;outline-offset:4px}@media(max-width:820px){.n83-grid{grid-template-columns:1fr}.n83-grid p{font-size:14px}.n83-summary strong{font-size:20px}.n83-nav{gap:12px}.n83-heading a{font-size:14px}}</style><script>if(['#trial83','#scenes83'].includes(location.hash))location.replace('/helper'+location.hash);if(['#catalog','#features','#simulation'].includes(location.hash))location.replace('/lab'+location.hash)</script></head>
+<body><header class="bar"><div class="wrap row"><a class="mark" href="/"><img src="/assets/logo.svg" alt="">冯宇璐<span>工程管理与数字化实践</span></a>
+<nav aria-label="主导航"><a href="/#home">首页</a><a href="/#products">工程成果</a><a href="/#practice">工程实践</a><a href="/#about">关于我</a></nav></div></header>
 <main>
-  <section id="home">
-    <div class="stage">
-      <div class="gallery" data-scene="1">
-        <div id="sky"><canvas id="panorama" aria-hidden="true"></canvas></div>
-        <div id="model">
-          <img loading="lazy" src="assets/night-wide-0.webp" srcset="assets/night-small-0.webp 800w, assets/night-wide-0.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="城市建造模型">
-          <img class="active" loading="lazy" src="assets/night-wide-1.webp" srcset="assets/night-small-1.webp 800w, assets/night-wide-1.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="跨江斜拉桥模型">
-          <img loading="lazy" src="assets/night-wide-2.webp" srcset="assets/night-small-2.webp 800w, assets/night-wide-2.webp 1300w" sizes="(max-width:800px) 260px, 1120px" alt="山岭隧道模型">
-        </div>
-        <div id="tourBar" hidden><button id="tourPause" aria-label="暂停漫游"><svg aria-hidden="true"><use href="#i-player-pause"/></svg></button><span id="tourName">跨江大桥</span><div class="timeTrack"><i></i></div><button id="tourEnd">退出漫游 <svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-        <div id="lights" aria-hidden="true"></div>
-          <div class="rail">
-            <div class="switch" aria-label="选择三维场景">
-              <button data-scene="1" aria-pressed="true"><small>01</small>跨江大桥</button>
-              <button data-scene="0" aria-pressed="false"><small>02</small>城市建造</button>
-              <button data-scene="2" aria-pressed="false"><small>03</small>山岭隧道</button>
-            </div>
-            <div class="hint"><svg aria-hidden="true"><use href="#i-hand-move"/></svg> 拖动旋转 · 双指缩放</div>
-            <div id="tools" hidden>
-              <button id="blueprint" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>结构透视</button>
-              <button id="spin" aria-label="暂停旋转"><svg aria-hidden="true"><use href="#i-player-pause"/></svg></button>
-              <button id="farther" title="缩小" aria-label="缩小"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <button id="closer" title="放大" aria-label="放大"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-              <button id="resetView" title="重置视角" aria-label="重置视角"><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
-              <button id="expand" aria-label="放大查看" title="放大查看"><svg aria-hidden="true"><use href="#i-arrows-maximize"/></svg></button>
-            </div>
-          </div>
-
-      </div>
-    </div>
-    <div id="aperture" aria-label="桥梁蓝图与晨光概念图对照">
+<section id="home"><div id="aperture" aria-label="桥梁蓝图与晨光概念图对照">
       <div class="landscape" aria-hidden="true">
         <img id="mountain" src="assets/dawn-bridge.webp" fetchpriority="high" alt="">
         <div class="plan">
@@ -219,7 +65,7 @@
         </div>
       </div>
       <div class="dusk" aria-hidden="true"></div>
-      <button class="pin" id="explore" hidden aria-label="进入三维模型，可旋转缩放"><i></i><span>探索 3D<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></button>
+      <span hidden id="explore"></span>
       <div id="cut" role="slider" aria-label="拖动对比桥梁蓝图和晨光概念图" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" tabindex="0">
         <div class="grip"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M22 6l6 6-6 6"/></svg></div>
         <span>左右拖动</span>
@@ -232,28 +78,17 @@
         <button data-plane="54" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H3v14h6M15 5h6v14h-6M12 2v20"/></svg>对照</button>
         <button data-plane="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>晨光</button>
       </div>
-      <button id="tour" class="film" hidden><svg aria-hidden="true"><use href="#i-player-play"/></svg> 夜景漫游</button>
-      </div>
-      <a class="goDown" href="#products" aria-label="下滑认识小助手"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
-      <div class="caption"><svg aria-hidden="true"><use href="#i-building-bridge"/></svg>跨江斜拉桥<i></i>概念示意</div>
-    </div>
-    <span id="sceneStatus" role="status"></span>
-    <div class="wrap hero">
-      <div class="pitch">
-        <a href="#about" class="signature"><i></i><strong id="engineer">冯宇璐</strong><span id="position">工程部长</span><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        <h1>从图纸<br><em>到现场</em></h1>
-        <p class="lead">2012 年入行，参与十多个工程项目。<br>自研「冯先生的小助手」8.3，推演工期与资源冲突。</p>
-        <ul id="skills" aria-label="工程专长"><li>施工组织</li><li>技术管理</li><li>进度管控</li><li>工程数字化</li></ul>
-        <div class="actions">
-          <button id="playcase" class="primary">试算节点延误 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          <a class="secondary" href="#products">查看我的作品 <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="products"><div class="wrap" id="network83-demo">
-<div class="n83-heading"><div><div class="n83-k">冯先生的小助手　/　8.3 工程决策版</div>
-<h2>一道工序晚了，交付会晚几天？</h2></div><a href="manual.html#network83">查看推演口径 ↗</a></div>
+      </div><span class="caption">跨江斜拉桥　/　概念示意</span></div>
+<div class="wrap intro"><div class="eyebrow">冯宇璐　 /　工程部长</div>
+<h1>从施工一线<br>到工程数字化实践</h1>
+<p>2012 年入行，参与十多个工程项目。<br>围绕工期协调和工程量复核，我做了两款工具。</p>
+<div class="actions"><a class="cta" href="#products">查看工程成果　↓</a><a class="ghost" href="#practice">试算工期　↗</a></div></div></section>
+<section class="pad wrap" id="products"><div class="row"><h2>工程成果</h2><a class="link" href="/report">一页看完成果汇报 ↗</a></div>
+<div class="tiles"><article class="tile"><small>01　施工组织　/　微信小程序 8.3</small><h3>冯先生的小助手</h3><p>现场进度落后，先调人，还是先交工作面？用已核实的产量推算工期，检查排班冲突，复盘调整后的实际效果。</p><div class="actions"><a href="/helper" class="cta">了解小助手　→</a><a class="link" href="/helper#scan">微信扫码体验</a></div></article>
+<article class="tile"><small>02　工程量复核　/　产品介绍</small><h3>冯先生的审量助手</h3><p>同一部位的工程量为什么对不上？从合同清单、设计变更和计量台账查起，对照五类数量，逐项复核差异依据。</p><div class="actions"><a class="cta" href="/quantity">了解审量助手　→</a></div></article></div></section>
+<section id="practice" class="dark"><div class="wrap" id="network83-demo">
+<div class="n83-heading"><div><div class="n83-k">工程实践　/　模拟案例</div>
+<h2>一道工序晚两天，交付也会晚两天吗？</h2></div><a href="manual.html#network83">推演说明 ↗</a></div>
 <div class="n83-grid">
 <div class="n83-settings">
 <p>两个工作面同时开工。抹灰和管线都完成后，次日开始联合验收，验收需要 2 天。</p>
@@ -271,202 +106,13 @@
 </div>
 <p id="why83">抹灰有 2 天时差，刚好用完。验收仍在第 7 天开始。</p>
 </div></div>
-<div class="n83-nav"><a href="#trial83">试算人手和收尾费用 ↓</a><button type="button" id="oldcase83">试试提产能否赶上工期 ↗</button><a href="#scenes83">查看六个现场场景 ↓</a></div>
+
 <small>模拟项目按连续施工日计算。蓝色表示施工，橙色表示新增工期，绿色表示验收。正式排程还需核对停工日历和资源条件。</small>
 </div>
-    <div class="wrap show" id="scenes83">
-      <div class="stories">
-        <div class="kicker"><img src="assets/product-little-helper.svg" width="32" height="32" alt=""><b>微信小程序</b><span id="edition">8.3 工程决策版</span></div>
-        <h2 id="productTitle">冯先生的小助手</h2>
-        <div class="purpose"><p id="purpose">工作面晚两天，交付会晚几天？把前后工序、人员安排和赶工费用放在一起看。</p>
-          <p id="builtBy">我负责产品设计、工程业务建模与开发。</p><small id="stack">微信原生小程序 · JavaScript · 微信云开发</small></div>
-        <div id="storyTabs" role="group" aria-label="选择工程场景"><button type="button" aria-pressed="true" aria-controls="case82"><span>01</span><b>今日重点</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>02</span><b>现场问询</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>03</span><b>工期推演</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>04</span><b>一页请示</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>05</span><b>会商跟进</b></button><button type="button" aria-pressed="false" aria-controls="case82"><span>06</span><b>周例会</b></button></div>
-        <div class="case82" id="case82" aria-live="polite"><h3></h3><p></p><div class="fig82"></div></div>
-        <div class="actions"><a class="primary" href="tour82.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-player-play"/></svg>进入模拟项目</a><button class="secondary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button><button class="secondary" data-catalog>全部功能 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></div>
-        <div class="links82"><a href="#trial83">试算排班与成本 ↓</a><a href="assets/helper82/decision.png" target="_blank" rel="noopener">请示样张 ↗</a><a href="assets/helper82/week.png" target="_blank" rel="noopener">周报样张 ↗</a><button data-demo>工期推演</button><a href="manual.html">使用说明 ↗</a></div>
-      </div>
-      <div class="deviceStage">
-        <button class="device" aria-label="放大示例界面"><img src="assets/helper82/home.jpg" width="289" height="625" loading="lazy" alt="项目工作台示例"></button>
-        <div class="deviceTools"><button class="square" id="prev" aria-label="上一个界面"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span>模拟场景 · <b id="step">01</b> / 06</span><button class="square" id="next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
-      </div>
-    </div>
-  <div class="wrap" id="trial83">
-<div class="lab83">
-<div><small>8.3　/　生产统筹与经营</small><h3>两个工作面，怎么分这一班人？</h3>
-<p>上午抹灰占用 18 人，到 12 点结束。另一工作面需 16 人，连续施工 4 小时。全班可用 30 人。</p>
-<label for="hour83">第二个工作面开工　<output id="time83">10:00</output></label>
-<input type="range" id="hour83" min="8" max="14" value="10" step="1">
-<div class="timeline83"><i></i><i id="bar83"></i></div><div class="axis83"><span>08:00</span><span>12:00</span><span>18:00</span></div>
-<strong id="peak83" aria-live="polite">同时需要 34 人，缺 4 人</strong>
-<p>同一时刻交接不重复计数，实际排班需预留转场时间。</p><a href="manual.html#shift83">查看排班步骤 ↗</a></div>
-<div><small>8.3　/　收尾测算</small><h3>提前收尾，能省多少钱？</h3>
-<p>仅计提前退场后能减少的费用。更改下方示例值，比较节约金额和新增投入。</p>
-<div class="inputs83"><label>可避免日费（元）<input id="daily83" type="number" min="0" max="99999999" step="0.01" value="6800"></label><label>提前天数<input id="days83" type="number" min="0" max="9999" value="60"></label><label>追加投入（元）<input id="add83" type="number" min="0" max="99999999" step="0.01" value="200000"></label></div>
-<strong id="net83" aria-live="polite">预计净节约 208,000 元</strong><p id="balance83">至少提前 30 天收回投入。</p>
-<a href="manual.html#close83">查看测算口径 ↗</a></div>
-</div><div class="foot83">网页案例均为模拟数据，仅在本页计算。小程序可用功能以微信端当前版本为准。</div></div></section>
-  <section id="field" class="wrap" aria-labelledby="fieldTitle">
-    <div class="sectionHead">
-      <div><div class="label">模拟项目 · 清河综合体</div><h2 id="fieldTitle">你会怎么拍板？</h2></div>
-      <a class="textLink" href="tour82.html" target="_blank" rel="noopener">进入完整演练 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
-    <div class="situations">
-      <a href="tour82.html#risk" target="_blank" rel="noopener">
-        <small>01　工期与交面</small><h3>增援晚一天，真石漆还能按时进场吗？</h3>
-        <p>8 号楼还剩 730 ㎡ 抹灰，距节点只有 7 个工作日。比较三种安排，再核对交面条件。</p><b>比较完工日 ↗</b>
-      </a>
-      <a href="tour82.html#supply" target="_blank" rel="noopener">
-        <small>02　供料责任</small><h3>分包自供的砂浆，项目怎么发了 3 吨？</h3>
-        <p>从地下室的领料记录查起。对照合同、签认和实际用途，再判断这笔材料该记在哪里。</p><b>核查发料依据 ↗</b>
-      </a>
-      <a href="tour82.html#review" target="_blank" rel="noopener">
-        <small>03　履约复核</small><h3>报了 105 ㎡，实测只有 95 ㎡，能结案吗？</h3>
-        <p>增援已经到场。试着记录复测量，看看会商事项和未兑现的产量在周报里如何体现。</p><b>模拟独立复核 ↗</b>
-      </a>
-    </div>
-  </section>
-  <section id="sandboxes" class="wrap" aria-labelledby="sandTitle">
-    <div class="sectionHead"><div><div class="label">三维工程量查询</div><h2 id="sandTitle">电子沙盘</h2></div></div>
-    <div class="models">
-      <a href="/x2/" target="_blank" rel="noopener noreferrer">
-        <div><img src="assets/view-x2-v3.jpg" loading="lazy" width="960" height="540" alt="X2 拆建房 4 号楼奇数层机电三维模型"></div>
-        <h3>拆建房沙盘 V3 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
-        <p>逐层查看机电管线，点选构件查量，或开启 90 秒汇报巡演。</p>
-      </a>
-      <a href="/shapan/" target="_blank" rel="noopener noreferrer">
-        <div><img src="assets/view-shapan.jpg" loading="lazy" width="960" height="540" alt="龙母路桥的桥面、T 梁与下部结构分层展示"></div>
-        <h3>市政道路沙盘 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
-        <p>沿路网定位桥梁，分层查看桥面、梁板和桩基。</p>
-      </a>
-    </div>
-  </section>
-  <section id="about"><div class="wrap bio">
-    <div>
-      <div class="label">关于我</div>
-      <div class="person"><img id="portrait" src="assets/uploads/mwfxxiwc-冯先生AI工程实验室头像.png" loading="lazy" alt="冯先生头像"><div><h2>你好，我是<span id="profileName">冯宇璐</span>。</h2><p id="profileRole">工程部长 · 铁道工程专业</p></div></div>
-      <p id="bio">2012 年从现场技术工作做起，我先后参与了道路、桥梁、隧道、房建和市政等十多个工程项目。</p>
-      <p id="practice">我在现场统筹施工计划、技术准备和工序交接。每天协调多支施工队，我都会追问三件事。哪道工序可能卡住？最迟何时调人、调料？最后由谁复核？</p>
-      <p id="intro">我把这些问题做进微信小程序，又用三维沙盘把工程量和具体部位对应起来。每次现场复核，都是检验工具是否有用的机会。</p>
-      <div id="contact"><button id="wechat"><svg aria-hidden="true"><use href="#i-brand-wechat"/></svg> 联系我</button><a href="mailto:908090170@qq.com"><svg aria-hidden="true"><use href="#i-mail"/></svg> 908090170@qq.com</a><a href="tel:+8615656655663"><svg aria-hidden="true"><use href="#i-phone"/></svg> 156 5666 5663</a></div>
-    </div>
-    <div class="try"><button data-scan aria-label="放大小程序码"><img id="qr" src="assets/uploads/mwfxte18-小程序码.png" width="180" height="180" alt="冯先生的小助手小程序码" loading="lazy"></button><div><h3>微信扫码体验</h3><p>冯先生的小助手</p><button class="textLink" data-scan>放大小程序码 <svg aria-hidden="true"><use href="#i-zoom-in"/></svg></button></div></div>
-  </div></section>
-</main>
-<footer class="wrap"><span style="display:flex;align-items:center;flex-wrap:wrap;column-gap:1.5em">© 2026 冯先生 AI 工程实验室 · fengyulu.cn<a href="/music/?v=lrc-47ab4e8c" class="musicLink">我的音乐</a><a href="/x2/" target="_blank" rel="noopener noreferrer" aria-label="拆建房沙盘（新标签页打开）">拆建房沙盘 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="/shapan/" target="_blank" rel="noopener noreferrer" aria-label="市政道路沙盘（新标签页打开）">市政道路沙盘 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://huaxiawzk.github.io/rebirth-second-life/" target="_blank" rel="noopener noreferrer" aria-label="重启第二世（网页版游戏，新标签页打开）">重启第二世 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></span><a href="#home">回到顶部 <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a></footer>
-<dialog id="quick" aria-labelledby="quickTitle">
-  <button class="square" aria-label="关闭" id="closeQuick"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="qIntro">
-    <div class="qBrand"><img src="assets/product-little-helper.svg" width="28" height="28" alt="">冯先生的小助手 <span data-edition>8.3</span></div>
-    <div class="qLocation">模拟项目　/　8 号楼 · 外墙抹灰</div>
-    <h2 id="quickTitle">等到明天，还赶得上吗？</h2>
-    <p>还剩 <b>730 ㎡</b>，离交面只剩 <b>7 天</b>。班组每天做 90 ㎡，协调后能提到 105 ㎡。你打算什么时候提产？</p>
-    <div class="picks"><button aria-pressed="false">从今天起</button><button aria-pressed="false">从明天起</button></div>
-    <div class="prediction" aria-live="polite">
-      <div class="qValue"><span id="quickResult">按现在的进度</span><strong id="quickGap">差 100 ㎡</strong></div>
-      <div id="measure" aria-hidden="true"><i></i><s></s></div>
-      <div id="formula">90 ㎡ × 7 天 = 630 ㎡</div>
-    </div>
-    <div class="qFooter"><button id="adjust" class="textLink">改一改日产量 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button class="primary" data-scan><svg aria-hidden="true"><use href="#i-qrcode"/></svg>扫码体验</button></div>
-  </div>
-</dialog>
-<dialog class="sheet" id="demo" aria-label="工期与交接推演"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <section class="wrap block" id="simulation">
-    <div class="sectionHead">
-      <div><div class="label">决策推演</div><h2 id="question">再等一天，还来得及吗？</h2></div>
-      <a class="textLink" id="insHelp" href="manual.html#capacity">查看推演说明 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
-    <div class="experiments" aria-label="选择推演">
-      <button aria-pressed="true" aria-controls="production">01　算工期</button>
-      <button aria-pressed="false" aria-controls="handoff">02　试交接</button>
-    </div>
-    <div class="sim" id="production">
-      <div class="case">
-        <div class="floater"><h3>8 号楼 · 外墙抹灰</h3><small>模拟项目</small></div>
-        <p>计划用 10 天完成 1,000 ㎡。前三天核实了 270 ㎡，还剩 730 ㎡。班组什么时候能提高产量？</p>
-        <div class="wait" aria-label="产能调整时间"><button aria-pressed="true">今天协调</button><button aria-pressed="false">再等一天</button><button aria-pressed="false">再等两天</button></div>
-        <label for="rate">调整后日产量 <span><b id="speed">105</b> ㎡ / 天</span></label>
-        <input id="rate" type="range" min="90" max="125" step="1" value="105">
-        <div class="ends"><span>90</span><button id="resetCalc"><svg aria-hidden="true"><use href="#i-refresh"/></svg> 恢复示例</button><span>125</span></div>
-      </div>
-      <div class="plot">
-        <div class="floater"><span>第 10 天预计完成量</span><strong id="result">可按期完成</strong></div>
-        <div class="quantity"><b id="output">1,000</b> / 1,000 ㎡</div>
-        <svg id="chart" viewBox="0 0 560 182" role="img" aria-label="10 天累计完成量对比">
-          <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4cbeff" stop-opacity=".38"/><stop offset="1" stop-color="#4cbeff" stop-opacity="0"/></linearGradient></defs>
-          <g id="grid"></g><path id="fill" fill="url(#area)"/><path id="base" d="M38 154 L538 31.6"/>
-          <path id="line"/><g id="dots"></g>
-        </svg>
-        <div class="legend"><span>本次推演</span><span>维持 90 ㎡ / 天</span></div>
-        <p id="insight" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="sim" id="handoff" hidden>
-      <div class="case">
-        <div class="floater"><h3>外墙抹灰 · 交接安排</h3><small>模拟项目</small></div>
-        <p>东立面真石漆计划 3 月 11 日进场，西立面晚一天。假设抹灰可以整体交接，哪天要找班组协调？</p>
-        <div class="date" aria-label="假设可交接日期"><button aria-pressed="false">3 月 10 日</button><button aria-pressed="true">3 月 11 日</button><button aria-pressed="false">3 月 12 日</button></div>
-        <p class="assumption">选择假设交接日期，核对已登记的直接后续。实际交接还要落实联验和签认。</p>
-      </div>
-      <div class="plot">
-        <div class="floater"><span>直接后续 · 计划开工日</span><strong id="impact"></strong></div>
-        <div class="schedule">
-          <div class="days"><span>3 月 10 日</span><span>11 日</span><span>12 日</span><span>13 日</span></div>
-          <div class="track"><b>外墙抹灰交接</b></div>
-          <div class="track"><b>东立面真石漆</b></div>
-          <div class="track"><b>西立面真石漆</b></div>
-        </div>
-        <div class="legend"><span>交接日期</span><span>计划开工</span><span>需协调</span></div>
-        <p id="advice" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="afterSim"><span>按连续工作日估算，等待期间维持原日产量。实际安排还需确认人机到场和作业条件。</span><button class="textLink" data-scan>用小程序看工作面 <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
-  </section>
-</dialog>
-<dialog class="sheet" id="catalogBox" aria-label="功能全览"><div class="sheetTop"><button class="square" aria-label="关闭" data-dismiss><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <section id="catalog" class="wrap block">
-    <div class="sectionHead"><div><div class="label">功能全览</div><h2>冯先生的小助手 <em data-edition>8.3</em></h2></div><a class="secondary manual-link" href="manual.html"><svg aria-hidden="true"><use href="#i-book-2"/></svg> 使用说明书 <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
-    <div class="filters" aria-label="选择功能分类"></div>
-    <div id="features"></div>
-    <p class="usage">点击功能查看操作步骤，实际入口随项目和岗位而变化。</p>
-  </section>
-</dialog>
-<dialog id="viewer" aria-label="工程模型大图">
-  <div id="stillNote" role="status" hidden>三维暂不可用，可切换夜景图</div>
-  <button class="square" id="backHome" aria-label="退出模型"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-</dialog>
-<dialog id="lightbox" aria-labelledby="caption">
-  <div class="floater"><h3 id="caption">冯先生的小助手</h3><button class="square" id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <img id="preview" alt="">
-  <p id="note"></p>
-  <a id="save" class="textLink" download="冯先生的小助手.png"><svg aria-hidden="true"><use href="#i-download"/></svg> 保存小程序码</a>
-</dialog>
-<script>
-  document.querySelectorAll('.musicLink').forEach(link => {
-    link.addEventListener('click', e => {
-      if (!e.ctrlKey && !e.metaKey && !e.shiftKey) document.getElementById('soundtrack')?.pause();
-    });
-  });
-</script>
-<script>(()=>{
- const el=id=>document.getElementById(id+'83')
- const hour=el('hour'),currency=n=>(n/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
- function shift(){
-  const t=Number(hour.value)
-  el('time').textContent=String(t).padStart(2,'0')+':00'
-  el('bar').style.marginLeft=(t-8)*10+'%'
-  el('peak').textContent=t<12?'重叠 '+(12-t)+' 小时，峰值 34 人，缺 4 人':'已错峰，峰值 18 人，余 12 人'
- }
- function calc(){
-  const inputs=['daily','days','add'].map(el)
-  if(inputs.some(x=>!x.value||!x.validity.valid)){el('net').textContent='请核对非负金额和整数天数';el('balance').textContent='金额最多保留两位小数。';return}
-  const [daily,days,add]=inputs.map(x=>Number(x.value)),d=Math.round(daily*100),a=Math.round(add*100),n=d*days-a
-  el('net').textContent=(n>=0?'预计净节约 ':'预计多支出 ')+currency(Math.abs(n))+' 元'
-  el('balance').textContent=!a?'无需追加投入。':d?'至少提前 '+Math.ceil(a/d)+' 天收回投入。':'日费为零，无法靠提前退场收回投入。'
- }
- hour.addEventListener('input',shift)
- ;['daily','days','add'].forEach(id=>el(id).addEventListener('input',calc))
- shift();calc()
-})()</script><script>(()=>{
+    <div class="wrap actions"><a class="link" href="/helper#trial83">继续试算排班与收尾费用　→</a></div></section>
+<section class="pad wrap bio" id="about"><img src="/assets/uploads/mwfxxiwc-冯先生AI工程实验室头像.png" width="150" loading="lazy" alt="冯宇璐个人头像"><div><div class="eyebrow">关于我</div><h2>冯宇璐</h2><p>铁道工程专业，现任工程部长。从现场技术工作做起，先后参与道路、桥梁、隧道、房建和市政工程。我负责施工计划、技术准备和工序交接，也参与工具的设计、业务建模和开发。</p><div class="actions"><a class="link" href="mailto:908090170@qq.com">908090170@qq.com ↗</a><a class="link" href="tel:+8615656655663">156 5666 5663</a></div>
+<details><summary>更多作品与个人兴趣</summary><a href="/lab">三维漫游与原版作品站 ↗</a><a href="/music/">我的音乐 ↗</a><a href="https://huaxiawzk.github.io/rebirth-second-life/">我的游戏 ↗</a></details></div></section>
+<script src="/js/bridge83.js?v=1"></script><script>(()=>{
  const get=id=>document.getElementById(id+'83'),buttons=Array.from(get('choose').querySelectorAll('button'))
  let active=0
  function draw(){
@@ -483,4 +129,4 @@
  }
  buttons.forEach((b,i)=>b.onclick=()=>{active=i;draw()})
  get('lag').addEventListener('input',draw);draw()
-})()</script></body></html>
+})()</script></main><footer><div class="wrap"><span>冯宇璐　·　工程管理与数字化实践</span><div class="mini"><a href="/report">成果汇报</a><a href="/helper">小助手</a><a href="/manual">使用手册</a></div></div></footer></body></html>
